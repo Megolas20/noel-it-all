@@ -8,16 +8,16 @@
     :root {
       --font-display: Georgia, 'Times New Roman', serif;
       --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --card-bg: rgba(255, 251, 242, 0.60);
-      --card-border: rgba(217, 175, 59, 0.78);
-      --card-shadow: 0 12px 30px rgba(6, 12, 34, 0.30);
-      --text-main: #16203c;
-      --text-muted: #334155;
-      --pill-bar-bg: rgba(11, 23, 61, 0.68);
-      --pill-active-bg: #fffbeb;
-      --pill-active-text: #16203c;
-      --pill-text: #fde68a;
-      --input-bg: rgba(255, 255, 255, 0.84);
+      --card-bg: rgba(255, 251, 242, 0.64);
+      --card-border: rgba(212, 168, 67, 0.78);
+      --card-shadow: 0 14px 36px rgba(4, 10, 30, 0.34), 0 2px 6px rgba(4, 10, 30, 0.16);
+      --text-main: #151e38;
+      --text-muted: #3f4c6b;
+      --pill-bar-bg: rgba(9, 20, 56, 0.72);
+      --pill-active-bg: linear-gradient(135deg, #fffdf5 0%, #fde68a 100%);
+      --pill-active-text: #151e38;
+      --pill-text: #fef3c7;
+      --input-bg: rgba(255, 255, 255, 0.88);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -25,70 +25,77 @@
     body {
       font-family: var(--font-sans);
       color: var(--text-main);
-      line-height: 1.45;
-      transition: background 0.3s ease, color 0.25s ease;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.35s ease, color 0.25s ease;
     }
 
-    /* ============ 4 PERSONAL VISUAL THEMES (HIGH-VISIBILITY BACKGROUNDS + TRANSLUCENCY) ============ */
-    /* 1. Jewel Pop-Up Card */
+    /* ============ 4 DESIGNER-GRADE VISUAL THEMES ============ */
+    /* 1. Jewel Pop-Up Card (Editorial Paper-Cut & Gold Foil) */
     body.theme-jewel {
-      --card-bg: rgba(255, 251, 242, 0.62);
-      --card-border: rgba(217, 175, 59, 0.82);
-      --text-main: #111b36;
-      --text-muted: #334155;
-      --pill-bar-bg: rgba(10, 22, 62, 0.66);
-      --pill-active-bg: linear-gradient(135deg, #fffbeb, #fde68a);
-      --pill-active-text: #16203c;
+      --card-bg: rgba(255, 252, 245, 0.68);
+      --card-border: rgba(212, 168, 67, 0.85);
+      --text-main: #131c36;
+      --text-muted: #3b4766;
+      --pill-bar-bg: rgba(8, 19, 54, 0.72);
+      --pill-active-bg: linear-gradient(135deg, #fffdf7 0%, #fde68a 100%);
+      --pill-active-text: #131c36;
       --pill-text: #fde68a;
-      background: radial-gradient(circle at 22% 14%, #254ca8 0%, #0d2154 52%, #050c24 100%);
+      background:
+        radial-gradient(circle at 22% 10%, rgba(56, 103, 214, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 82% 28%, rgba(159, 18, 57, 0.24) 0%, transparent 42%),
+        linear-gradient(170deg, #0d2259 0%, #071336 55%, #04091c 100%);
     }
 
-    /* 2. Holly Jolly Patchwork */
+    /* 2. Holly Jolly Patchwork (Seamless Fair Isle Knit & Stitched Wool) */
     body.theme-patchwork {
-      --card-bg: rgba(253, 246, 235, 0.64);
-      --card-border: rgba(153, 27, 27, 0.72);
-      --text-main: #211510;
-      --text-muted: #4a382e;
-      --pill-bar-bg: rgba(20, 54, 36, 0.72);
-      --pill-active-bg: #fef2f2;
+      --card-bg: rgba(252, 247, 238, 0.72);
+      --card-border: rgba(145, 29, 29, 0.74);
+      --text-main: #231712;
+      --text-muted: #4f3a30;
+      --pill-bar-bg: rgba(19, 51, 34, 0.78);
+      --pill-active-bg: linear-gradient(135deg, #fef5eb 0%, #fde8d7 100%);
       --pill-active-text: #7f1d1d;
       --pill-text: #fef3c7;
-      background-color: #143825;
+      background-color: #133624;
       background-image:
-        repeating-linear-gradient(45deg, rgba(165, 28, 28, 0.45) 0 28px, transparent 28px 56px),
-        repeating-linear-gradient(-45deg, rgba(20, 83, 45, 0.55) 0 28px, rgba(127, 29, 29, 0.30) 28px 56px),
-        radial-gradient(circle at 50% 25%, rgba(254, 243, 199, 0.16), transparent 60%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23133624'/%3E%3Cpath d='M0 32 L32 0 L64 32 L32 64 Z' fill='none' stroke='%23991b1b' stroke-width='4' stroke-opacity='0.55'/%3E%3Cpath d='M16 32 L32 16 L48 32 L32 48 Z' fill='%237f1d1d' fill-opacity='0.35' stroke='%23fef3c7' stroke-width='1.2' stroke-opacity='0.35' stroke-dasharray='3 3'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23fef3c7' fill-opacity='0.45'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23d97706' fill-opacity='0.45'/%3E%3Ccircle cx='64' cy='0' r='3' fill='%23d97706' fill-opacity='0.45'/%3E%3Ccircle cx='0' cy='64' r='3' fill='%23d97706' fill-opacity='0.45'/%3E%3Ccircle cx='64' cy='64' r='3' fill='%23d97706' fill-opacity='0.45'/%3E%3C/svg%3E");
+      background-size: 64px 64px;
     }
 
-    /* 3. Tinsel & Pom-Pom Tacky */
+    /* 3. Tinsel & Pom-Pom Tacky (Fair Isle Argyle Knit + Shimmer Tinsel) */
     body.theme-tinsel {
-      --card-bg: rgba(255, 255, 255, 0.60);
-      --card-border: rgba(22, 163, 74, 0.80);
+      --card-bg: rgba(255, 255, 255, 0.70);
+      --card-border: rgba(21, 128, 61, 0.80);
       --text-main: #0f172a;
       --text-muted: #1e293b;
-      --pill-bar-bg: rgba(18, 82, 43, 0.72);
-      --pill-active-bg: linear-gradient(135deg, #fef08a, #fde047);
+      --pill-bar-bg: rgba(16, 78, 41, 0.78);
+      --pill-active-bg: linear-gradient(135deg, #fef9c3 0%, #fde047 100%);
       --pill-active-text: #991b1b;
       --pill-text: #ffffff;
       background-color: #991b1b;
       background-image:
-        repeating-linear-gradient(135deg, rgba(22, 163, 74, 0.46) 0 22px, rgba(250, 204, 21, 0.30) 22px 28px, transparent 28px 56px),
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 4px, transparent 4px 12px),
-        radial-gradient(circle at 80% 15%, rgba(250, 204, 21, 0.34), transparent 45%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' fill='%23991b1b'/%3E%3Cpath d='M28 0 L56 28 L28 56 L0 28 Z' fill='%2315803d' fill-opacity='0.45'/%3E%3Cpath d='M0 0 L56 56 M56 0 L0 56' stroke='%23fde047' stroke-width='1.4' stroke-opacity='0.35' stroke-dasharray='4 4'/%3E%3Ccircle cx='28' cy='28' r='2.5' fill='%23ffffff' fill-opacity='0.55'/%3E%3C/svg%3E");
+      background-size: 56px 56px;
     }
 
-    /* 4. The WNY Glow */
+    /* 4. The WNY Glow (Midnight Bokeh, Evergreen Horizon & Glowing Bulbs) */
     body.theme-wnyglow {
-      --card-bg: rgba(12, 20, 40, 0.54);
-      --card-border: rgba(96, 165, 250, 0.56);
+      --card-bg: rgba(10, 18, 38, 0.56);
+      --card-border: rgba(125, 185, 255, 0.45);
       --text-main: #f8fafc;
-      --text-muted: #e2e8f0;
-      --pill-bar-bg: rgba(12, 20, 40, 0.64);
-      --pill-active-bg: rgba(30, 41, 59, 0.92);
+      --text-muted: #cbd5e1;
+      --pill-bar-bg: rgba(10, 18, 38, 0.68);
+      --pill-active-bg: linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.96));
       --pill-active-text: #fde047;
       --pill-text: #e2e8f0;
-      --input-bg: rgba(15, 23, 42, 0.78);
-      background: radial-gradient(ellipse at top, #1b3873 0%, #081026 58%, #02050d 100%);
+      --input-bg: rgba(15, 23, 42, 0.80);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.34) 0%, transparent 55%),
+        radial-gradient(circle at 15% 40%, rgba(244, 63, 94, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 85% 65%, rgba(52, 211, 153, 0.14) 0%, transparent 38%),
+        linear-gradient(180deg, #0b1633 0%, #050a18 65%, #02040a 100%);
     }
 
     /* Reading Nook Calm Accessibility Mode */
@@ -117,87 +124,59 @@
     .font-display { font-family: var(--font-display); }
     .muted { color: var(--text-muted); }
 
-    /* Translucent Card + Theme Whimsy */
+    /* Translucent Card + Craftsmanship Rim */
     .glass-card {
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
       box-shadow: var(--card-shadow);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
       border-radius: 20px;
       position: relative;
       overflow: hidden;
     }
 
-    /* Header Theme-Specific Whimsy */
-    .header-card {
-      position: relative;
-      overflow: visible;
-    }
-    .header-whimsy-overlay {
-      position: absolute;
-      inset: -4px;
-      pointer-events: none;
-      z-index: 2;
-    }
+    .header-card { position: relative; overflow: visible; }
+    .header-whimsy-overlay { position: absolute; inset: -6px; pointer-events: none; z-index: 2; }
 
-    /* Theme 1 Whimsy: Gold foil corner stars + pop-up shadow */
+    /* Theme 1 Card Craft: Double gold-foil inset + corner diamond */
     body.theme-jewel:not(.reading-nook) .glass-card {
-      box-shadow: 0 12px 28px rgba(4, 10, 32, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.70);
-    }
-    body.theme-jewel:not(.reading-nook) .glass-card::before {
-      content: "✦";
-      position: absolute;
-      top: 8px;
-      right: 12px;
-      font-size: 13px;
-      color: #d97706;
-      opacity: 0.9;
-      pointer-events: none;
+      box-shadow: 0 14px 32px rgba(4, 10, 32, 0.44), inset 0 0 0 1px rgba(255, 255, 255, 0.55), inset 0 0 0 4px rgba(212, 168, 67, 0.14);
     }
 
-    /* Theme 2 Whimsy: Stitched dashed inner seam + knitted button dots */
+    /* Theme 2 Card Craft: Tailored stitched wool seam + corner knit buttons */
     body.theme-patchwork:not(.reading-nook) .glass-card::after {
       content: "";
       position: absolute;
       inset: 6px;
-      border: 1.5px dashed rgba(153, 27, 27, 0.48);
+      border: 1.5px dashed rgba(145, 29, 29, 0.45);
       border-radius: 14px;
       pointer-events: none;
     }
-    body.theme-patchwork:not(.reading-nook) .glass-card::before {
-      content: "🔘";
-      position: absolute;
-      top: 8px;
-      right: 12px;
-      font-size: 12px;
-      opacity: 0.85;
-      pointer-events: none;
-    }
 
-    /* Theme 3 Whimsy: Tinsel shimmer top border + 3D Pom-Poms */
+    /* Theme 3 Card Craft: Shimmering foil top ribbon + 3D yarn pom-poms */
     body.theme-tinsel:not(.reading-nook) .glass-card {
-      border: 2px solid rgba(22, 163, 74, 0.82);
-      box-shadow: 0 10px 24px rgba(127, 29, 29, 0.35), inset 0 3px 0 rgba(250, 204, 21, 0.72);
+      border: 2px solid rgba(21, 128, 61, 0.85);
+      box-shadow: 0 12px 26px rgba(100, 18, 18, 0.34), inset 0 3px 0 rgba(250, 204, 21, 0.85);
     }
     body.theme-tinsel:not(.reading-nook) .pom-row { display: flex; }
     .pom-row { display: none; gap: 5px; align-items: center; }
-    .pom { width: 10px; height: 10px; border-radius: 999px; box-shadow: inset -2px -2px 3px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.25); }
+    .pom { width: 11px; height: 11px; border-radius: 999px; box-shadow: inset -2px -2px 4px rgba(0,0,0,0.35), inset 2px 2px 3px rgba(255,255,255,0.45), 0 2px 4px rgba(0,0,0,0.25); }
 
-    /* Theme 4 Whimsy: Glowing neon aura + multi-color bulb dots */
+    /* Theme 4 Card Craft: Specular frost rim + warm filament aura */
     body.theme-wnyglow:not(.reading-nook) .glass-card {
-      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.60), 0 0 22px rgba(96, 165, 250, 0.22), inset 0 1px 0 rgba(147, 197, 253, 0.28);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.65), 0 0 24px rgba(96, 165, 250, 0.18), inset 0 1px 0 rgba(191, 219, 254, 0.32);
     }
     body.theme-wnyglow:not(.reading-nook) .glow-bulbs { display: flex; }
     .glow-bulbs { display: none; gap: 6px; align-items: center; }
-    .glow-dot { width: 8px; height: 8px; border-radius: 999px; box-shadow: 0 0 8px currentColor; }
+    .glow-dot { width: 8px; height: 8px; border-radius: 999px; box-shadow: 0 0 9px currentColor; }
 
     /* Rotating Jewel Headers */
-    .jewel-head { padding: 8px 12px; border-radius: 12px; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    body.theme-jewel:not(.reading-nook) .jh-0 { background: linear-gradient(135deg, #047857, #065f46); color: #fffbeb; }
-    body.theme-jewel:not(.reading-nook) .jh-1 { background: linear-gradient(135deg, #9f1239, #881337); color: #fffbeb; }
-    body.theme-jewel:not(.reading-nook) .jh-2 { background: linear-gradient(135deg, #1d4ed8, #1e3a8a); color: #fffbeb; }
-    body.theme-jewel:not(.reading-nook) .jh-3 { background: linear-gradient(135deg, #7e22ce, #581c87); color: #fffbeb; }
+    .jewel-head { padding: 8px 12px; border-radius: 12px; font-weight: 800; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    body.theme-jewel:not(.reading-nook) .jh-0 { background: linear-gradient(135deg, #047857, #065f46); color: #fffbeb; box-shadow: inset 0 1px 0 rgba(255,255,255,0.28); }
+    body.theme-jewel:not(.reading-nook) .jh-1 { background: linear-gradient(135deg, #9f1239, #881337); color: #fffbeb; box-shadow: inset 0 1px 0 rgba(255,255,255,0.28); }
+    body.theme-jewel:not(.reading-nook) .jh-2 { background: linear-gradient(135deg, #1d4ed8, #1e3a8a); color: #fffbeb; box-shadow: inset 0 1px 0 rgba(255,255,255,0.28); }
+    body.theme-jewel:not(.reading-nook) .jh-3 { background: linear-gradient(135deg, #7e22ce, #581c87); color: #fffbeb; box-shadow: inset 0 1px 0 rgba(255,255,255,0.28); }
     body:not(.theme-jewel) .jewel-head, body.reading-nook .jewel-head {
       padding: 0 0 6px 0;
       border-bottom: 1.5px solid var(--card-border);
@@ -217,30 +196,30 @@
       padding: 10px 0;
     }
     body.theme-jewel:not(.reading-nook) .candy-bar {
-      border-bottom: 2px solid #f59e0b;
-      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.22);
+      border-bottom: 2px solid #d4a843;
+      box-shadow: 0 6px 22px rgba(4, 10, 32, 0.38);
     }
     body.theme-patchwork:not(.reading-nook) .candy-bar {
-      border-bottom: 3px dashed #fef3c7;
-      background-image: repeating-linear-gradient(90deg, rgba(153,27,27,0.22) 0 18px, rgba(20,83,45,0.22) 18px 36px);
+      border-bottom: 2px dashed rgba(254, 243, 199, 0.7);
+      background-image: repeating-linear-gradient(90deg, rgba(153,27,27,0.24) 0 20px, rgba(20,83,45,0.24) 20px 40px);
     }
     body.theme-tinsel:not(.reading-nook) .candy-bar {
-      background-image: linear-gradient(90deg, rgba(220,38,38,0.28), rgba(250,204,21,0.32), rgba(22,163,74,0.28), rgba(250,204,21,0.32));
+      background-image: linear-gradient(90deg, rgba(220,38,38,0.32), rgba(250,204,21,0.34), rgba(22,163,74,0.32), rgba(250,204,21,0.34));
       border-bottom: 3px dotted #fde047;
     }
     body.theme-wnyglow:not(.reading-nook) .candy-bar {
-      box-shadow: 0 4px 24px rgba(56, 189, 248, 0.30);
-      border-bottom: 2px solid rgba(253, 224, 71, 0.55);
+      box-shadow: 0 4px 24px rgba(56, 189, 248, 0.28);
+      border-bottom: 1.5px solid rgba(253, 224, 71, 0.55);
     }
 
     .candy-scroll { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
     .candy-pill {
-      border: 1.5px solid rgba(255,255,255,0.16);
+      border: 1.5px solid rgba(255,255,255,0.18);
       background: rgba(255,255,255,0.06);
       color: var(--pill-text);
       font-weight: 700;
       font-size: 13px;
-      padding: 9px 14px;
+      padding: 9px 15px;
       min-height: 42px;
       border-radius: 999px;
       cursor: pointer;
@@ -255,21 +234,18 @@
       transform: translateY(-2px) scale(1.03);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
     }
-    body.theme-jewel:not(.reading-nook) .candy-pill { border-color: rgba(251,191,36,0.38); }
-    body.theme-jewel:not(.reading-nook) .candy-pill.active { box-shadow: 0 0 14px rgba(251, 191, 36, 0.55); }
-    body.theme-jewel:not(.reading-nook) .candy-pill.active::after { content: " 💎"; font-size: 11px; }
+    body.theme-jewel:not(.reading-nook) .candy-pill { border-color: rgba(212,168,67,0.45); }
+    body.theme-jewel:not(.reading-nook) .candy-pill.active { box-shadow: 0 0 16px rgba(251, 191, 36, 0.55); }
+    body.theme-jewel:not(.reading-nook) .candy-pill.active::after { content: " ✦"; font-size: 11px; color: #b45309; }
 
-    body.theme-patchwork:not(.reading-nook) .candy-pill { border: 1.5px dashed rgba(254, 243, 199, 0.45); }
-    body.theme-patchwork:not(.reading-nook) .candy-pill.active { border: 2px dashed #991b1b; }
-    body.theme-patchwork:not(.reading-nook) .candy-pill.active::after { content: " 🧶"; font-size: 11px; }
+    body.theme-patchwork:not(.reading-nook) .candy-pill { border: 1.5px dashed rgba(254, 243, 199, 0.50); }
+    body.theme-patchwork:not(.reading-nook) .candy-pill.active { border: 2px dashed #991b1b; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
 
-    body.theme-tinsel:not(.reading-nook) .candy-pill { border: 1.5px dotted rgba(254, 240, 138, 0.55); }
-    body.theme-tinsel:not(.reading-nook) .candy-pill.active { border: 2px solid #16a34a; box-shadow: 0 0 14px rgba(250, 204, 21, 0.6); }
-    body.theme-tinsel:not(.reading-nook) .candy-pill.active::after { content: " ✨"; font-size: 11px; }
+    body.theme-tinsel:not(.reading-nook) .candy-pill { border: 1.5px dotted rgba(254, 240, 138, 0.65); }
+    body.theme-tinsel:not(.reading-nook) .candy-pill.active { border: 2px solid #15803d; box-shadow: 0 0 14px rgba(250, 204, 21, 0.65); }
 
-    body.theme-wnyglow:not(.reading-nook) .candy-pill { border-color: rgba(96, 165, 250, 0.42); }
-    body.theme-wnyglow:not(.reading-nook) .candy-pill.active { border-color: #fde047; box-shadow: 0 0 18px rgba(253, 224, 71, 0.65); }
-    body.theme-wnyglow:not(.reading-nook) .candy-pill.active::after { content: " 💡"; font-size: 11px; }
+    body.theme-wnyglow:not(.reading-nook) .candy-pill { border-color: rgba(125, 185, 255, 0.42); }
+    body.theme-wnyglow:not(.reading-nook) .candy-pill.active { border-color: #fde047; box-shadow: 0 0 18px rgba(253, 224, 71, 0.60); }
 
     /* Buttons & Inputs */
     .btn {
@@ -292,7 +268,7 @@
     .btn-red { background: #b91c1c; color: #ffffff; }
     .btn-green { background: #047857; color: #ffffff; }
     .btn-gold { background: #f59e0b; color: #0f172a; }
-    .btn-ghost { background: rgba(255,255,255,0.12); color: var(--text-main); border-color: var(--card-border); }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: var(--text-main); border-color: var(--card-border); }
     .btn-del { min-height: 36px; min-width: 36px; padding: 4px 10px; border-radius: 999px; background: rgba(185, 28, 28, 0.14); color: var(--text-main); border: 1px solid rgba(185, 28, 28, 0.40); font-size: 12px; font-weight: 700; cursor: pointer; }
 
     .hq-input, .hq-select {
@@ -332,13 +308,13 @@
 
     /* Ambient Backdrop & Animations */
     #theme-backdrop { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    @keyframes twinkle { 0%, 100% { opacity: 0.30; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.22); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.30; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.18); } }
     @keyframes bulbGlow { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; filter: drop-shadow(0 0 10px currentColor); } }
     @keyframes snow { 0% { transform: translateY(-10vh) translateX(0); opacity: 0; } 18% { opacity: 0.90; } 100% { transform: translateY(105vh) translateX(16px); opacity: 0; } }
-    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
     @keyframes waxCrack { 0% { transform: scale(1); } 40% { transform: scale(1.12) rotate(-8deg); } 100% { transform: scale(0.1) rotate(22deg); opacity: 0; } }
     .star-twinkle { position: absolute; animation: twinkle 3.2s ease-in-out infinite; }
-    .bulb-glow { animation: bulbGlow 2.0s ease-in-out infinite; }
+    .bulb-glow { animation: bulbGlow 2.1s ease-in-out infinite; }
     .snowflake { position: absolute; animation: snow linear infinite; }
     .float-slow { position: absolute; animation: floatSlow 5.5s ease-in-out infinite; }
     .wax-cracking { animation: waxCrack 0.48s ease-out forwards; }
@@ -349,7 +325,7 @@
       inset: 0;
       z-index: 50;
       background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -399,8 +375,8 @@
   <canvas id="sleigher-canvas" aria-hidden="true"></canvas>
 
   <div class="shell">
-    <!-- HEADER WITH THEME-SPECIFIC WHIMSY BORDER -->
-    <header class="container" style="padding-top: 14px; padding-bottom: 8px;">
+    <!-- HEADER WITH DESIGNER-GRADE THEME WHIMSY -->
+    <header class="container" style="padding-top: 16px; padding-bottom: 8px;">
       <div class="glass-card header-card" style="padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
         <div id="header-whimsy" class="header-whimsy-overlay" aria-hidden="true"></div>
 
@@ -408,14 +384,14 @@
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="font-size: 26px;" aria-hidden="true">🎄</span>
             <span class="font-display" style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em;">Noel-it-All</span>
-            <span id="dr-pepper-badge" style="background: #881337; color: #fef3c7; border: 1px solid rgba(251,191,36,0.7); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 800; cursor: pointer;" title="23 Flavors of Holiday Cheer">23</span>
+            <span id="dr-pepper-badge" style="background: #881337; color: #fef3c7; border: 1px solid rgba(251,191,36,0.75); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 800; cursor: pointer;" title="23 Flavors of Holiday Cheer">23</span>
           </div>
           <div class="muted" style="font-size: 12px; font-weight: 600; margin-top: 2px;">Holiday HQ • Dec 19 – Jan 4 • WNY</div>
         </button>
 
         <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; position: relative; z-index: 3;">
           <button id="quick-theme-btn" type="button" class="btn btn-ghost btn-sm" title="Switch visual theme">🎨 Theme</button>
-          <span id="sync-status-pill" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--card-border);opacity:0.88;">☁️ Connecting...</span>
+          <span id="sync-status-pill" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--card-border);opacity:0.9;">☁️ Connecting...</span>
           <button id="reading-nook-btn" type="button" class="btn btn-ghost btn-sm" aria-pressed="false">📖 Reading Nook</button>
           <button id="sound-toggle-btn" type="button" class="btn btn-ghost btn-sm" title="Toggle festive sound effects">🔊</button>
           <button id="active-elf-pill" type="button" class="btn btn-gold btn-sm">
@@ -894,7 +870,21 @@
         }
       });
 
-      /* ============ THEME, HEADER WHIMSY & DYNAMIC BACKDROP ============ */
+      /* ============ DESIGNER SVG ASSETS & THEME ENGINE ============ */
+      function svgButtonCorner(posStyle) {
+        return `<svg width="20" height="20" viewBox="0 0 20 20" style="position:absolute;${posStyle}filter:drop-shadow(0 2px 3px rgba(0,0,0,0.35));">
+          <circle cx="10" cy="10" r="8.5" fill="#7c2d12" stroke="#d97706" stroke-width="1.2"/>
+          <circle cx="10" cy="10" r="6" fill="none" stroke="#fef3c7" stroke-width="0.6" stroke-opacity="0.4"/>
+          <circle cx="7.8" cy="7.8" r="1.1" fill="#1c1917"/><circle cx="12.2" cy="7.8" r="1.1" fill="#1c1917"/>
+          <circle cx="7.8" cy="12.2" r="1.1" fill="#1c1917"/><circle cx="12.2" cy="12.2" r="1.1" fill="#1c1917"/>
+          <path d="M7.8 7.8 L12.2 12.2 M12.2 7.8 L7.8 12.2" stroke="#fef3c7" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      function svgStarburst(size, color) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>`;
+      }
+
       function applyThemeAndNook() {
         const p = getActiveProfile();
         const themeId = getCurrentThemeId();
@@ -927,41 +917,41 @@
         if (nook) return;
 
         if (themeId === 'wnyglow') {
-          // Full string-of-lights border around the header!
-          const colors = ['#f43f5e', '#fbbf24', '#34d399', '#60a5fa', '#c084fc'];
+          // Architectural string-of-lights border with brass sockets + glass bulbs
+          const colors = ['#fb7185', '#fbbf24', '#34d399', '#60a5fa', '#c084fc'];
           let bulbs = '';
-          for (let i = 0; i < 18; i++) {
-            const pct = 3 + i * 5.5;
-            const c = colors[i % colors.length];
-            bulbs += `<span class="bulb-glow" style="position:absolute;top:-5px;left:${pct}%;width:10px;height:10px;border-radius:999px;background:${c};color:${c};box-shadow:0 0 10px ${c};animation-delay:${(i%5)*0.35}s;"></span>`;
-            bulbs += `<span class="bulb-glow" style="position:absolute;bottom:-5px;left:${pct}%;width:10px;height:10px;border-radius:999px;background:${c};color:${c};box-shadow:0 0 10px ${c};animation-delay:${((i+2)%5)*0.35}s;"></span>`;
-          }
-          hw.innerHTML = bulbs;
-        } else if (themeId === 'tinsel') {
-          // Colorful 3D pom-poms along top and bottom of header
-          const colors = ['#ef4444', '#22c55e', '#facc15', '#3b82f6', '#ffffff'];
-          let poms = '';
           for (let i = 0; i < 16; i++) {
             const pct = 4 + i * 6;
             const c = colors[i % colors.length];
-            poms += `<span style="position:absolute;top:-6px;left:${pct}%;width:12px;height:12px;border-radius:999px;background:${c};box-shadow:inset -2px -2px 3px rgba(0,0,0,0.3),0 2px 4px rgba(0,0,0,0.25);"></span>`;
+            const d = (i % 5) * 0.35;
+            bulbs += `<svg width="14" height="18" viewBox="0 0 14 18" class="bulb-glow" style="position:absolute;top:-7px;left:${pct}%;color:${c};animation-delay:${d}s;"><rect x="4.5" y="0" width="5" height="4" rx="1" fill="#94a3b8"/><path d="M7 4 C3 4 2 9 3 13 C4 16 10 16 11 13 C12 9 11 4 7 4 Z" fill="${c}"/></svg>`;
+            bulbs += `<svg width="14" height="18" viewBox="0 0 14 18" class="bulb-glow" style="position:absolute;bottom:-7px;left:${pct}%;color:${c};animation-delay:${d+0.4}s;transform:rotate(180deg);"><rect x="4.5" y="0" width="5" height="4" rx="1" fill="#94a3b8"/><path d="M7 4 C3 4 2 9 3 13 C4 16 10 16 11 13 C12 9 11 4 7 4 Z" fill="${c}"/></svg>`;
+          }
+          hw.innerHTML = bulbs;
+        } else if (themeId === 'tinsel') {
+          // Metallic foil tinsel fringe + 3D shaded yarn pom-poms
+          const colors = ['#ef4444', '#22c55e', '#facc15', '#3b82f6', '#ffffff'];
+          let poms = `<svg style="position:absolute;top:-5px;left:2%;width:96%;height:10px;" viewBox="0 0 600 10" preserveAspectRatio="none"><path d="M0,2 Q15,9 30,2 T60,2 T90,2 T120,2 T150,2 T180,2 T210,2 T240,2 T270,2 T300,2 T330,2 T360,2 T390,2 T420,2 T450,2 T480,2 T510,2 T540,2 T570,2 T600,2" fill="none" stroke="#fde047" stroke-width="2.5"/></svg>`;
+          for (let i = 0; i < 14; i++) {
+            const pct = 5 + i * 6.8;
+            const c = colors[i % colors.length];
+            poms += `<span style="position:absolute;top:-6px;left:${pct}%;width:12px;height:12px;border-radius:999px;background:radial-gradient(circle at 35% 35%, #ffffff 0%, ${c} 45%, #000000 120%);box-shadow:0 2px 5px rgba(0,0,0,0.35);"></span>`;
           }
           hw.innerHTML = poms;
         } else if (themeId === 'patchwork') {
-          // Corner knit buttons + holly sprigs
-          hw.innerHTML = `
-            <span style="position:absolute;top:-8px;left:10px;font-size:16px;">🪡</span>
-            <span style="position:absolute;top:-8px;right:10px;font-size:16px;">🧶</span>
-            <span style="position:absolute;bottom:-8px;left:14px;font-size:14px;">🔘</span>
-            <span style="position:absolute;bottom:-8px;right:14px;font-size:14px;">🔘</span>
-          `;
+          // Tailored 4-hole tortoiseshell knit buttons at all 4 header corners
+          hw.innerHTML =
+            svgButtonCorner('top:-6px;left:10px;') +
+            svgButtonCorner('top:-6px;right:10px;') +
+            svgButtonCorner('bottom:-6px;left:10px;') +
+            svgButtonCorner('bottom:-6px;right:10px;');
         } else if (themeId === 'jewel') {
-          // Gold-foil star & gem corners on header
+          // Crisp geometric gold-foil starbursts & ruby/emerald jewel corners
           hw.innerHTML = `
-            <span style="position:absolute;top:-9px;left:12px;font-size:16px;color:#fbbf24;">✦</span>
-            <span style="position:absolute;top:-9px;right:12px;font-size:16px;color:#fbbf24;">💎</span>
-            <span style="position:absolute;bottom:-9px;left:18px;font-size:14px;color:#fbbf24;">✧</span>
-            <span style="position:absolute;bottom:-9px;right:18px;font-size:14px;color:#fbbf24;">✦</span>
+            <span style="position:absolute;top:-8px;left:12px;">${svgStarburst(18, '#fbbf24')}</span>
+            <span style="position:absolute;top:-8px;right:12px;">${svgStarburst(18, '#fbbf24')}</span>
+            <span style="position:absolute;bottom:-7px;left:16px;">${svgStarburst(14, '#fde68a')}</span>
+            <span style="position:absolute;bottom:-7px;right:16px;">${svgStarburst(14, '#fde68a')}</span>
           `;
         }
       }
@@ -972,105 +962,92 @@
         if (nook) return;
 
         if (themeId === 'jewel') {
-          const stars = ['✦', '✧', '★', '✶', '💎'];
-          for (let i = 0; i < 36; i++) {
-            const s = document.createElement('span');
+          // Geometric 4-point gold starbursts + layered die-cut paper pine & snowdrift horizon
+          for (let i = 0; i < 34; i++) {
+            const s = document.createElement('div');
             s.className = 'star-twinkle';
-            s.textContent = stars[i % stars.length];
-            s.style.color = i % 5 === 4 ? '#34d399' : '#fbbf24';
+            const size = 10 + (i % 4) * 5;
+            const color = i % 6 === 0 ? '#fde68a' : '#fbbf24';
+            s.innerHTML = svgStarburst(size, color);
             s.style.left = `${(i * 37) % 97}%`;
-            s.style.top = `${(i * 53) % 94}%`;
-            s.style.fontSize = `${12 + (i % 4) * 5}px`;
-            s.style.animationDelay = `${(i % 7) * 0.4}s`;
+            s.style.top = `${(i * 51) % 86}%`;
+            s.style.animationDelay = `${(i % 7) * 0.42}s`;
             bg.appendChild(s);
           }
-          const snow = document.createElement('div');
-          snow.innerHTML = `<svg style="position:fixed;bottom:0;left:0;width:100%;height:72px;opacity:0.32;" viewBox="0 0 1200 72" preserveAspectRatio="none"><path d="M0,72 L0,34 Q60,6 120,34 T240,34 T360,34 T480,34 T600,34 T720,34 T840,34 T960,34 T1080,34 T1200,34 L1200,72 Z" fill="#fffbeb"/></svg>`;
-          bg.appendChild(snow);
+          const horizon = document.createElement('div');
+          horizon.innerHTML = `
+            <svg style="position:fixed;bottom:0;left:0;width:100%;height:130px;opacity:0.42;" viewBox="0 0 1200 130" preserveAspectRatio="none">
+              <path d="M0,130 L0,78 Q120,42 260,72 T560,68 T880,74 T1200,64 L1200,130 Z" fill="#1e3a8a"/>
+              <path d="M0,130 L0,92 Q80,68 160,92 T320,92 T480,92 T640,92 T800,92 T960,92 T1120,92 T1200,92 L1200,130 Z" fill="#fffbeb" fill-opacity="0.72"/>
+            </svg>`;
+          bg.appendChild(horizon);
         } else if (themeId === 'patchwork') {
-          // Rich Fair Isle knit motifs (reindeer, pine trees, snowflakes, yarn)
-          const motifs = ['❄️', '🌲', '🦌', '🧶', '❄️', '🌲'];
-          for (let i = 0; i < 28; i++) {
-            const m = document.createElement('span');
-            m.className = 'float-slow';
-            m.style.opacity = '0.28';
-            m.style.fontSize = `${20 + (i % 3) * 6}px`;
-            m.style.left = `${(i * 43) % 95}%`;
-            m.style.top = `${(i * 57) % 92}%`;
-            m.style.animationDelay = `${(i % 5) * 0.8}s`;
-            m.textContent = motifs[i % motifs.length];
-            bg.appendChild(m);
-          }
+          // Subtle warm vignette over the crisp Fair Isle SVG knit tile
+          const vig = document.createElement('div');
+          vig.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle at 50% 45%, transparent 35%, rgba(10, 28, 18, 0.55) 100%);';
+          bg.appendChild(vig);
         } else if (themeId === 'tinsel') {
-          // Dynamic 3D pom-poms + shimmering tinsel stars
+          // 3D radial-shaded yarn pom-poms & subtle foil sparkles
           const colors = ['#fde047', '#4ade80', '#f87171', '#60a5fa', '#ffffff'];
-          for (let i = 0; i < 28; i++) {
+          for (let i = 0; i < 24; i++) {
             const dot = document.createElement('div');
             dot.className = 'float-slow';
-            dot.style.borderRadius = '999px';
-            dot.style.opacity = '0.45';
-            const size = 16 + (i % 4) * 10;
-            dot.style.width = `${size}px`;
-            dot.style.height = `${size}px`;
-            dot.style.background = colors[i % colors.length];
-            dot.style.boxShadow = 'inset -3px -3px 6px rgba(0,0,0,0.32), 0 4px 10px rgba(0,0,0,0.22)';
-            dot.style.left = `${(i * 39) % 95}%`;
-            dot.style.top = `${(i * 51) % 92}%`;
-            dot.style.animationDelay = `${(i % 6) * 0.7}s`;
+            const size = 16 + (i % 4) * 9;
+            const c = colors[i % colors.length];
+            dot.style.cssText = `border-radius:999px;opacity:0.55;width:${size}px;height:${size}px;background:radial-gradient(circle at 32% 32%, #ffffff 0%, ${c} 42%, #000000 125%);box-shadow:0 6px 14px rgba(0,0,0,0.28);left:${(i*39)%95}%;top:${(i*53)%90}%;animation-delay:${(i%6)*0.65}s;`;
             bg.appendChild(dot);
           }
-          for (let i = 0; i < 14; i++) {
-            const sp = document.createElement('span');
+          for (let i = 0; i < 12; i++) {
+            const sp = document.createElement('div');
             sp.className = 'star-twinkle';
-            sp.textContent = '✨';
+            sp.innerHTML = svgStarburst(14, '#fef08a');
             sp.style.left = `${(i * 61) % 95}%`;
-            sp.style.top = `${(i * 47) % 90}%`;
-            sp.style.fontSize = '18px';
+            sp.style.top = `${(i * 47) % 88}%`;
             bg.appendChild(sp);
           }
         } else if (themeId === 'wnyglow') {
-          // Multiple sagging multi-color glowing string lights + bokeh orbs + falling snow + pine horizon
-          const colors = ['#f43f5e', '#fbbf24', '#34d399', '#60a5fa', '#c084fc'];
-          let svg = '<svg style="width:100%;height:140px;" viewBox="0 0 1200 140" preserveAspectRatio="none">';
-          svg += '<path d="M0,14 Q150,58 300,16 T600,18 T900,16 T1200,14" fill="none" stroke="#64748b" stroke-width="2.5"/>';
-          svg += '<path d="M0,78 Q200,126 400,78 T800,80 T1200,76" fill="none" stroke="#475569" stroke-width="2"/>';
+          // Catenary string lights with brass sockets + glass bulbs + pine silhouette horizon + falling snow
+          const colors = ['#fb7185', '#fbbf24', '#34d399', '#60a5fa', '#c084fc'];
+          let svg = '<svg style="width:100%;height:150px;" viewBox="0 0 1200 150" preserveAspectRatio="none">';
+          svg += '<path d="M0,12 Q150,58 300,16 T600,18 T900,16 T1200,12" fill="none" stroke="#475569" stroke-width="2.5"/>';
+          svg += '<path d="M0,80 Q200,128 400,80 T800,82 T1200,76" fill="none" stroke="#334155" stroke-width="2"/>';
           for (let i = 0; i < 24; i++) {
             const x = 25 + i * 50;
             const y1 = 26 + Math.sin(i * 0.7) * 16;
             const c1 = colors[i % colors.length];
-            svg += `<circle cx="${x}" cy="${y1}" r="7.5" fill="${c1}" class="bulb-glow" style="color:${c1};animation-delay:${(i % 5) * 0.35}s"/>`;
-            const y2 = 90 + Math.cos(i * 0.65) * 16;
+            svg += `<rect x="${x-2.5}" y="${y1-5}" width="5" height="4" rx="1" fill="#94a3b8"/>`;
+            svg += `<circle cx="${x}" cy="${y1+3}" r="6.5" fill="${c1}" class="bulb-glow" style="color:${c1};animation-delay:${(i % 5) * 0.35}s"/>`;
+            const y2 = 92 + Math.cos(i * 0.65) * 16;
             const c2 = colors[(i + 2) % colors.length];
-            svg += `<circle cx="${x + 15}" cy="${y2}" r="6" fill="${c2}" class="bulb-glow" style="color:${c2};animation-delay:${((i + 2) % 5) * 0.35}s"/>`;
+            svg += `<rect x="${x+12.5}" y="${y2-5}" width="5" height="4" rx="1" fill="#94a3b8"/>`;
+            svg += `<circle cx="${x + 15}" cy="${y2+2}" r="5.5" fill="${c2}" class="bulb-glow" style="color:${c2};animation-delay:${((i + 2) % 5) * 0.35}s"/>`;
           }
           svg += '</svg>';
           const wrap = document.createElement('div');
           wrap.innerHTML = svg;
           bg.appendChild(wrap);
 
-          // Soft bokeh glow orbs
-          for (let i = 0; i < 12; i++) {
+          // Layered bokeh glow orbs
+          for (let i = 0; i < 14; i++) {
             const orb = document.createElement('div');
-            orb.style.position = 'absolute';
-            orb.style.borderRadius = '999px';
-            orb.style.width = `${55 + (i % 3) * 35}px`;
-            orb.style.height = orb.style.width;
-            orb.style.background = colors[i % colors.length];
-            orb.style.opacity = '0.14';
-            orb.style.filter = 'blur(18px)';
-            orb.style.left = `${(i * 53) % 92}%`;
-            orb.style.top = `${15 + (i * 37) % 75}%`;
+            const sz = 60 + (i % 3) * 40;
+            orb.style.cssText = `position:absolute;border-radius:999px;width:${sz}px;height:${sz}px;background:${colors[i%colors.length]};opacity:0.15;filter:blur(20px);left:${(i*53)%92}%;top:${14+(i*37)%76}%;`;
             bg.appendChild(orb);
           }
 
+          // Subtle evergreen silhouette horizon
+          const pines = document.createElement('div');
+          pines.innerHTML = `<svg style="position:fixed;bottom:0;left:0;width:100%;height:95px;opacity:0.45;" viewBox="0 0 1200 95" preserveAspectRatio="none"><path d="M0,95 L0,70 L30,35 L55,70 L85,25 L115,70 L145,42 L175,70 L220,20 L255,70 L300,45 L335,70 L380,28 L415,70 L460,40 L495,70 L540,22 L580,70 L620,44 L660,70 L705,25 L745,70 L790,38 L830,70 L880,18 L920,70 L965,42 L1005,70 L1050,28 L1095,70 L1145,35 L1200,70 L1200,95 Z" fill="#04101f"/></svg>`;
+          bg.appendChild(pines);
+
           // Falling snow (kept as user loved it!)
-          for (let i = 0; i < 26; i++) {
+          for (let i = 0; i < 28; i++) {
             const f = document.createElement('span');
             f.className = 'snowflake';
             f.textContent = '❄';
-            f.style.color = 'rgba(224,242,254,0.72)';
+            f.style.color = 'rgba(224,242,254,0.75)';
             f.style.left = `${(i * 41) % 97}%`;
-            f.style.fontSize = `${10 + (i % 4) * 4}px`;
+            f.style.fontSize = `${9 + (i % 4) * 4}px`;
             f.style.animationDuration = `${7 + (i % 5) * 2}s`;
             f.style.animationDelay = `${(i % 6) * 0.8}s`;
             bg.appendChild(f);
@@ -1928,7 +1905,7 @@
             </div>
 
             ${active && myMissions.length ? `<div class="grid-2">${myMissions.map(m => `
-              <div class="sub-box" style="background:rgba(254,243,199,0.88); color:#0f172a;">
+              <div class="sub-box" style="background:rgba(254,243,199,0.90); color:#0f172a;">
                 ${!m.opened ? `
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                     <div><strong>Sealed Envelope</strong><div style="font-size:11px;">From ${esc(m.from)}</div></div>
