@@ -468,12 +468,18 @@
       const ALL_ELVES = [...ADULT_ELVES, ...JUNIOR_ELVES];
       const WORD_SNOBS = ['Billie', 'Brooke'];
 
-      const ELF_EMOJIS = {
-        Billie: '🧣', Fred: '🦌', Daniel: '🛷',
-        Brooke: '✒️', Drew: '🪵', Austin: '🎸',
-        Kevin: '☕', Mar: '🍪', Meghan: '📋',
-        Heidi: '🌟', Lily: '❄️', Sawyer: '⛄', Lockett: '🧦'
-      };
+      const EMOJI_OPTIONS = [
+        '🎄 Christmas Tree', '🦌 Reindeer', '🛷 Sleigh', '❄️ Snowflake',
+        '⛄ Snowman', '🧣 Cozy Scarf', '☕ Coffee Mug', '🍪 Sugar Cookie',
+        '🥂 Bubbly Toast', '🎸 Acoustic Guitar', '🌟 Gold Star', '🧦 Stocking',
+        '✒️ Fountain Pen', '🪵 Cabin Log', '🎁 Wrapped Gift', '🔔 Jingle Bell'
+      ];
+
+      function getElfEmoji(name) {
+        const p = state.profiles && state.profiles[name];
+        if (p && p.emoji) return p.emoji;
+        return '🧝';
+      }
 
       const THEMES = [
         { id: 'jewel', name: 'Jewel Pop-Up Card' },
@@ -555,6 +561,58 @@
         { word: 'Twinkling', pos: 'noun', pron: 'TWING-kling', def: 'A brief, bright flash of light or a moment as quick as a wink.', etym: 'Old English twinclian ("to glitter, sparkle, or blink").' }
       ];
 
+      const MILESTONE_COUNTDOWNS = [
+        { label: 'Brooke lands at YYZ (LH 470)', iso: '2026-12-19T16:15:00-05:00', icon: '✈️' },
+        { label: 'Dinner with Santa at The Roycroft Inn', iso: '2026-12-21T17:00:00-05:00', icon: '🎅' },
+        { label: 'Christmas Eve at Colden House', iso: '2026-12-24T17:00:00-05:00', icon: '🕯️' },
+        { label: 'Christmas Day at Family Homestead', iso: '2026-12-25T15:00:00-05:00', icon: '🎄' },
+        { label: 'Daniel, Sawyer, and Lockett land at BUF (WN #988)', iso: '2026-12-27T17:45:00-05:00', icon: '🛬' },
+        { label: "New Year's Eve Celebration", iso: '2026-12-31T20:00:00-05:00', icon: '🥂' },
+        { label: 'BUF Drop-off (WN #1316)', iso: '2027-01-03T06:30:00-05:00', icon: '🛫' },
+        { label: 'Farewell & Wrap-Up Storybook', iso: '2027-01-04T12:00:00-05:00', icon: '📚' }
+      ];
+
+      let countdownTimer = null;
+
+      function updateCountdownBanner() {
+        const box = document.getElementById('live-countdown-banner');
+        if (!box) return;
+        const now = Date.now();
+        const upcoming = MILESTONE_COUNTDOWNS.filter(m => new Date(m.iso).getTime() > now);
+        if (!upcoming.length) {
+          box.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14px;">🎉 Holiday HQ 2026–2027 Complete — Check the Jan 4 Wrap-Up Storybook!</div>`;
+          return;
+        }
+        const cur = upcoming[0];
+        const next = upcoming[1];
+        const diff = Math.max(0, new Date(cur.iso).getTime() - now);
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        const p = getActiveProfile();
+        const nook = p && p.readingNook;
+
+        box.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:24px;">${cur.icon}</span>
+              <div>
+                <div class="field-label" style="margin:0;">Next Holiday Milestone</div>
+                <div class="font-display" style="font-size:16px;font-weight:800;">${esc(cur.label)}</div>
+                ${next ? `<div class="muted" style="font-size:11px;margin-top:2px;">Up next: ${next.icon} ${esc(next.label)}</div>` : ''}
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div class="sub-box" style="padding:6px 10px;text-align:center;min-width:52px;"><div style="font-size:17px;font-weight:800;">${d}</div><div class="muted" style="font-size:10px;font-weight:700;">DAYS</div></div>
+              <div class="sub-box" style="padding:6px 10px;text-align:center;min-width:52px;"><div style="font-size:17px;font-weight:800;">${String(h).padStart(2,'0')}</div><div class="muted" style="font-size:10px;font-weight:700;">HRS</div></div>
+              <div class="sub-box" style="padding:6px 10px;text-align:center;min-width:52px;"><div style="font-size:17px;font-weight:800;">${String(m).padStart(2,'0')}</div><div class="muted" style="font-size:10px;font-weight:700;">MIN</div></div>
+              ${nook ? '' : `<div class="sub-box" style="padding:6px 10px;text-align:center;min-width:52px;"><div style="font-size:17px;font-weight:800;">${String(s).padStart(2,'0')}</div><div class="muted" style="font-size:10px;font-weight:700;">SEC</div></div>`}
+            </div>
+          </div>
+        `;
+      }
+
       const LEFTOVER_LOTTERY_COMBOS = [
         'Holiday Ham & Sharp Cheddar Waffle Melts',
         'Turkey, Stuffing, and Cranberry Quesadillas',
@@ -570,7 +628,7 @@
             date: '2026-12-19', label: 'Sat, Dec 19', title: 'Kickoff / Arrival & Tree Lighting',
             events: [
               'Tree Lighting & Welcome Cheers',
-              'Brooke lands at YYZ (4:15 PM) — Lufthansa/United Conf #GF1G55 (LH 175 BER 9:40 AM → FRA 10:50 AM; 2h 30m layover; LH 470 FRA 1:20 PM → YYZ 4:15 PM; outbound UA 962 Jan 8, 2027 EWR 5:50 PM → BER 7:55 AM +1)'
+              'Brooke • LH 470 • Arrives 4:15 PM • Toronto (YYZ)'
             ]
           },
           { date: '2026-12-20', label: 'Sun, Dec 20', title: 'Open Winter Day', events: [] },
@@ -582,7 +640,7 @@
           { date: '2026-12-26', label: 'Sat, Dec 26', title: 'Open Winter Day', events: [] },
           {
             date: '2026-12-27', label: 'Sun, Dec 27', title: 'BUF Airport Pickup',
-            events: ['BUF Airport Pickup for Daniel, Sawyer, and Lockett (WN #988 arrives 5:45 PM) — Southwest Conf #2DKB3B (DEN 12:45 PM → BUF 5:45 PM)']
+            events: ['Daniel, Sawyer, and Lockett • WN 988 • Arrives 5:45 PM • Buffalo (BUF)']
           },
           { date: '2026-12-28', label: 'Mon, Dec 28', title: 'Open Winter Day', events: [] },
           { date: '2026-12-29', label: 'Tue, Dec 29', title: 'Open Winter Day', events: [] },
@@ -592,7 +650,7 @@
           { date: '2027-01-02', label: 'Sat, Jan 2', title: 'Open Winter Day', events: [] },
           {
             date: '2027-01-03', label: 'Sun, Jan 3', title: 'BUF Airport Drop-off',
-            events: ['BUF Airport Drop-off for Daniel, Sawyer, and Lockett (6:30 AM for 8:35 AM WN #1316 flight → DEN 10:25 AM)']
+            events: ['Daniel, Sawyer, and Lockett • WN 1316 • Departs 8:35 AM (6:30 AM drop-off) • Buffalo (BUF)']
           },
           { date: '2027-01-04', label: 'Mon, Jan 4', title: 'Farewell & Wrap-Up', events: ['Farewell & Wrap-Up Storybook Ceremony'] }
         ];
@@ -608,6 +666,7 @@
             pin: '',
             theme: 'jewel',
             readingNook: false,
+            emoji: '',
             dates: '',
             title: '',
             drink: '',
@@ -901,7 +960,7 @@
         const pillAvatar = document.getElementById('active-elf-avatar');
         if (p) {
           pillLabel.textContent = p.role === 'Junior Elf' ? `${p.name} (Junior)` : p.name;
-          pillAvatar.textContent = ELF_EMOJIS[p.name] || '🧝';
+          pillAvatar.textContent = getElfEmoji(p.name);
         } else {
           pillLabel.textContent = "Who's Sleighing?";
           pillAvatar.textContent = '🧝';
@@ -1095,7 +1154,7 @@
           const cur = state.activeElf === name;
           return `
             <button type="button" data-login-elf="${esc(name)}" class="btn btn-ghost" style="flex-direction:column; min-height:70px; padding:8px; ${cur ? 'border-color:#f59e0b; background:rgba(251,191,36,0.25);' : ''}">
-              <span style="font-size:20px;">${ELF_EMOJIS[name]}</span>
+              <span style="font-size:20px;">${getElfEmoji(name)}</span>
               <span>${esc(name)}</span>
               ${p.pin ? '<span style="font-size:10px;opacity:0.75;">🔒 PIN</span>' : ''}
             </button>
@@ -1106,7 +1165,7 @@
           const cur = state.activeElf === name;
           return `
             <button type="button" data-login-elf="${esc(name)}" class="btn btn-ghost" style="flex-direction:column; min-height:66px; padding:8px; ${cur ? 'border-color:#047857; background:rgba(16,185,129,0.2);' : ''}">
-              <span style="font-size:20px;">${ELF_EMOJIS[name]}</span>
+              <span style="font-size:20px;">${getElfEmoji(name)}</span>
               <span>${esc(name)}</span>
               <span style="font-size:10px;opacity:0.75;">Junior Elf</span>
             </button>
@@ -1133,7 +1192,7 @@
             </div>
 
             <div>
-              <div class="field-label">Adult Elves (3×3 Roster)</div>
+              <div class="field-label">Adult Elves</div>
               <div class="grid-3x3">${adultGrid}</div>
             </div>
 
@@ -1150,10 +1209,16 @@
             ${profile ? `
               <div class="sub-box" style="display:flex; flex-direction:column; gap:10px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                  <span class="field-label" style="margin:0;">${esc(profile.name)}'s Theme & PIN</span>
+                  <span class="field-label" style="margin:0;">${esc(profile.name)}'s Emoji, Theme & PIN</span>
                   <button type="button" id="modal-nook-toggle" class="btn btn-ghost btn-sm">${profile.readingNook ? '📖 Reading Nook: On' : '📖 Reading Nook: Off'}</button>
                 </div>
                 <div class="grid-2">${themeCards}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:end;">
+                  <div style="flex:1; min-width:180px;">
+                    ${renderWittyDropdown({ id: 'elf-emoji-select', label: 'Personal Emoji', prompt: 'Pick your festive icon...', options: EMOJI_OPTIONS, value: profile.emoji ? (EMOJI_OPTIONS.find(o => o.startsWith(profile.emoji)) || profile.emoji) : '', customPlaceholder: 'Type or paste any emoji...' })}
+                  </div>
+                  <button type="button" id="save-emoji-btn" class="btn btn-green btn-sm" style="min-height:44px;">Save Emoji</button>
+                </div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
                   <input type="password" id="elf-pin-input" maxlength="4" inputmode="numeric" class="hq-input" style="max-width:170px;" placeholder="${profile.pin ? 'Change 4-digit PIN' : 'Optional 4-digit PIN'}" />
                   <button type="button" id="save-pin-btn" class="btn btn-gold btn-sm">Save PIN</button>
@@ -1178,6 +1243,15 @@
         if (nt) nt.onclick = () => {
           state.profiles[state.activeElf].readingNook = !state.profiles[state.activeElf].readingNook;
           saveState(); applyThemeAndNook(); openElfPassModal();
+        };
+        const se = document.getElementById('save-emoji-btn');
+        if (se) se.onclick = () => {
+          const raw = readWittyDropdown('elf-emoji-select');
+          if (!raw) { showToast('Pick an emoji or enter a custom one!', '✨'); return; }
+          const picked = EMOJI_OPTIONS.includes(raw) ? raw.split(' ')[0] : Array.from(raw)[0];
+          state.profiles[state.activeElf].emoji = picked;
+          saveState(); applyThemeAndNook(); openElfPassModal(); renderActiveTab(); playChime();
+          showToast(`Saved ${picked} for ${state.activeElf}!`, picked);
         };
         const sp = document.getElementById('save-pin-btn');
         if (sp) sp.onclick = () => {
@@ -1219,7 +1293,7 @@
       function completeElfLogin(name) {
         state.activeElf = name;
         saveState(); applyThemeAndNook(); closeModal(); renderActiveTab(); playChime();
-        showToast(`Sleighing as ${name}!`, ELF_EMOJIS[name] || '🧝');
+        showToast(`Sleighing as ${name}!`, getElfEmoji(name));
       }
 
       /* ============ RENDER ACTIVE TAB ============ */
@@ -1227,6 +1301,7 @@
         document.querySelectorAll('#candy-nav .candy-pill').forEach(btn => {
           btn.classList.toggle('active', btn.getAttribute('data-tab') === state.activeTab);
         });
+        if (countdownTimer && state.activeTab !== 'days') { clearInterval(countdownTimer); countdownTimer = null; }
         const main = document.getElementById('main-content');
         if (state.activeTab === 'days') render17DaysHub(main);
         else if (state.activeTab === 'ideas') renderIdeasHub(main);
@@ -1242,6 +1317,7 @@
         const dayMemories = state.memories.filter(m => m.date === selectedDay.date);
 
         container.innerHTML = `
+          <div id="live-countdown-banner" class="glass-card" style="padding:14px 18px;"></div>
           <div class="grid-3">
             <div class="glass-card" style="padding:16px; display:flex; flex-direction:column; gap:8px;">
               <div class="jewel-head jh-0"><span>📖 Word of the Sleigh</span><button type="button" id="next-word-btn" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;">Next</button></div>
@@ -1261,7 +1337,7 @@
 
             <div class="glass-card" style="padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
               <div class="jewel-head jh-2"><span>✈️ Flights & Storybook</span></div>
-              <div style="font-size:12px;">Confirmed itineraries for Brooke (Conf #GF1G55) and Daniel, Sawyer, and Lockett (Conf #2DKB3B), plus the Jan 4 Wrap-Up Storybook.</div>
+              <div style="font-size:12px;">Quick flight numbers, arrival times, airports, and live status links—plus the Jan 4 Wrap-Up Storybook.</div>
               <div class="grid-2" style="gap:8px;">
                 <button type="button" id="view-flights-btn" class="btn btn-ghost btn-sm">✈️ Flight Info</button>
                 <button type="button" id="view-storybook-btn" class="btn btn-gold btn-sm">📚 Jan 4 Storybook</button>
@@ -1358,6 +1434,9 @@
           </section>
         `;
 
+        if (countdownTimer) clearInterval(countdownTimer);
+        updateCountdownBanner();
+        countdownTimer = setInterval(updateCountdownBanner, 1000);
         document.getElementById('next-word-btn').onclick = () => { state.wordIndex = (state.wordIndex + 1) % WORDS_OF_THE_SLEIGH.length; saveState(); renderActiveTab(); };
         document.getElementById('spin-lottery-btn').onclick = () => {
           const box = document.getElementById('lottery-result');
@@ -1433,19 +1512,29 @@
         openModal(`
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <h2 class="font-display" style="margin:0;">✈️ Confirmed Flight Itineraries</h2>
+              <h2 class="font-display" style="margin:0;">✈️ Airport Arrivals & Departures</h2>
               <button type="button" id="close-flights-x" class="btn btn-ghost btn-sm">✕</button>
             </div>
-            <div class="sub-box" style="font-size:13px;">
-              <strong>Brooke — United / Lufthansa (Confirmation #GF1G55)</strong>
-              <p style="margin:6px 0;"><strong>Inbound (Sat, Dec 19, 2026):</strong> LH 175 BER 9:40 AM → FRA 10:50 AM (2h 30m layover), then LH 470 FRA 1:20 PM → Toronto (YYZ) <strong>4:15 PM</strong>.</p>
-              <p style="margin:6px 0;"><strong>Outbound (Fri, Jan 8, 2027):</strong> UA 962 Newark (EWR) 5:50 PM → BER 7:55 AM (+1 day).</p>
-              <p class="muted" style="margin:0; font-style:italic;">Logistics note: Confirm Toronto (YYZ) pickup plan on Dec 19, and confirm when Brooke leaves WNY.</p>
+            <div class="sub-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;">
+              <div>
+                <strong>Brooke</strong> • Sat, Dec 19<br/>
+                <span>LH 470 • Arrives <strong>4:15 PM</strong> • Toronto (YYZ)</span>
+              </div>
+              <a href="https://www.google.com/search?q=LH+470+flight+status" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">Live Status ↗</a>
             </div>
-            <div class="sub-box" style="font-size:13px;">
-              <strong>Daniel, Sawyer, and Lockett — Southwest Airlines (Confirmation #2DKB3B)</strong>
-              <p style="margin:6px 0;"><strong>Inbound (Sun, Dec 27, 2026):</strong> WN #988 Denver (DEN) 12:45 PM → Buffalo (BUF) <strong>5:45 PM</strong>.</p>
-              <p style="margin:0;"><strong>Outbound (Sun, Jan 3, 2027):</strong> WN #1316 Buffalo (BUF) <strong>8:35 AM</strong> (~6:30 AM drop-off) → Denver (DEN) 10:25 AM.</p>
+            <div class="sub-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;">
+              <div>
+                <strong>Daniel, Sawyer, and Lockett</strong> • Sun, Dec 27<br/>
+                <span>WN 988 • Arrives <strong>5:45 PM</strong> • Buffalo (BUF)</span>
+              </div>
+              <a href="https://www.google.com/search?q=WN+988+flight+status" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">Live Status ↗</a>
+            </div>
+            <div class="sub-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;">
+              <div>
+                <strong>Daniel, Sawyer, and Lockett</strong> • Sun, Jan 3<br/>
+                <span>WN 1316 • Departs <strong>8:35 AM</strong> (6:30 AM drop-off) • Buffalo (BUF)</span>
+              </div>
+              <a href="https://www.google.com/search?q=WN+1316+flight+status" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">Live Status ↗</a>
             </div>
           </div>
         `);
@@ -1991,7 +2080,7 @@
                     <div>
                       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:6px;">
                         <div style="display:flex; align-items:center; gap:8px;">
-                          <span style="font-size:22px;">${ELF_EMOJIS[name]}</span>
+                          <span style="font-size:22px;">${getElfEmoji(name)}</span>
                           <div>
                             <div class="font-display" style="font-weight:800; font-size:16px;">${esc(p.name)}</div>
                             <div class="muted" style="font-size:11px;">${esc(p.role)}</div>
@@ -2105,9 +2194,10 @@
         openModal(`
           <form id="edit-profile-form" style="display:flex; flex-direction:column; gap:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <h2 class="font-display" style="margin:0;">${ELF_EMOJIS[name]} Edit ${esc(name)}'s Card</h2>
+              <h2 class="font-display" style="margin:0;">${getElfEmoji(name)} Edit ${esc(name)}'s Card</h2>
               <button type="button" id="close-edit-x" class="btn btn-ghost btn-sm">✕</button>
             </div>
+            ${renderWittyDropdown({ id: 'prof-emoji-select', label: 'Personal Emoji', prompt: 'Pick your festive icon...', options: EMOJI_OPTIONS, value: p.emoji ? (EMOJI_OPTIONS.find(o => o.startsWith(p.emoji)) || p.emoji) : '', customPlaceholder: 'Type or paste any emoji...' })}
             <div>
               <label for="prof-dates-input" class="field-label">Dates in WNY</label>
               <input type="text" id="prof-dates-input" class="hq-input" value="${esc(p.dates)}" placeholder="e.g., Dec 19 – Jan 4" />
@@ -2128,6 +2218,8 @@
         document.getElementById('cancel-edit-btn').onclick = closeModal;
         document.getElementById('edit-profile-form').onsubmit = (e) => {
           e.preventDefault();
+          const rawEmoji = readWittyDropdown('prof-emoji-select');
+          p.emoji = rawEmoji ? (EMOJI_OPTIONS.includes(rawEmoji) ? rawEmoji.split(' ')[0] : Array.from(rawEmoji)[0]) : '';
           p.dates = document.getElementById('prof-dates-input').value.trim();
           p.title = readWittyDropdown('prof-title-select');
           p.drink = readWittyDropdown('prof-drink-select');
