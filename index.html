@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Noel-it-All: Holiday HQ • Prism and Pixel</title>
+  <style>
+    :root {
+      --font-display: Georgia, 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --card-bg: rgba(255, 251, 242, 0.60);
+      --card-border: rgba(217, 175, 59, 0.78);
+      --card-shadow: 0 12px 30px rgba(6, 12, 34, 0.30);
+      --text-main: #16203c;
+      --text-muted: #334155;
+      --pill-bar-bg: rgba(11, 23, 61, 0.68);
+      --pill-active-bg: #fffbeb;
+      --pill-active-text: #16203c;
+      --pill-text: #fde68a;
+      --input-bg: rgba(255, 255, 255, 0.84);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; overflow-x: hidden; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      line-height: 1.45;
+      transition: background 0.3s ease, color 0.25s ease;
+    }
+
+    /* ============ 4 PERSONAL VISUAL THEMES (HIGH-VISIBILITY BACKGROUNDS + TRANSLUCENCY) ============ */
+    /* 1. Jewel Pop-Up Card */
+    body.theme-jewel {
+      --card-bg: rgba(255, 251, 242, 0.62);
+      --card-border: rgba(217, 175, 59, 0.82);
+      --text-main: #111b36;
+      --text-muted: #334155;
+      --pill-bar-bg: rgba(10, 22, 62, 0.66);
+      --pill-active-bg: linear-gradient(135deg, #fffbeb, #fde68a);
+      --pill-active-text: #16203c;
+      --pill-text: #fde68a;
+      background: radial-gradient(circle at 22% 14%, #254ca8 0%, #0d2154 52%, #050c24 100%);
+    }
+
+    /* 2. Holly Jolly Patchwork */
+    body.theme-patchwork {
+      --card-bg: rgba(253, 246, 235, 0.64);
+      --card-border: rgba(153, 27, 27, 0.72);
+      --text-main: #211510;
+      --text-muted: #4a382e;
+      --pill-bar-bg: rgba(20, 54, 36, 0.72);
+      --pill-active-bg: #fef2f2;
+      --pill-active-text: #7f1d1d;
+      --pill-text: #fef3c7;
+      background-color: #143825;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(165, 28, 28, 0.45) 0 28px, transparent 28px 56px),
+        repeating-linear-gradient(-45deg, rgba(20, 83, 45, 0.55) 0 28px, rgba(127, 29, 29, 0.30) 28px 56px),
+        radial-gradient(circle at 50% 25%, rgba(254, 243, 199, 0.16), transparent 60%);
+    }
+
+    /* 3. Tinsel & Pom-Pom Tacky */
+    body.theme-tinsel {
+      --card-bg: rgba(255, 255, 255, 0.60);
+      --card-border: rgba(22, 163, 74, 0.80);
+      --text-main: #0f172a;
+      --text-muted: #1e293b;
+      --pill-bar-bg: rgba(18, 82, 43, 0.72);
+      --pill-active-bg: linear-gradient(135deg, #fef08a, #fde047);
+      --pill-active-text: #991b1b;
+      --pill-text: #ffffff;
+      background-color: #991b1b;
+      background-image:
+        repeating-linear-gradient(135deg, rgba(22, 163, 74, 0.46) 0 22px, rgba(250, 204, 21, 0.30) 22px 28px, transparent 28px 56px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 4px, transparent 4px 12px),
+        radial-gradient(circle at 80% 15%, rgba(250, 204, 21, 0.34), transparent 45%);
+    }
+
+    /* 4. The WNY Glow */
+    body.theme-wnyglow {
+      --card-bg: rgba(12, 20, 40, 0.54);
+      --card-border: rgba(96, 165, 250, 0.56);
+      --text-main: #f8fafc;
+      --text-muted: #e2e8f0;
+      --pill-bar-bg: rgba(12, 20, 40, 0.64);
+      --pill-active-bg: rgba(30, 41, 59, 0.92);
+      --pill-active-text: #fde047;
+      --pill-text: #e2e8f0;
+      --input-bg: rgba(15, 23, 42, 0.78);
+      background: radial-gradient(ellipse at top, #1b3873 0%, #081026 58%, #02050d 100%);
+    }
+
+    /* Reading Nook Calm Accessibility Mode */
+    body.reading-nook {
+      --card-bg: rgba(253, 249, 242, 0.96) !important;
+      --card-border: rgba(168, 148, 122, 0.50) !important;
+      --card-shadow: 0 4px 14px rgba(68, 53, 38, 0.08) !important;
+      --text-main: #2b231d !important;
+      --text-muted: #615347 !important;
+      --pill-bar-bg: rgba(235, 224, 208, 0.96) !important;
+      --pill-active-bg: #fffdf8 !important;
+      --pill-active-text: #2b231d !important;
+      --pill-text: #5a4c40 !important;
+      --input-bg: #fffdf9 !important;
+      background: #efe7da !important;
+      background-image: none !important;
+    }
+    body.reading-nook *, body.reading-nook *::before, body.reading-nook *::after {
+      animation: none !important;
+      transition-duration: 0.05s !important;
+    }
+
+    /* ============ LAYOUT & TYPOGRAPHY ============ */
+    .shell { position: relative; z-index: 10; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding-left: 14px; padding-right: 14px; }
+    .font-display { font-family: var(--font-display); }
+    .muted { color: var(--text-muted); }
+
+    /* Translucent Card + Theme Whimsy */
+    .glass-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Header Theme-Specific Whimsy */
+    .header-card {
+      position: relative;
+      overflow: visible;
+    }
+    .header-whimsy-overlay {
+      position: absolute;
+      inset: -4px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Theme 1 Whimsy: Gold foil corner stars + pop-up shadow */
+    body.theme-jewel:not(.reading-nook) .glass-card {
+      box-shadow: 0 12px 28px rgba(4, 10, 32, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.70);
+    }
+    body.theme-jewel:not(.reading-nook) .glass-card::before {
+      content: "✦";
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 13px;
+      color: #d97706;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    /* Theme 2 Whimsy: Stitched dashed inner seam + knitted button dots */
+    body.theme-patchwork:not(.reading-nook) .glass-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1.5px dashed rgba(153, 27, 27, 0.48);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    body.theme-patchwork:not(.reading-nook) .glass-card::before {
+      content: "🔘";
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 12px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* Theme 3 Whimsy: Tinsel shimmer top border + 3D Pom-Poms */
+    body.theme-tinsel:not(.reading-nook) .glass-card {
+      border: 2px solid rgba(22, 163, 74, 0.82);
+      box-shadow: 0 10px 24px rgba(127, 29, 29, 0.35), inset 0 3px 0 rgba(250, 204, 21, 0.72);
+    }
+    body.theme-tinsel:not(.reading-nook) .pom-row { display: flex; }
+    .pom-row { display: none; gap: 5px; align-items: center; }
+    .pom { width: 10px; height: 10px; border-radius: 999px; box-shadow: inset -2px -2px 3px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.25); }
+
+    /* Theme 4 Whimsy: Glowing neon aura + multi-color bulb dots */
+    body.theme-wnyglow:not(.reading-nook) .glass-card {
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.60), 0 0 22px rgba(96, 165, 250, 0.22), inset 0 1px 0 rgba(147, 197, 253, 0.28);
+    }
+    body.theme-wnyglow:not(.reading-nook) .glow-bulbs { display: flex; }
+    .glow-bulbs { display: none; gap: 6px; align-items: center; }
+    .glow-dot { width: 8px; height: 8px; border-radius: 999px; box-shadow: 0 0 8px currentColor; }
+
+    /* Rotating Jewel Headers */
+    .jewel-head { padding: 8px 12px; border-radius: 12px; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    body.theme-jewel:not(.reading-nook) .jh-0 { background: linear-gradient(135deg, #047857, #065f46); color: #fffbeb; }
+    body.theme-jewel:not(.reading-nook) .jh-1 { background: linear-gradient(135deg, #9f1239, #881337); color: #fffbeb; }
+    body.theme-jewel:not(.reading-nook) .jh-2 { background: linear-gradient(135deg, #1d4ed8, #1e3a8a); color: #fffbeb; }
+    body.theme-jewel:not(.reading-nook) .jh-3 { background: linear-gradient(135deg, #7e22ce, #581c87); color: #fffbeb; }
+    body:not(.theme-jewel) .jewel-head, body.reading-nook .jewel-head {
+      padding: 0 0 6px 0;
+      border-bottom: 1.5px solid var(--card-border);
+      border-radius: 0;
+      color: var(--text-main);
+    }
+
+    /* Top Candy Sticky Bar + Theme-Specific Pill Whimsy */
+    .candy-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--pill-bar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--card-border);
+      padding: 10px 0;
+    }
+    body.theme-jewel:not(.reading-nook) .candy-bar {
+      border-bottom: 2px solid #f59e0b;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.22);
+    }
+    body.theme-patchwork:not(.reading-nook) .candy-bar {
+      border-bottom: 3px dashed #fef3c7;
+      background-image: repeating-linear-gradient(90deg, rgba(153,27,27,0.22) 0 18px, rgba(20,83,45,0.22) 18px 36px);
+    }
+    body.theme-tinsel:not(.reading-nook) .candy-bar {
+      background-image: linear-gradient(90deg, rgba(220,38,38,0.28), rgba(250,204,21,0.32), rgba(22,163,74,0.28), rgba(250,204,21,0.32));
+      border-bottom: 3px dotted #fde047;
+    }
+    body.theme-wnyglow:not(.reading-nook) .candy-bar {
+      box-shadow: 0 4px 24px rgba(56, 189, 248, 0.30);
+      border-bottom: 2px solid rgba(253, 224, 71, 0.55);
+    }
+
+    .candy-scroll { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .candy-pill {
+      border: 1.5px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: var(--pill-text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 14px;
+      min-height: 42px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .candy-pill.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+    body.theme-jewel:not(.reading-nook) .candy-pill { border-color: rgba(251,191,36,0.38); }
+    body.theme-jewel:not(.reading-nook) .candy-pill.active { box-shadow: 0 0 14px rgba(251, 191, 36, 0.55); }
+    body.theme-jewel:not(.reading-nook) .candy-pill.active::after { content: " 💎"; font-size: 11px; }
+
+    body.theme-patchwork:not(.reading-nook) .candy-pill { border: 1.5px dashed rgba(254, 243, 199, 0.45); }
+    body.theme-patchwork:not(.reading-nook) .candy-pill.active { border: 2px dashed #991b1b; }
+    body.theme-patchwork:not(.reading-nook) .candy-pill.active::after { content: " 🧶"; font-size: 11px; }
+
+    body.theme-tinsel:not(.reading-nook) .candy-pill { border: 1.5px dotted rgba(254, 240, 138, 0.55); }
+    body.theme-tinsel:not(.reading-nook) .candy-pill.active { border: 2px solid #16a34a; box-shadow: 0 0 14px rgba(250, 204, 21, 0.6); }
+    body.theme-tinsel:not(.reading-nook) .candy-pill.active::after { content: " ✨"; font-size: 11px; }
+
+    body.theme-wnyglow:not(.reading-nook) .candy-pill { border-color: rgba(96, 165, 250, 0.42); }
+    body.theme-wnyglow:not(.reading-nook) .candy-pill.active { border-color: #fde047; box-shadow: 0 0 18px rgba(253, 224, 71, 0.65); }
+    body.theme-wnyglow:not(.reading-nook) .candy-pill.active::after { content: " 💡"; font-size: 11px; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 12px; border-radius: 999px; }
+    .btn-red { background: #b91c1c; color: #ffffff; }
+    .btn-green { background: #047857; color: #ffffff; }
+    .btn-gold { background: #f59e0b; color: #0f172a; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: var(--text-main); border-color: var(--card-border); }
+    .btn-del { min-height: 36px; min-width: 36px; padding: 4px 10px; border-radius: 999px; background: rgba(185, 28, 28, 0.14); color: var(--text-main); border: 1px solid rgba(185, 28, 28, 0.40); font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .hq-input, .hq-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    body.theme-wnyglow:not(.reading-nook) .hq-select option { background: #0f172a; color: #f8fafc; }
+    .field-label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; margin-bottom: 4px; }
+
+    /* Grids & Cards */
+    .grid-3x3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
+    .grid-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-days { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+
+    .sub-box {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Ambient Backdrop & Animations */
+    #theme-backdrop { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.30; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.22); } }
+    @keyframes bulbGlow { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; filter: drop-shadow(0 0 10px currentColor); } }
+    @keyframes snow { 0% { transform: translateY(-10vh) translateX(0); opacity: 0; } 18% { opacity: 0.90; } 100% { transform: translateY(105vh) translateX(16px); opacity: 0; } }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes waxCrack { 0% { transform: scale(1); } 40% { transform: scale(1.12) rotate(-8deg); } 100% { transform: scale(0.1) rotate(22deg); opacity: 0; } }
+    .star-twinkle { position: absolute; animation: twinkle 3.2s ease-in-out infinite; }
+    .bulb-glow { animation: bulbGlow 2.0s ease-in-out infinite; }
+    .snowflake { position: absolute; animation: snow linear infinite; }
+    .float-slow { position: absolute; animation: floatSlow 5.5s ease-in-out infinite; }
+    .wax-cracking { animation: waxCrack 0.48s ease-out forwards; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; padding: 20px; }
+
+    #toast-root {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: calc(100% - 28px);
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      padding: 10px 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    #sleigher-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 55; display: none; }
+    body.sleigher-active #sleigher-canvas { display: block; }
+    .hidden { display: none !important; }
+
+    @media print {
+      header, nav, footer, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .glass-card { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body class="theme-jewel">
+  <div id="theme-backdrop" aria-hidden="true"></div>
+  <canvas id="sleigher-canvas" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <!-- HEADER WITH THEME-SPECIFIC WHIMSY BORDER -->
+    <header class="container" style="padding-top: 14px; padding-bottom: 8px;">
+      <div class="glass-card header-card" style="padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <div id="header-whimsy" class="header-whimsy-overlay" aria-hidden="true"></div>
+
+        <button id="header-title-btn" type="button" style="background: none; border: none; color: inherit; text-align: left; cursor: pointer; padding: 0; position: relative; z-index: 3;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 26px;" aria-hidden="true">🎄</span>
+            <span class="font-display" style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em;">Noel-it-All</span>
+            <span id="dr-pepper-badge" style="background: #881337; color: #fef3c7; border: 1px solid rgba(251,191,36,0.7); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 800; cursor: pointer;" title="23 Flavors of Holiday Cheer">23</span>
+          </div>
+          <div class="muted" style="font-size: 12px; font-weight: 600; margin-top: 2px;">Holiday HQ • Dec 19 – Jan 4 • WNY</div>
+        </button>
+
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; position: relative; z-index: 3;">
+          <button id="quick-theme-btn" type="button" class="btn btn-ghost btn-sm" title="Switch visual theme">🎨 Theme</button>
+          <span id="sync-status-pill" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--card-border);opacity:0.88;">☁️ Connecting...</span>
+          <button id="reading-nook-btn" type="button" class="btn btn-ghost btn-sm" aria-pressed="false">📖 Reading Nook</button>
+          <button id="sound-toggle-btn" type="button" class="btn btn-ghost btn-sm" title="Toggle festive sound effects">🔊</button>
+          <button id="active-elf-pill" type="button" class="btn btn-gold btn-sm">
+            <span id="active-elf-avatar">🧝</span>
+            <span id="active-elf-label">Who's Sleighing?</span>
+            <span>▾</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STICKY TOP CANDY PILL BAR -->
+    <nav class="candy-bar" aria-label="Main holiday hubs">
+      <div class="container">
+        <div class="candy-scroll" id="candy-nav">
+          <button type="button" data-tab="days" class="candy-pill active">📅 17 Days</button>
+          <button type="button" data-tab="ideas" class="candy-pill">📍 Ideas</button>
+          <button type="button" data-tab="groceries" class="candy-pill">🛒 Groceries</button>
+          <button type="button" data-tab="lounge" class="candy-pill">🎲 Lounge</button>
+          <button type="button" data-tab="nicelist" class="candy-pill">📜 Nice List</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" class="container" style="flex: 1; padding-top: 18px; padding-bottom: 18px; display: flex; flex-direction: column; gap: 18px;">
+      <div class="glass-card" style="padding: 20px; text-align: center;">Loading Holiday HQ...</div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="container" style="padding-top: 10px; padding-bottom: 22px;">
+      <div class="glass-card" style="padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 600;">
+          Prism and Pixel • Inaugural Project • Made with 23 Flavors of Holiday Cheer • Dec 19 – Jan 4 • WNY
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; margin: 0 auto;">
+          <button id="konami-clue-btn" type="button" class="btn btn-ghost btn-sm" style="font-family: monospace; font-size: 11px;">↑↑↓↓←→←→BA</button>
+          <button id="footer-switch-elf-btn" type="button" class="btn btn-red btn-sm">Switch Elf</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal-root" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modal-box" class="glass-card modal-card"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-root"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      try {
+        console.log(
+          "%c   *\n  /.\\\n /o..\\\n /..o\\\n/.o..o\\\n  |_|\n\nWelcome to Noel-it-All — Built with zero bloat and 23 flavors of Dr Pepper.\nPrism and Pixel • Inaugural Project • Dec 19 – Jan 4 • WNY",
+          "color: #fbbf24; background: #091538; font-family: monospace; font-size: 12px; padding: 10px 14px; border-radius: 8px;"
+        );
+      } catch (e) {}
+
+      const STORAGE_KEY = 'noel_it_all_hq_v2';
+      const DEVICE_KEY = 'noel_it_all_device_v1';
+      const FIREBASE_DB_URL = 'https://noel-it-all-holiday-hq-default-rtdb.firebaseio.com';
+      const SHARED_KEYS = [
+        'profiles', 'days', 'memories', 'ideas', 'groceries', 'games',
+        'movies', 'jukebox', 'nowPlayingId', 'ledger', 'missions',
+        'warmFuzzies', 'quotes', 'quizMode', 'wordIndex', 'drPepperTapped', 'konamiUnlocked'
+      ];
+
+      const ADULT_ELVES = ['Billie', 'Fred', 'Daniel', 'Brooke', 'Drew', 'Austin', 'Kevin', 'Mar', 'Meghan'];
+      const JUNIOR_ELVES = ['Heidi', 'Lily', 'Sawyer', 'Lockett'];
+      const ALL_ELVES = [...ADULT_ELVES, ...JUNIOR_ELVES];
+      const WORD_SNOBS = ['Billie', 'Brooke'];
+
+      const ELF_EMOJIS = {
+        Billie: '🧣', Fred: '🦌', Daniel: '🛷',
+        Brooke: '✒️', Drew: '🪵', Austin: '🎸',
+        Kevin: '☕', Mar: '🍪', Meghan: '📋',
+        Heidi: '🌟', Lily: '❄️', Sawyer: '⛄', Lockett: '🧦'
+      };
+
+      const THEMES = [
+        { id: 'jewel', name: 'Jewel Pop-Up Card' },
+        { id: 'patchwork', name: 'Holly Jolly Patchwork' },
+        { id: 'tinsel', name: 'Tinsel & Pom-Pom Tacky' },
+        { id: 'wnyglow', name: 'The WNY Glow' }
+      ];
+
+      const HOUSE_COLORS = ['#b91c1c', '#047857', '#1d4ed8', '#7e22ce', '#d97706'];
+      function renderMiniHouseSvg(idx) {
+        const c = HOUSE_COLORS[idx % HOUSE_COLORS.length];
+        return `<svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true" style="flex-shrink:0;">
+          <polygon points="13,1 25,11 1,11" fill="${c}" stroke="#fffbeb" stroke-width="1.2"/>
+          <rect x="4" y="11" width="18" height="12" rx="2" fill="#fffbeb" stroke="${c}" stroke-width="1.4"/>
+          <rect x="10.5" y="15" width="5" height="8" rx="1" fill="${c}"/>
+          <circle cx="13" cy="7" r="1.5" fill="#fde047"/>
+        </svg>`;
+      }
+
+      const ELF_TITLE_OPTIONS = [
+        'Chief Eggnog Inspector',
+        'Claus-trophobic Introvert',
+        'Sleigh My Name, Sleigh My Name',
+        'Resting Grinch Face',
+        'Rebel Without a Claus',
+        'The Wrap Artist',
+        'Treason’s Greetings',
+        'Son of a Nutcracker',
+        'Fleece Navidad',
+        'Up to Snow Good'
+      ];
+
+      const DRINK_OPTIONS = [
+        'Ice-Cold Dr Pepper (23 Flavors of Holiday Cheer)',
+        'Chilled Prosecco (Pop, Fizz, Clink)',
+        'Crisp Sauvignon Blanc (Sleigh-vignon Blanc)',
+        'Oat Milk Cortado (Civilized Elf)',
+        'Peppermint Mocha (Extra Whip, Zero Regrets)',
+        'Spiked Eggnog (Strictly Medicinal)',
+        'Hot Cocoa with a Mountain of Marshmallows',
+        'Iced Coffee Regardless of Wind Chill'
+      ];
+
+      const MEAL_VIBE_OPTIONS = [
+        'Home-Cooked Holiday Feast',
+        'Leftovers Buffet (Every Elf for Themselves)',
+        'Takeout & Pajamas',
+        'Dining Out in WNY',
+        'Appetizer & Charcuterie Free-for-All'
+      ];
+
+      const IDEA_TAGS = ['Out & About', 'Cozy at Home', 'Holiday Lights / Drive', 'Dining / Drinks'];
+      const GROCERY_CATEGORIES = ['Beverages & Cheer', 'Breakfast & Brunch', 'Dinner & Sides', 'Snacks & Sweets', 'Household & Paper'];
+      const MISSION_TEMPLATES = [
+        'Operation: Cookie Heist',
+        'The Stealth Refill',
+        'Compliment Ambush',
+        'Movie Quote Smuggler',
+        'Cozy Blanket Ninja',
+        'Jukebox Hijack',
+        'Dish Duty Phantom'
+      ];
+
+      const LEDGER_PRESETS = [
+        { label: 'Heroic Use of the Oxford Comma / Elite Pun Craft (+2 pts)', pts: 2, reason: 'Heroic Use of the Oxford Comma / Elite Pun Craft' },
+        { label: 'Semicolon Misuse or Missing Serial Comma (-1 pt)', pts: -1, reason: 'Semicolon Misuse or Missing Serial Comma' },
+        { label: 'Unprompted Kitchen Cleanup Heroics (+2 pts)', pts: 2, reason: 'Unprompted Kitchen Cleanup Heroics' },
+        { label: 'Dr Pepper Stock Restock Run (+1 pt)', pts: 1, reason: 'Dr Pepper Stock Restock Run' },
+        { label: 'Spoiled the Holiday Movie Ending (-2 pts)', pts: -2, reason: 'Spoiled the Holiday Movie Ending' },
+        { label: 'Ate the Last Frosted Sugar Cookie (-1 pt)', pts: -1, reason: 'Ate the Last Frosted Sugar Cookie' }
+      ];
+
+      const WORDS_OF_THE_SLEIGH = [
+        { word: 'Apricity', pos: 'noun', pron: 'uh-PRIS-ih-tee', def: 'The warmth of the sun in winter.', etym: 'Coined in 1623 from Latin apricus ("warmed by the sun").' },
+        { word: 'Cacoethes', pos: 'noun', pron: 'kak-oh-EE-theez', def: 'An irresistible urge to do something inadvisable (like one more cookie).', etym: 'From Greek kakoethes ("bad habit").' },
+        { word: 'Psithurism', pos: 'noun', pron: 'SITH-yoo-riz-um', def: 'The sound of wind rustling through winter pine trees.', etym: 'From Greek psithuros ("whispering").' },
+        { word: 'Gemütlichkeit', pos: 'noun', pron: 'guh-MOOT-likh-kyte', def: 'A cozy, warm, and cheerful sense of belonging with family.', etym: 'German, from Gemüt ("heart, spirit, and feeling").' },
+        { word: 'Jule', pos: 'noun', pron: 'YOOL', def: 'The midwinter solstice feast and festival of light.', etym: 'From Old Norse jól, ancestral cousin of English Yule.' },
+        { word: 'Twinkling', pos: 'noun', pron: 'TWING-kling', def: 'A brief, bright flash of light or a moment as quick as a wink.', etym: 'Old English twinclian ("to glitter, sparkle, or blink").' }
+      ];
+
+      const LEFTOVER_LOTTERY_COMBOS = [
+        'Holiday Ham & Sharp Cheddar Waffle Melts',
+        'Turkey, Stuffing, and Cranberry Quesadillas',
+        'Loaded Baked Potato Bar with All the Trimmings',
+        'Breakfast-for-Dinner: French Toast, Bacon, and Hot Cocoa',
+        'Cozy Soup, Crusty Bread, and Charcuterie Grazing Board',
+        'Takeout Roulette + Pajama Dance Party'
+      ];
+
+      function buildDefaultDays() {
+        const specs = [
+          {
+            date: '2026-12-19', label: 'Sat, Dec 19', title: 'Kickoff / Arrival & Tree Lighting',
+            events: [
+              'Tree Lighting & Welcome Cheers',
+              'Brooke lands at YYZ (4:15 PM) — Lufthansa/United Conf #GF1G55 (LH 175 BER 9:40 AM → FRA 10:50 AM; 2h 30m layover; LH 470 FRA 1:20 PM → YYZ 4:15 PM; outbound UA 962 Jan 8, 2027 EWR 5:50 PM → BER 7:55 AM +1)'
+            ]
+          },
+          { date: '2026-12-20', label: 'Sun, Dec 20', title: 'Open Winter Day', events: [] },
+          { date: '2026-12-21', label: 'Mon, Dec 21', title: 'Dinner with Santa at The Roycroft Inn', events: ['Dinner with Santa at The Roycroft Inn (5:00 PM)'] },
+          { date: '2026-12-22', label: 'Tue, Dec 22', title: 'Open Winter Day', events: [] },
+          { date: '2026-12-23', label: 'Wed, Dec 23', title: 'Open Winter Day', events: [] },
+          { date: '2026-12-24', label: 'Thu, Dec 24', title: 'Christmas Eve', events: ['Christmas Eve — dinner at Colden House'] },
+          { date: '2026-12-25', label: 'Fri, Dec 25', title: 'Christmas Day', events: ['Christmas Day — Dinner at Family Homestead'] },
+          { date: '2026-12-26', label: 'Sat, Dec 26', title: 'Open Winter Day', events: [] },
+          {
+            date: '2026-12-27', label: 'Sun, Dec 27', title: 'BUF Airport Pickup',
+            events: ['BUF Airport Pickup for Daniel, Sawyer, and Lockett (WN #988 arrives 5:45 PM) — Southwest Conf #2DKB3B (DEN 12:45 PM → BUF 5:45 PM)']
+          },
+          { date: '2026-12-28', label: 'Mon, Dec 28', title: 'Open Winter Day', events: [] },
+          { date: '2026-12-29', label: 'Tue, Dec 29', title: 'Open Winter Day', events: [] },
+          { date: '2026-12-30', label: 'Wed, Dec 30', title: 'Open Winter Day', events: [] },
+          { date: '2026-12-31', label: 'Thu, Dec 31', title: "New Year's Eve", events: ["New Year's Eve Celebration"] },
+          { date: '2027-01-01', label: 'Fri, Jan 1', title: "New Year's Day", events: ["New Year's Day Pajama Brunch"] },
+          { date: '2027-01-02', label: 'Sat, Jan 2', title: 'Open Winter Day', events: [] },
+          {
+            date: '2027-01-03', label: 'Sun, Jan 3', title: 'BUF Airport Drop-off',
+            events: ['BUF Airport Drop-off for Daniel, Sawyer, and Lockett (6:30 AM for 8:35 AM WN #1316 flight → DEN 10:25 AM)']
+          },
+          { date: '2027-01-04', label: 'Mon, Jan 4', title: 'Farewell & Wrap-Up', events: ['Farewell & Wrap-Up Storybook Ceremony'] }
+        ];
+        return specs.map(d => ({ ...d, mealVibe: '', mealChef: '', mealNote: '' }));
+      }
+
+      function buildInitialState() {
+        const profiles = {};
+        ALL_ELVES.forEach(name => {
+          profiles[name] = {
+            name,
+            role: JUNIOR_ELVES.includes(name) ? 'Junior Elf' : 'Adult Elf',
+            pin: '',
+            theme: 'jewel',
+            readingNook: false,
+            dates: '',
+            title: '',
+            drink: '',
+            dietary: '',
+            points: 0,
+            badges: WORD_SNOBS.includes(name) ? ['Oxford Comma Purist'] : []
+          };
+        });
+
+        return {
+          activeElf: null,
+          activeTab: 'days',
+          previewTheme: 'jewel',
+          soundEnabled: true,
+          konamiUnlocked: false,
+          sleigherActive: false,
+          drPepperTapped: false,
+          wordIndex: 0,
+          selectedDayDate: '2026-12-19',
+          profiles,
+          days: buildDefaultDays(),
+          memories: [],
+          ideas: [
+            { id: 'idea-1', title: 'Tues. 12/29 Twang Gang 6pm $10 SPORTSMENS', tag: 'Out & About', details: 'Live music at Sportsmens Tavern on Tuesday, Dec 29 at 6:00 PM ($10 cover).', votes: 2, author: 'Holiday HQ' },
+            { id: 'idea-2', title: 'Trivia Night in East Aurora', tag: 'Dining / Drinks', details: 'Mister’s Bar & Lanes — Tuesdays at 7:00 PM; 42 North Brewing Company — Wednesdays at 7:00 PM.', votes: 2, author: 'Holiday HQ' }
+          ],
+          groceries: [
+            { id: 'groc-1', name: 'Cases of Dr Pepper', category: 'Beverages & Cheer', status: 'Needed', author: 'Holiday HQ' },
+            { id: 'groc-2', name: 'Chilled Prosecco', category: 'Beverages & Cheer', status: 'Needed', author: 'Holiday HQ' },
+            { id: 'groc-3', name: 'Crisp Sauvignon Blanc', category: 'Beverages & Cheer', status: 'Needed', author: 'Holiday HQ' }
+          ],
+          games: [
+            { id: 'game-1', name: 'Codenames', category: 'Party & Wordplay' },
+            { id: 'game-2', name: 'Euchre Tournament', category: 'Cards' },
+            { id: 'game-3', name: 'Ticket to Ride', category: 'Board Game' },
+            { id: 'game-4', name: 'Telestrations', category: 'Party & Sketch' }
+          ],
+          movies: [
+            { id: 'mov-1', name: 'Elf', votes: 3, author: 'Holiday HQ' },
+            { id: 'mov-2', name: 'National Lampoon’s Christmas Vacation', votes: 3, author: 'Holiday HQ' },
+            { id: 'mov-3', name: 'The Holiday', votes: 2, author: 'Holiday HQ' }
+          ],
+          jukebox: [
+            { id: 'trk-1', title: 'All I Want for Christmas Is You — Mariah Carey', votes: 2, author: 'Holiday HQ' },
+            { id: 'trk-2', title: 'Fairytale of New York — The Pogues', votes: 2, author: 'Holiday HQ' },
+            { id: 'trk-3', title: 'Feliz Navidad — José Feliciano', votes: 2, author: 'Holiday HQ' }
+          ],
+          nowPlayingId: 'trk-1',
+          ledger: [],
+          missions: [],
+          warmFuzzies: [],
+          quotes: [],
+          quizMode: false
+        };
+      }
+
+      function loadDevicePrefs() {
+        try {
+          const raw = localStorage.getItem(DEVICE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) { return {}; }
+      }
+
+      function saveDevicePrefs() {
+        try {
+          localStorage.setItem(DEVICE_KEY, JSON.stringify({
+            activeElf: state.activeElf,
+            previewTheme: state.previewTheme,
+            soundEnabled: state.soundEnabled,
+            selectedDayDate: state.selectedDayDate
+          }));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const dev = loadDevicePrefs();
+          const def = buildInitialState();
+          if (!raw) return { ...def, ...dev };
+          const parsed = JSON.parse(raw);
+          return { ...def, ...parsed, ...dev, profiles: { ...def.profiles, ...(parsed.profiles || {}) } };
+        } catch (e) {
+          return buildInitialState();
+        }
+      }
+
+      let state = loadState();
+      let lastUndoAction = null;
+      let syncTimer = null;
+
+      function setSyncBadge(text) {
+        const el = document.getElementById('sync-status-pill');
+        if (el) el.textContent = text;
+      }
+
+      function extractSharedState() {
+        const payload = {};
+        SHARED_KEYS.forEach(k => { payload[k] = state[k]; });
+        payload._updatedAt = Date.now();
+        return payload;
+      }
+
+      function applySharedState(cloud) {
+        if (!cloud || typeof cloud !== 'object') return;
+        const def = buildInitialState();
+        SHARED_KEYS.forEach(k => {
+          if (cloud[k] !== undefined) {
+            state[k] = k === 'profiles' ? { ...def.profiles, ...cloud.profiles } : cloud[k];
+          }
+        });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      async function pushCloudState() {
+        setSyncBadge('☁️ Syncing...');
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/hq_state.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(extractSharedState())
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          setSyncBadge('☁️ Synced');
+        } catch (e) {
+          setSyncBadge('📱 Local Only');
+        }
+      }
+
+      async function pullCloudState(isInitial = false) {
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/hq_state.json`);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data === null) {
+            if (isInitial) await pushCloudState();
+            else setSyncBadge('☁️ Synced');
+            return;
+          }
+          applySharedState(data);
+          applyThemeAndNook();
+          const focused = document.activeElement;
+          const isTyping = focused && ['INPUT', 'TEXTAREA', 'SELECT'].includes(focused.tagName);
+          if (!isTyping && !wheelSpinning) renderActiveTab();
+          setSyncBadge('☁️ Synced');
+        } catch (e) {
+          setSyncBadge('📱 Local Only');
+        }
+      }
+
+      function saveState() {
+        saveDevicePrefs();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        if (syncTimer) clearTimeout(syncTimer);
+        syncTimer = setTimeout(pushCloudState, 250);
+      }
+
+      /* ============ AUDIO ============ */
+      let audioCtx = null;
+      function playTone(freq, duration = 0.12, type = 'sine', vol = 0.06) {
+        if (!state.soundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+      function playChime() {
+        playTone(523.25, 0.11, 'triangle', 0.06);
+        setTimeout(() => playTone(659.25, 0.13, 'triangle', 0.06), 80);
+        setTimeout(() => playTone(783.99, 0.20, 'triangle', 0.06), 160);
+      }
+
+      /* ============ HELPERS ============ */
+      function esc(str) {
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function getActiveProfile() { return state.activeElf ? state.profiles[state.activeElf] : null; }
+      function getActorName() { return state.activeElf || 'Guest Elf'; }
+      function getCurrentThemeId() {
+        const p = getActiveProfile();
+        return p ? p.theme : (state.previewTheme || 'jewel');
+      }
+
+      function showToast(msg, emoji = '✨', undoFn = null) {
+        const root = document.getElementById('toast-root');
+        const el = document.createElement('div');
+        el.className = 'glass-card toast-item';
+        const span = document.createElement('span');
+        span.textContent = `${emoji} ${msg}`;
+        el.appendChild(span);
+        if (undoFn) {
+          lastUndoAction = undoFn;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-gold btn-sm';
+          btn.textContent = 'Undo';
+          btn.onclick = () => { if (lastUndoAction) { const fn = lastUndoAction; lastUndoAction = null; fn(); el.remove(); } };
+          el.appendChild(btn);
+        }
+        root.appendChild(el);
+        setTimeout(() => { if (el.parentNode) el.remove(); }, undoFn ? 5000 : 2800);
+      }
+
+      function openModal(html) {
+        const root = document.getElementById('modal-root');
+        document.getElementById('modal-box').innerHTML = html;
+        root.classList.add('open');
+      }
+      function closeModal() { document.getElementById('modal-root').classList.remove('open'); }
+      document.getElementById('modal-root').addEventListener('click', (e) => { if (e.target.id === 'modal-root') closeModal(); });
+
+      /* ============ WITTY UNSELECTED DROPDOWN + CUSTOM INPUT ============ */
+      function renderWittyDropdown({ id, label, prompt, options, value = '', customPlaceholder = 'Enter your own custom value...' }) {
+        const isPreset = value && options.includes(value);
+        const isCustom = value && !options.includes(value);
+        return `
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            ${label ? `<label for="${esc(id)}" class="field-label">${esc(label)}</label>` : ''}
+            <select id="${esc(id)}" class="hq-select witty-select" data-custom-target="${esc(id)}_custom_wrap">
+              <option value="" ${!value ? 'selected' : ''} disabled>${esc(prompt)}</option>
+              ${options.map(o => `<option value="${esc(o)}" ${isPreset && value === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+              <option value="__custom__" ${isCustom ? 'selected' : ''}>Custom...</option>
+            </select>
+            <div id="${esc(id)}_custom_wrap" class="${isCustom ? '' : 'hidden'}" style="margin-top:4px;">
+              <input type="text" id="${esc(id)}_custom" class="hq-input" value="${isCustom ? esc(value) : ''}" placeholder="${esc(customPlaceholder)}" />
+            </div>
+          </div>
+        `;
+      }
+
+      function readWittyDropdown(id) {
+        const sel = document.getElementById(id);
+        if (!sel) return '';
+        if (sel.value === '__custom__') {
+          const inp = document.getElementById(`${id}_custom`);
+          return inp ? inp.value.trim() : '';
+        }
+        return sel.value.trim();
+      }
+
+      document.addEventListener('change', (e) => {
+        if (e.target && e.target.classList.contains('witty-select')) {
+          const wrap = document.getElementById(e.target.getAttribute('data-custom-target'));
+          if (wrap) {
+            if (e.target.value === '__custom__') { wrap.classList.remove('hidden'); const inp = wrap.querySelector('input'); if (inp) inp.focus(); }
+            else wrap.classList.add('hidden');
+          }
+        }
+      });
+
+      /* ============ THEME, HEADER WHIMSY & DYNAMIC BACKDROP ============ */
+      function applyThemeAndNook() {
+        const p = getActiveProfile();
+        const themeId = getCurrentThemeId();
+        const nook = p ? !!p.readingNook : false;
+
+        document.body.classList.remove('theme-jewel', 'theme-patchwork', 'theme-tinsel', 'theme-wnyglow', 'reading-nook');
+        document.body.classList.add(`theme-${themeId}`);
+        if (nook) document.body.classList.add('reading-nook');
+
+        const nookBtn = document.getElementById('reading-nook-btn');
+        if (nookBtn) nookBtn.setAttribute('aria-pressed', nook ? 'true' : 'false');
+
+        const pillLabel = document.getElementById('active-elf-label');
+        const pillAvatar = document.getElementById('active-elf-avatar');
+        if (p) {
+          pillLabel.textContent = p.role === 'Junior Elf' ? `${p.name} (Junior)` : p.name;
+          pillAvatar.textContent = ELF_EMOJIS[p.name] || '🧝';
+        } else {
+          pillLabel.textContent = "Who's Sleighing?";
+          pillAvatar.textContent = '🧝';
+        }
+        renderHeaderWhimsy(themeId, nook);
+        renderBackdrop(themeId, nook);
+      }
+
+      function renderHeaderWhimsy(themeId, nook) {
+        const hw = document.getElementById('header-whimsy');
+        if (!hw) return;
+        hw.innerHTML = '';
+        if (nook) return;
+
+        if (themeId === 'wnyglow') {
+          // Full string-of-lights border around the header!
+          const colors = ['#f43f5e', '#fbbf24', '#34d399', '#60a5fa', '#c084fc'];
+          let bulbs = '';
+          for (let i = 0; i < 18; i++) {
+            const pct = 3 + i * 5.5;
+            const c = colors[i % colors.length];
+            bulbs += `<span class="bulb-glow" style="position:absolute;top:-5px;left:${pct}%;width:10px;height:10px;border-radius:999px;background:${c};color:${c};box-shadow:0 0 10px ${c};animation-delay:${(i%5)*0.35}s;"></span>`;
+            bulbs += `<span class="bulb-glow" style="position:absolute;bottom:-5px;left:${pct}%;width:10px;height:10px;border-radius:999px;background:${c};color:${c};box-shadow:0 0 10px ${c};animation-delay:${((i+2)%5)*0.35}s;"></span>`;
+          }
+          hw.innerHTML = bulbs;
+        } else if (themeId === 'tinsel') {
+          // Colorful 3D pom-poms along top and bottom of header
+          const colors = ['#ef4444', '#22c55e', '#facc15', '#3b82f6', '#ffffff'];
+          let poms = '';
+          for (let i = 0; i < 16; i++) {
+            const pct = 4 + i * 6;
+            const c = colors[i % colors.length];
+            poms += `<span style="position:absolute;top:-6px;left:${pct}%;width:12px;height:12px;border-radius:999px;background:${c};box-shadow:inset -2px -2px 3px rgba(0,0,0,0.3),0 2px 4px rgba(0,0,0,0.25);"></span>`;
+          }
+          hw.innerHTML = poms;
+        } else if (themeId === 'patchwork') {
+          // Corner knit buttons + holly sprigs
+          hw.innerHTML = `
+            <span style="position:absolute;top:-8px;left:10px;font-size:16px;">🪡</span>
+            <span style="position:absolute;top:-8px;right:10px;font-size:16px;">🧶</span>
+            <span style="position:absolute;bottom:-8px;left:14px;font-size:14px;">🔘</span>
+            <span style="position:absolute;bottom:-8px;right:14px;font-size:14px;">🔘</span>
+          `;
+        } else if (themeId === 'jewel') {
+          // Gold-foil star & gem corners on header
+          hw.innerHTML = `
+            <span style="position:absolute;top:-9px;left:12px;font-size:16px;color:#fbbf24;">✦</span>
+            <span style="position:absolute;top:-9px;right:12px;font-size:16px;color:#fbbf24;">💎</span>
+            <span style="position:absolute;bottom:-9px;left:18px;font-size:14px;color:#fbbf24;">✧</span>
+            <span style="position:absolute;bottom:-9px;right:18px;font-size:14px;color:#fbbf24;">✦</span>
+          `;
+        }
+      }
+
+      function renderBackdrop(themeId, nook) {
+        const bg = document.getElementById('theme-backdrop');
+        bg.innerHTML = '';
+        if (nook) return;
+
+        if (themeId === 'jewel') {
+          const stars = ['✦', '✧', '★', '✶', '💎'];
+          for (let i = 0; i < 36; i++) {
+            const s = document.createElement('span');
+            s.className = 'star-twinkle';
+            s.textContent = stars[i % stars.length];
+            s.style.color = i % 5 === 4 ? '#34d399' : '#fbbf24';
+            s.style.left = `${(i * 37) % 97}%`;
+            s.style.top = `${(i * 53) % 94}%`;
+            s.style.fontSize = `${12 + (i % 4) * 5}px`;
+            s.style.animationDelay = `${(i % 7) * 0.4}s`;
+            bg.appendChild(s);
+          }
+          const snow = document.createElement('div');
+          snow.innerHTML = `<svg style="position:fixed;bottom:0;left:0;width:100%;height:72px;opacity:0.32;" viewBox="0 0 1200 72" preserveAspectRatio="none"><path d="M0,72 L0,34 Q60,6 120,34 T240,34 T360,34 T480,34 T600,34 T720,34 T840,34 T960,34 T1080,34 T1200,34 L1200,72 Z" fill="#fffbeb"/></svg>`;
+          bg.appendChild(snow);
+        } else if (themeId === 'patchwork') {
+          // Rich Fair Isle knit motifs (reindeer, pine trees, snowflakes, yarn)
+          const motifs = ['❄️', '🌲', '🦌', '🧶', '❄️', '🌲'];
+          for (let i = 0; i < 28; i++) {
+            const m = document.createElement('span');
+            m.className = 'float-slow';
+            m.style.opacity = '0.28';
+            m.style.fontSize = `${20 + (i % 3) * 6}px`;
+            m.style.left = `${(i * 43) % 95}%`;
+            m.style.top = `${(i * 57) % 92}%`;
+            m.style.animationDelay = `${(i % 5) * 0.8}s`;
+            m.textContent = motifs[i % motifs.length];
+            bg.appendChild(m);
+          }
+        } else if (themeId === 'tinsel') {
+          // Dynamic 3D pom-poms + shimmering tinsel stars
+          const colors = ['#fde047', '#4ade80', '#f87171', '#60a5fa', '#ffffff'];
+          for (let i = 0; i < 28; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'float-slow';
+            dot.style.borderRadius = '999px';
+            dot.style.opacity = '0.45';
+            const size = 16 + (i % 4) * 10;
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            dot.style.background = colors[i % colors.length];
+            dot.style.boxShadow = 'inset -3px -3px 6px rgba(0,0,0,0.32), 0 4px 10px rgba(0,0,0,0.22)';
+            dot.style.left = `${(i * 39) % 95}%`;
+            dot.style.top = `${(i * 51) % 92}%`;
+            dot.style.animationDelay = `${(i % 6) * 0.7}s`;
+            bg.appendChild(dot);
+          }
+          for (let i = 0; i < 14; i++) {
+            const sp = document.createElement('span');
+            sp.className = 'star-twinkle';
+            sp.textContent = '✨';
+            sp.style.left = `${(i * 61) % 95}%`;
+            sp.style.top = `${(i * 47) % 90}%`;
+            sp.style.fontSize = '18px';
+            bg.appendChild(sp);
+          }
+        } else if (themeId === 'wnyglow') {
+          // Multiple sagging multi-color glowing string lights + bokeh orbs + falling snow + pine horizon
+          const colors = ['#f43f5e', '#fbbf24', '#34d399', '#60a5fa', '#c084fc'];
+          let svg = '<svg style="width:100%;height:140px;" viewBox="0 0 1200 140" preserveAspectRatio="none">';
+          svg += '<path d="M0,14 Q150,58 300,16 T600,18 T900,16 T1200,14" fill="none" stroke="#64748b" stroke-width="2.5"/>';
+          svg += '<path d="M0,78 Q200,126 400,78 T800,80 T1200,76" fill="none" stroke="#475569" stroke-width="2"/>';
+          for (let i = 0; i < 24; i++) {
+            const x = 25 + i * 50;
+            const y1 = 26 + Math.sin(i * 0.7) * 16;
+            const c1 = colors[i % colors.length];
+            svg += `<circle cx="${x}" cy="${y1}" r="7.5" fill="${c1}" class="bulb-glow" style="color:${c1};animation-delay:${(i % 5) * 0.35}s"/>`;
+            const y2 = 90 + Math.cos(i * 0.65) * 16;
+            const c2 = colors[(i + 2) % colors.length];
+            svg += `<circle cx="${x + 15}" cy="${y2}" r="6" fill="${c2}" class="bulb-glow" style="color:${c2};animation-delay:${((i + 2) % 5) * 0.35}s"/>`;
+          }
+          svg += '</svg>';
+          const wrap = document.createElement('div');
+          wrap.innerHTML = svg;
+          bg.appendChild(wrap);
+
+          // Soft bokeh glow orbs
+          for (let i = 0; i < 12; i++) {
+            const orb = document.createElement('div');
+            orb.style.position = 'absolute';
+            orb.style.borderRadius = '999px';
+            orb.style.width = `${55 + (i % 3) * 35}px`;
+            orb.style.height = orb.style.width;
+            orb.style.background = colors[i % colors.length];
+            orb.style.opacity = '0.14';
+            orb.style.filter = 'blur(18px)';
+            orb.style.left = `${(i * 53) % 92}%`;
+            orb.style.top = `${15 + (i * 37) % 75}%`;
+            bg.appendChild(orb);
+          }
+
+          // Falling snow (kept as user loved it!)
+          for (let i = 0; i < 26; i++) {
+            const f = document.createElement('span');
+            f.className = 'snowflake';
+            f.textContent = '❄';
+            f.style.color = 'rgba(224,242,254,0.72)';
+            f.style.left = `${(i * 41) % 97}%`;
+            f.style.fontSize = `${10 + (i % 4) * 4}px`;
+            f.style.animationDuration = `${7 + (i % 5) * 2}s`;
+            f.style.animationDelay = `${(i % 6) * 0.8}s`;
+            bg.appendChild(f);
+          }
+        }
+      }
+
+      /* ============ QUICK THEME SWITCHER MODAL (NO DESCRIPTIONS) ============ */
+      function openThemeSwitcherModal() {
+        const cur = getCurrentThemeId();
+        openModal(`
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h2 class="font-display" style="margin:0;">🎨 Choose Your Theme</h2>
+              <button type="button" id="close-skin-x" class="btn btn-ghost btn-sm">✕</button>
+            </div>
+            <div class="grid-2">
+              ${THEMES.map(t => `
+                <button type="button" data-quick-skin="${t.id}" class="btn btn-ghost" style="padding:14px; font-size:14px; font-weight:800; ${cur === t.id ? 'border-color:#f59e0b; background:rgba(251,191,36,0.28);' : ''}">
+                  ${esc(t.name)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `);
+        document.getElementById('close-skin-x').onclick = closeModal;
+        document.querySelectorAll('[data-quick-skin]').forEach(b => {
+          b.onclick = () => {
+            const tId = b.getAttribute('data-quick-skin');
+            state.previewTheme = tId;
+            if (state.activeElf && state.profiles[state.activeElf]) state.profiles[state.activeElf].theme = tId;
+            saveState(); applyThemeAndNook(); renderActiveTab(); closeModal(); playChime();
+            showToast(`Theme set to ${THEMES.find(x => x.id === tId)?.name}!`, '🎨');
+          };
+        });
+      }
+
+      /* ============ WHO'S SLEIGHING? ELF PASS ============ */
+      let kidModeOpen = false;
+
+      function openElfPassModal() {
+        const profile = getActiveProfile();
+        const adultGrid = ADULT_ELVES.map(name => {
+          const p = state.profiles[name];
+          const cur = state.activeElf === name;
+          return `
+            <button type="button" data-login-elf="${esc(name)}" class="btn btn-ghost" style="flex-direction:column; min-height:70px; padding:8px; ${cur ? 'border-color:#f59e0b; background:rgba(251,191,36,0.25);' : ''}">
+              <span style="font-size:20px;">${ELF_EMOJIS[name]}</span>
+              <span>${esc(name)}</span>
+              ${p.pin ? '<span style="font-size:10px;opacity:0.75;">🔒 PIN</span>' : ''}
+            </button>
+          `;
+        }).join('');
+
+        const juniorGrid = JUNIOR_ELVES.map(name => {
+          const cur = state.activeElf === name;
+          return `
+            <button type="button" data-login-elf="${esc(name)}" class="btn btn-ghost" style="flex-direction:column; min-height:66px; padding:8px; ${cur ? 'border-color:#047857; background:rgba(16,185,129,0.2);' : ''}">
+              <span style="font-size:20px;">${ELF_EMOJIS[name]}</span>
+              <span>${esc(name)}</span>
+              <span style="font-size:10px;opacity:0.75;">Junior Elf</span>
+            </button>
+          `;
+        }).join('');
+
+        const themeCards = THEMES.map(t => {
+          const act = getCurrentThemeId() === t.id;
+          return `
+            <button type="button" data-pick-theme="${t.id}" class="btn btn-ghost" style="padding:10px; font-weight:800; font-size:13px; ${act ? 'border-color:#f59e0b; background:rgba(251,191,36,0.25);' : ''}">
+              ${esc(t.name)}
+            </button>
+          `;
+        }).join('');
+
+        openModal(`
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div>
+                <h2 class="font-display" style="margin:0; font-size:22px;">Who's Sleighing?</h2>
+                <p class="muted" style="margin:4px 0 0; font-size:13px;">Tap your Elf Pass to auto-stamp entries, save your theme, and open your secret vault.</p>
+              </div>
+              <button type="button" id="close-modal-x" class="btn btn-ghost btn-sm">✕</button>
+            </div>
+
+            <div>
+              <div class="field-label">Adult Elves (3×3 Roster)</div>
+              <div class="grid-3x3">${adultGrid}</div>
+            </div>
+
+            <div>
+              <button type="button" id="toggle-kid-mode-btn" class="btn btn-green" style="width:100%; justify-content:space-between;">
+                <span>🧒 Kid Mode / Junior Elf Toggle (Heidi, Lily, Sawyer, and Lockett)</span>
+                <span>${kidModeOpen ? '▲' : '▼'}</span>
+              </button>
+              <div id="kid-mode-drawer" class="${kidModeOpen ? '' : 'hidden'} grid-2" style="margin-top:10px;">
+                ${juniorGrid}
+              </div>
+            </div>
+
+            ${profile ? `
+              <div class="sub-box" style="display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <span class="field-label" style="margin:0;">${esc(profile.name)}'s Theme & PIN</span>
+                  <button type="button" id="modal-nook-toggle" class="btn btn-ghost btn-sm">${profile.readingNook ? '📖 Reading Nook: On' : '📖 Reading Nook: Off'}</button>
+                </div>
+                <div class="grid-2">${themeCards}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                  <input type="password" id="elf-pin-input" maxlength="4" inputmode="numeric" class="hq-input" style="max-width:170px;" placeholder="${profile.pin ? 'Change 4-digit PIN' : 'Optional 4-digit PIN'}" />
+                  <button type="button" id="save-pin-btn" class="btn btn-gold btn-sm">Save PIN</button>
+                  ${profile.pin ? '<button type="button" id="clear-pin-btn" class="btn btn-ghost btn-sm">Clear PIN</button>' : ''}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `);
+
+        document.getElementById('close-modal-x').onclick = closeModal;
+        document.getElementById('toggle-kid-mode-btn').onclick = () => { kidModeOpen = !kidModeOpen; openElfPassModal(); };
+        document.querySelectorAll('[data-login-elf]').forEach(b => { b.onclick = () => attemptElfLogin(b.getAttribute('data-login-elf')); });
+        document.querySelectorAll('[data-pick-theme]').forEach(b => {
+          b.onclick = () => {
+            if (!state.activeElf) return;
+            state.profiles[state.activeElf].theme = b.getAttribute('data-pick-theme');
+            saveState(); applyThemeAndNook(); openElfPassModal(); renderActiveTab(); playChime();
+          };
+        });
+        const nt = document.getElementById('modal-nook-toggle');
+        if (nt) nt.onclick = () => {
+          state.profiles[state.activeElf].readingNook = !state.profiles[state.activeElf].readingNook;
+          saveState(); applyThemeAndNook(); openElfPassModal();
+        };
+        const sp = document.getElementById('save-pin-btn');
+        if (sp) sp.onclick = () => {
+          const val = document.getElementById('elf-pin-input').value.trim();
+          if (!/^\d{4}$/.test(val)) { showToast('Please enter a 4-digit numeric PIN.', '🔒'); return; }
+          state.profiles[state.activeElf].pin = val; saveState(); showToast(`PIN saved for ${state.activeElf}.`, '🔒'); openElfPassModal();
+        };
+        const cp = document.getElementById('clear-pin-btn');
+        if (cp) cp.onclick = () => {
+          state.profiles[state.activeElf].pin = ''; saveState(); showToast(`PIN cleared for ${state.activeElf}.`, '🔓'); openElfPassModal();
+        };
+      }
+
+      function attemptElfLogin(name) {
+        const target = state.profiles[name];
+        if (!target) return;
+        if (target.pin && state.activeElf !== name) {
+          openModal(`
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <h3 class="font-display" style="margin:0;">Enter ${esc(name)}'s 4-Digit PIN</h3>
+              <input type="password" id="verify-pin-input" maxlength="4" inputmode="numeric" class="hq-input" style="text-align:center; font-size:20px; letter-spacing:8px;" placeholder="••••" />
+              <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" id="pin-back-btn" class="btn btn-ghost">Back</button>
+                <button type="button" id="pin-submit-btn" class="btn btn-gold">Unlock</button>
+              </div>
+            </div>
+          `);
+          document.getElementById('verify-pin-input').focus();
+          document.getElementById('pin-back-btn').onclick = openElfPassModal;
+          document.getElementById('pin-submit-btn').onclick = () => {
+            if (document.getElementById('verify-pin-input').value.trim() === target.pin) completeElfLogin(name);
+            else showToast('Incorrect PIN. Try again!', '❌');
+          };
+          return;
+        }
+        completeElfLogin(name);
+      }
+
+      function completeElfLogin(name) {
+        state.activeElf = name;
+        saveState(); applyThemeAndNook(); closeModal(); renderActiveTab(); playChime();
+        showToast(`Sleighing as ${name}!`, ELF_EMOJIS[name] || '🧝');
+      }
+
+      /* ============ RENDER ACTIVE TAB ============ */
+      function renderActiveTab() {
+        document.querySelectorAll('#candy-nav .candy-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === state.activeTab);
+        });
+        const main = document.getElementById('main-content');
+        if (state.activeTab === 'days') render17DaysHub(main);
+        else if (state.activeTab === 'ideas') renderIdeasHub(main);
+        else if (state.activeTab === 'groceries') renderGroceriesHub(main);
+        else if (state.activeTab === 'lounge') renderLoungeHub(main);
+        else if (state.activeTab === 'nicelist') renderNiceListHub(main);
+      }
+
+      /* ============ HUB 1: 17 DAYS ============ */
+      function render17DaysHub(container) {
+        const word = WORDS_OF_THE_SLEIGH[state.wordIndex % WORDS_OF_THE_SLEIGH.length];
+        const selectedDay = state.days.find(d => d.date === state.selectedDayDate) || state.days[0];
+        const dayMemories = state.memories.filter(m => m.date === selectedDay.date);
+
+        container.innerHTML = `
+          <div class="grid-3">
+            <div class="glass-card" style="padding:16px; display:flex; flex-direction:column; gap:8px;">
+              <div class="jewel-head jh-0"><span>📖 Word of the Sleigh</span><button type="button" id="next-word-btn" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;">Next</button></div>
+              <div>
+                <span class="font-display" style="font-size:20px; font-weight:800;">${esc(word.word)}</span>
+                <span class="muted" style="font-size:12px; font-style:italic;"> (${esc(word.pos)} • ${esc(word.pron)})</span>
+              </div>
+              <div style="font-size:13px;">${esc(word.def)}</div>
+              <div class="muted" style="font-size:11px;">${esc(word.etym)}</div>
+            </div>
+
+            <div class="glass-card" style="padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div class="jewel-head jh-1"><span>🎰 The Leftover Lottery</span></div>
+              <div id="lottery-result" class="sub-box" style="text-align:center; font-weight:700; font-size:13px;">Spin for tonight’s spontaneous Kitchen Table fate!</div>
+              <button type="button" id="spin-lottery-btn" class="btn btn-red" style="width:100%;">Spin Leftover Lottery</button>
+            </div>
+
+            <div class="glass-card" style="padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div class="jewel-head jh-2"><span>✈️ Flights & Storybook</span></div>
+              <div style="font-size:12px;">Confirmed itineraries for Brooke (Conf #GF1G55) and Daniel, Sawyer, and Lockett (Conf #2DKB3B), plus the Jan 4 Wrap-Up Storybook.</div>
+              <div class="grid-2" style="gap:8px;">
+                <button type="button" id="view-flights-btn" class="btn btn-ghost btn-sm">✈️ Flight Info</button>
+                <button type="button" id="view-storybook-btn" class="btn btn-gold btn-sm">📚 Jan 4 Storybook</button>
+              </div>
+            </div>
+          </div>
+
+          <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h2 class="font-display" style="margin:0; font-size:20px;">Advent Village Calendar (Dec 19 – Jan 4)</h2>
+                <p class="muted" style="margin:4px 0 0; font-size:12px;">Tap any village house to plan meals, add events, and stamp a Holiday Memory.</p>
+              </div>
+              <div class="pom-row"><span class="pom" style="background:#ef4444;"></span><span class="pom" style="background:#22c55e;"></span><span class="pom" style="background:#facc15;"></span></div>
+              <div class="glow-bulbs"><span class="glow-dot" style="color:#f43f5e;background:#f43f5e;"></span><span class="glow-dot" style="color:#fbbf24;background:#fbbf24;"></span><span class="glow-dot" style="color:#34d399;background:#34d399;"></span></div>
+            </div>
+            <div class="grid-days">
+              ${state.days.map((d, idx) => {
+                const act = d.date === selectedDay.date;
+                const memCount = state.memories.filter(m => m.date === d.date).length;
+                return `
+                  <button type="button" data-select-day="${d.date}" class="sub-box" style="text-align:left; cursor:pointer; min-height:102px; display:flex; flex-direction:column; justify-content:space-between; ${act ? 'border-color:#f59e0b; background:rgba(254,243,199,0.92); color:#0f172a;' : ''}">
+                    <div style="display:flex; justify-content:space-between; align-items:center; width:100%; font-size:11px; font-weight:800;">
+                      <span>${esc(d.label)}</span>
+                      ${renderMiniHouseSvg(idx)}
+                    </div>
+                    <div style="font-size:12px; font-weight:700; margin-top:4px;">${esc(d.title)}</div>
+                    <div style="font-size:11px; opacity:0.8; margin-top:6px;">
+                      ${d.events.length ? `📌 ${d.events.length} ` : ''}${d.mealVibe ? '🍽️ ' : ''}${memCount ? `📸 ${memCount}` : ''}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="grid-2">
+            <div class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+              <div class="jewel-head jh-3"><span>${esc(selectedDay.label)} • ${esc(selectedDay.title)}</span></div>
+              <div>
+                <div class="field-label">Locked-In Plans & Milestones</div>
+                ${selectedDay.events.length ? `<div style="display:flex; flex-direction:column; gap:8px;">${selectedDay.events.map((ev, i) => `
+                  <div class="sub-box" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; font-size:13px;">
+                    <span>${esc(ev)}</span>
+                    <button type="button" data-del-event="${i}" class="btn-del" title="Delete event">✕</button>
+                  </div>
+                `).join('')}</div>` : '<p class="muted" style="font-size:12px;font-style:italic;">Open day — add an outing, meal, or celebration below.</p>'}
+                <form id="add-day-event-form" style="display:flex; gap:8px; margin-top:10px;">
+                  <input type="text" id="new-day-event-input" class="hq-input" placeholder="Add plan for ${esc(selectedDay.label)}..." required />
+                  <button type="submit" class="btn btn-green">Add</button>
+                </form>
+              </div>
+
+              <div style="border-top:1px solid var(--card-border); padding-top:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span class="field-label" style="margin:0;">Kitchen Table Meal Planner</span>
+                  ${(selectedDay.mealVibe || selectedDay.mealChef || selectedDay.mealNote) ? '<button type="button" id="clear-meal-btn" class="btn-del">Clear Meal</button>' : ''}
+                </div>
+                <form id="save-meal-form" style="display:flex; flex-direction:column; gap:10px;">
+                  ${renderWittyDropdown({ id: 'meal-vibe-select', label: 'Meal Vibe', prompt: 'Choose wisely, hungry Elf...', options: MEAL_VIBE_OPTIONS, value: selectedDay.mealVibe, customPlaceholder: 'Describe your custom meal vibe...' })}
+                  ${renderWittyDropdown({ id: 'meal-chef-select', label: 'Lead Chef / Coordinator', prompt: 'Who is wearing the apron?', options: ALL_ELVES, value: selectedDay.mealChef, customPlaceholder: 'Enter custom chef or group...' })}
+                  <div>
+                    <label for="meal-note-input" class="field-label">Menu & Notes</label>
+                    <input type="text" id="meal-note-input" class="hq-input" value="${esc(selectedDay.mealNote)}" placeholder="Appetizers, mains, and dessert plans..." />
+                  </div>
+                  <button type="submit" class="btn btn-gold" style="width:100%;">Save Kitchen Table Plan</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+              <div class="jewel-head jh-0"><span>📸 Holiday Memory Roll</span></div>
+              <p class="muted" style="margin:0; font-size:12px;">Stamp a 1-line highlight with your Elf name and festive sticker for the Jan 4 Wrap-Up Storybook.</p>
+              <form id="add-memory-form" style="display:flex; flex-direction:column; gap:10px;">
+                ${renderWittyDropdown({ id: 'memory-sticker-select', label: 'Festive Sticker', prompt: 'Pick a sticker to seal this memory...', options: ['🎄 Tree Magic', '🍪 Cookie Triumph', '❄️ Snow Globe Moment', '☕ Cozy Mug', '🥂 Toast & Cheer', '🎭 Pure Comedy'], customPlaceholder: 'Type a custom emoji or sticker...' })}
+                <input type="text" id="memory-text-input" class="hq-input" placeholder="One-line highlight from ${esc(selectedDay.label)}..." required />
+                <button type="submit" class="btn btn-red" style="width:100%;">Stamp Memory as ${esc(getActorName())}</button>
+              </form>
+              <div style="display:flex; flex-direction:column; gap:8px; max-height:240px; overflow-y:auto;">
+                ${dayMemories.length ? dayMemories.map(m => `
+                  <div class="sub-box" style="font-size:13px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                      <strong>${esc(m.sticker)}</strong>
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <span class="muted" style="font-size:11px;">by ${esc(m.author)}</span>
+                        <button type="button" data-del-mem="${m.id}" class="btn-del" title="Delete memory">✕</button>
+                      </div>
+                    </div>
+                    <div style="margin-top:4px;">${esc(m.text)}</div>
+                  </div>
+                `).join('') : `<p class="muted" style="font-size:12px;font-style:italic;">No memories stamped for ${esc(selectedDay.label)} yet.</p>`}
+              </div>
+            </div>
+          </section>
+        `;
+
+        document.getElementById('next-word-btn').onclick = () => { state.wordIndex = (state.wordIndex + 1) % WORDS_OF_THE_SLEIGH.length; saveState(); renderActiveTab(); };
+        document.getElementById('spin-lottery-btn').onclick = () => {
+          const box = document.getElementById('lottery-result');
+          let ticks = 0;
+          const timer = setInterval(() => {
+            box.textContent = LEFTOVER_LOTTERY_COMBOS[Math.floor(Math.random() * LEFTOVER_LOTTERY_COMBOS.length)];
+            playTone(320 + ticks * 35, 0.05, 'square', 0.04);
+            ticks++;
+            if (ticks > 8) { clearInterval(timer); playChime(); }
+          }, 75);
+        };
+        document.getElementById('view-flights-btn').onclick = openFlightsModal;
+        document.getElementById('view-storybook-btn').onclick = openStorybookModal;
+        document.querySelectorAll('[data-select-day]').forEach(b => { b.onclick = () => { state.selectedDayDate = b.getAttribute('data-select-day'); saveState(); renderActiveTab(); }; });
+
+        document.querySelectorAll('[data-del-event]').forEach(b => {
+          b.onclick = () => {
+            const idx = Number(b.getAttribute('data-del-event'));
+            const removed = selectedDay.events.splice(idx, 1)[0];
+            saveState(); renderActiveTab();
+            showToast('Event deleted.', '🗑️', () => { selectedDay.events.splice(idx, 0, removed); saveState(); renderActiveTab(); });
+          };
+        });
+
+        const clearMealBtn = document.getElementById('clear-meal-btn');
+        if (clearMealBtn) {
+          clearMealBtn.onclick = () => {
+            const prev = { v: selectedDay.mealVibe, c: selectedDay.mealChef, n: selectedDay.mealNote };
+            selectedDay.mealVibe = ''; selectedDay.mealChef = ''; selectedDay.mealNote = '';
+            saveState(); renderActiveTab();
+            showToast('Meal plan cleared.', '🍽️', () => { selectedDay.mealVibe = prev.v; selectedDay.mealChef = prev.c; selectedDay.mealNote = prev.n; saveState(); renderActiveTab(); });
+          };
+        }
+
+        document.getElementById('add-day-event-form').onsubmit = (e) => {
+          e.preventDefault();
+          const val = document.getElementById('new-day-event-input').value.trim();
+          if (!val) return;
+          selectedDay.events.push(`${val} (added by ${getActorName()})`);
+          saveState(); renderActiveTab(); showToast('Plan added!', '📅');
+        };
+
+        document.getElementById('save-meal-form').onsubmit = (e) => {
+          e.preventDefault();
+          selectedDay.mealVibe = readWittyDropdown('meal-vibe-select');
+          selectedDay.mealChef = readWittyDropdown('meal-chef-select');
+          selectedDay.mealNote = document.getElementById('meal-note-input').value.trim();
+          saveState(); renderActiveTab(); showToast('Kitchen Table plan saved!', '🍽️');
+        };
+
+        document.getElementById('add-memory-form').onsubmit = (e) => {
+          e.preventDefault();
+          const sticker = readWittyDropdown('memory-sticker-select') || '✨ Holiday Moment';
+          const text = document.getElementById('memory-text-input').value.trim();
+          if (!text) return;
+          state.memories.unshift({ id: `mem-${Date.now()}`, date: selectedDay.date, label: selectedDay.label, sticker, text, author: getActorName() });
+          saveState(); renderActiveTab(); playChime(); showToast('Memory stamped!', '📸');
+        };
+
+        document.querySelectorAll('[data-del-mem]').forEach(b => {
+          b.onclick = () => {
+            const id = b.getAttribute('data-del-mem');
+            const idx = state.memories.findIndex(m => m.id === id);
+            if (idx === -1) return;
+            const removed = state.memories.splice(idx, 1)[0];
+            saveState(); renderActiveTab();
+            showToast('Memory deleted.', '🗑️', () => { state.memories.splice(idx, 0, removed); saveState(); renderActiveTab(); });
+          };
+        });
+      }
+
+      function openFlightsModal() {
+        openModal(`
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h2 class="font-display" style="margin:0;">✈️ Confirmed Flight Itineraries</h2>
+              <button type="button" id="close-flights-x" class="btn btn-ghost btn-sm">✕</button>
+            </div>
+            <div class="sub-box" style="font-size:13px;">
+              <strong>Brooke — United / Lufthansa (Confirmation #GF1G55)</strong>
+              <p style="margin:6px 0;"><strong>Inbound (Sat, Dec 19, 2026):</strong> LH 175 BER 9:40 AM → FRA 10:50 AM (2h 30m layover), then LH 470 FRA 1:20 PM → Toronto (YYZ) <strong>4:15 PM</strong>.</p>
+              <p style="margin:6px 0;"><strong>Outbound (Fri, Jan 8, 2027):</strong> UA 962 Newark (EWR) 5:50 PM → BER 7:55 AM (+1 day).</p>
+              <p class="muted" style="margin:0; font-style:italic;">Logistics note: Confirm Toronto (YYZ) pickup plan on Dec 19, and confirm when Brooke leaves WNY.</p>
+            </div>
+            <div class="sub-box" style="font-size:13px;">
+              <strong>Daniel, Sawyer, and Lockett — Southwest Airlines (Confirmation #2DKB3B)</strong>
+              <p style="margin:6px 0;"><strong>Inbound (Sun, Dec 27, 2026):</strong> WN #988 Denver (DEN) 12:45 PM → Buffalo (BUF) <strong>5:45 PM</strong>.</p>
+              <p style="margin:0;"><strong>Outbound (Sun, Jan 3, 2027):</strong> WN #1316 Buffalo (BUF) <strong>8:35 AM</strong> (~6:30 AM drop-off) → Denver (DEN) 10:25 AM.</p>
+            </div>
+          </div>
+        `);
+        document.getElementById('close-flights-x').onclick = closeModal;
+      }
+
+      function openStorybookModal() {
+        const sortedElves = Object.values(state.profiles).sort((a, b) => b.points - a.points);
+        const topCup = sortedElves[0];
+        const topQuotes = [...state.quotes].sort((a, b) => b.punVotes - a.punVotes).slice(0, 5);
+        openModal(`
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h2 class="font-display" style="margin:0;">📚 Jan 4 Wrap-Up Storybook</h2>
+              <button type="button" id="close-story-x" class="btn btn-ghost btn-sm">✕</button>
+            </div>
+            <div class="sub-box"><strong>🏆 Holiday Cup Leader:</strong> ${esc(topCup.name)} (${topCup.points} pts)</div>
+            <div>
+              <div class="field-label">Holiday Memory Roll (${state.memories.length})</div>
+              ${state.memories.length ? state.memories.map(m => `<div style="font-size:13px;margin-bottom:4px;"><strong>${esc(m.label)}</strong> ${esc(m.sticker)} ${esc(m.text)} <em>(— ${esc(m.author)})</em></div>`).join('') : '<p class="muted" style="font-size:12px;">No memories logged yet.</p>'}
+            </div>
+            <div>
+              <div class="field-label">Top Un-Claus-ified Quotes</div>
+              ${topQuotes.length ? topQuotes.map(q => `<div style="font-size:13px;margin-bottom:4px;">“${esc(q.text)}” — <strong>${esc(q.speaker)}</strong> (🏆 ${q.punVotes})</div>`).join('') : '<p class="muted" style="font-size:12px;">No quotes logged yet.</p>'}
+            </div>
+            <div>
+              <div class="field-label">Warm Fuzzies (${state.warmFuzzies.length})</div>
+              ${state.warmFuzzies.length ? state.warmFuzzies.slice(0, 6).map(w => `<div style="font-size:13px;margin-bottom:4px;">💛 For <strong>${esc(w.to)}</strong>: “${esc(w.note)}” <em>(— ${esc(w.from)})</em></div>`).join('') : '<p class="muted" style="font-size:12px;">The Warm Fuzzies jar is waiting for its first note.</p>'}
+            </div>
+            <div style="display:flex; justify-content:flex-end;" class="no-print">
+              <button type="button" id="print-story-btn" class="btn btn-green">Print / Save Keepsake</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('close-story-x').onclick = closeModal;
+        document.getElementById('print-story-btn').onclick = () => window.print();
+      }
+
+      /* ============ HUB 2: IDEAS ============ */
+      let ideaFilter = 'All';
+      function renderIdeasHub(container) {
+        const filtered = ideaFilter === 'All' ? state.ideas : state.ideas.filter(i => i.tag === ideaFilter);
+        container.innerHTML = `
+          <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <h2 class="font-display" style="margin:0; font-size:20px;">📍 WNY Family Pinboard</h2>
+                <p class="muted" style="margin:4px 0 0; font-size:12px;">Out & About, Cozy at Home, Holiday Lights / Drive, and Dining / Drinks.</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${['All', ...IDEA_TAGS].map(tag => `<button type="button" data-idea-filter="${esc(tag)}" class="btn btn-sm ${ideaFilter === tag ? 'btn-gold' : 'btn-ghost'}">${esc(tag)}</button>`).join('')}
+              </div>
+            </div>
+
+            <form id="add-idea-form" class="sub-box grid-2" style="gap:10px;">
+              <div>
+                <label for="idea-title-input" class="field-label">Idea or Event</label>
+                <input type="text" id="idea-title-input" class="hq-input" placeholder="Name of outing, drive, or cozy night..." required />
+              </div>
+              ${renderWittyDropdown({ id: 'idea-tag-select', label: 'Category', prompt: 'Pick a pinboard tag, Elf...', options: IDEA_TAGS, customPlaceholder: 'Custom idea category...' })}
+              <div>
+                <input type="text" id="idea-details-input" class="hq-input" placeholder="Days, times, cost, and location notes..." />
+              </div>
+              <button type="submit" class="btn btn-red">Pin Idea as ${esc(getActorName())}</button>
+            </form>
+
+            <div class="grid-2">
+              ${filtered.map(idea => `
+                <article class="sub-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                      <span style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(251,191,36,0.25);">${esc(idea.tag)}</span>
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <span class="muted" style="font-size:11px;">by ${esc(idea.author)}</span>
+                        <button type="button" data-del-idea="${idea.id}" class="btn-del" title="Delete idea">✕</button>
+                      </div>
+                    </div>
+                    <div class="font-display" style="font-size:16px; font-weight:800;">${esc(idea.title)}</div>
+                    ${idea.details ? `<p style="font-size:13px; margin:6px 0 0;">${esc(idea.details)}</p>` : ''}
+                  </div>
+                  <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <button type="button" data-vote-idea="${idea.id}" class="btn btn-ghost btn-sm">❤️ Cheer (${idea.votes})</button>
+                    <button type="button" data-schedule-idea="${idea.id}" class="btn btn-green btn-sm">+ Add to ${esc(state.days.find(d => d.date === state.selectedDayDate)?.label || 'Day')}</button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+
+        document.querySelectorAll('[data-idea-filter]').forEach(b => { b.onclick = () => { ideaFilter = b.getAttribute('data-idea-filter'); renderActiveTab(); }; });
+        document.getElementById('add-idea-form').onsubmit = (e) => {
+          e.preventDefault();
+          const title = document.getElementById('idea-title-input').value.trim();
+          const tag = readWittyDropdown('idea-tag-select');
+          const details = document.getElementById('idea-details-input').value.trim();
+          if (!title || !tag) { showToast('Enter a title and choose a category.', '📍'); return; }
+          state.ideas.unshift({ id: `idea-${Date.now()}`, title, tag, details, votes: 1, author: getActorName() });
+          saveState(); renderActiveTab(); showToast('Idea pinned!', '📍');
+        };
+        document.querySelectorAll('[data-vote-idea]').forEach(b => {
+          b.onclick = () => { const it = state.ideas.find(i => i.id === b.getAttribute('data-vote-idea')); if (it) { it.votes += 1; saveState(); renderActiveTab(); } };
+        });
+        document.querySelectorAll('[data-schedule-idea]').forEach(b => {
+          b.onclick = () => {
+            const it = state.ideas.find(i => i.id === b.getAttribute('data-schedule-idea'));
+            const day = state.days.find(d => d.date === state.selectedDayDate);
+            if (it && day) { day.events.push(`${it.title} (scheduled by ${getActorName()})`); saveState(); showToast(`Added to ${day.label}!`, '📅'); }
+          };
+        });
+        document.querySelectorAll('[data-del-idea]').forEach(b => {
+          b.onclick = () => {
+            const idx = state.ideas.findIndex(i => i.id === b.getAttribute('data-del-idea'));
+            if (idx === -1) return;
+            const removed = state.ideas.splice(idx, 1)[0];
+            saveState(); renderActiveTab();
+            showToast('Idea removed.', '🗑️', () => { state.ideas.splice(idx, 0, removed); saveState(); renderActiveTab(); });
+          };
+        });
+      }
+
+      /* ============ HUB 3: GROCERIES ============ */
+      let groceryFilter = 'All';
+      function renderGroceriesHub(container) {
+        const statuses = ['Needed', 'In Cart', 'Stocked'];
+        const filtered = groceryFilter === 'All' ? state.groceries : state.groceries.filter(g => g.status === groceryFilter);
+        container.innerHTML = `
+          <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <h2 class="font-display" style="margin:0; font-size:20px;">🛒 Santa's Grocery Sack</h2>
+                <p class="muted" style="margin:4px 0 0; font-size:12px;">Tap a badge to cycle between Needed, In Cart, and Stocked.</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${['All', ...statuses].map(st => `<button type="button" data-groc-filter="${st}" class="btn btn-sm ${groceryFilter === st ? 'btn-gold' : 'btn-ghost'}">${st}</button>`).join('')}
+              </div>
+            </div>
+
+            <form id="add-groc-form" class="sub-box grid-3" style="gap:10px; align-items:end;">
+              <div>
+                <label for="groc-name-input" class="field-label">Item Needed</label>
+                <input type="text" id="groc-name-input" class="hq-input" placeholder="Dr Pepper, snacks, breakfast, and treats..." required />
+              </div>
+              ${renderWittyDropdown({ id: 'groc-cat-select', label: 'Aisle / Category', prompt: 'Sort it wisely...', options: GROCERY_CATEGORIES, customPlaceholder: 'Custom grocery aisle...' })}
+              <button type="submit" class="btn btn-green">Add to Sack</button>
+            </form>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${filtered.map(item => {
+                const cls = item.status === 'Stocked' ? 'btn-green' : item.status === 'In Cart' ? 'btn-gold' : 'btn-red';
+                return `
+                  <div class="sub-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                    <div>
+                      <div style="font-weight:700; font-size:14px;">${esc(item.name)}</div>
+                      <div class="muted" style="font-size:11px;">${esc(item.category)} • Added by ${esc(item.author)}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <button type="button" data-cycle-groc="${item.id}" class="btn btn-sm ${cls}">${esc(item.status)}</button>
+                      <button type="button" data-del-groc="${item.id}" class="btn-del" title="Delete grocery item">✕</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+
+        document.querySelectorAll('[data-groc-filter]').forEach(b => { b.onclick = () => { groceryFilter = b.getAttribute('data-groc-filter'); renderActiveTab(); }; });
+        document.getElementById('add-groc-form').onsubmit = (e) => {
+          e.preventDefault();
+          const name = document.getElementById('groc-name-input').value.trim();
+          const category = readWittyDropdown('groc-cat-select');
+          if (!name || !category) { showToast('Enter an item and choose an aisle.', '🛒'); return; }
+          state.groceries.unshift({ id: `groc-${Date.now()}`, name, category, status: 'Needed', author: getActorName() });
+          saveState(); renderActiveTab(); showToast('Added to Sack!', '🛒');
+        };
+        document.querySelectorAll('[data-cycle-groc]').forEach(b => {
+          b.onclick = () => {
+            const it = state.groceries.find(g => g.id === b.getAttribute('data-cycle-groc'));
+            if (!it) return;
+            const order = ['Needed', 'In Cart', 'Stocked'];
+            it.status = order[(order.indexOf(it.status) + 1) % order.length];
+            saveState(); renderActiveTab();
+          };
+        });
+        document.querySelectorAll('[data-del-groc]').forEach(b => {
+          b.onclick = () => {
+            const idx = state.groceries.findIndex(g => g.id === b.getAttribute('data-del-groc'));
+            if (idx === -1) return;
+            const removed = state.groceries.splice(idx, 1)[0];
+            saveState(); renderActiveTab();
+            showToast('Grocery item removed.', '🗑️', () => { state.groceries.splice(idx, 0, removed); saveState(); renderActiveTab(); });
+          };
+        });
+      }
+
+      /* ============ HUB 4: LOUNGE ============ */
+      let wheelAngle = 0;
+      let wheelSpinning = false;
+
+      function renderLoungeHub(container) {
+        const sortedCup = Object.values(state.profiles).sort((a, b) => b.points - a.points);
+        const nowTrack = state.jukebox.find(t => t.id === state.nowPlayingId) || state.jukebox[0];
+
+        container.innerHTML = `
+          <div class="grid-2">
+            <!-- Reindeer Games Wheel -->
+            <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+              <div class="jewel-head jh-0"><span>🎲 Reindeer Games Wheel</span></div>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+                <div style="font-size:20px; line-height:1;">🔻</div>
+                <canvas id="games-wheel-canvas" width="240" height="240" style="max-width:100%; height:auto; border-radius:999px; border:4px solid #f59e0b;"></canvas>
+                <div id="wheel-winner-banner" style="font-weight:800; font-size:14px; min-height:20px; text-align:center;"></div>
+                <button type="button" id="spin-wheel-btn" class="btn btn-red">Spin the Games Wheel!</button>
+              </div>
+              <form id="add-game-form" class="sub-box" style="display:flex; flex-direction:column; gap:8px;">
+                <input type="text" id="new-game-name" class="hq-input" placeholder="Add board, card, or party game..." required />
+                ${renderWittyDropdown({ id: 'new-game-cat', prompt: 'Pick a game genre...', options: ['Board Game', 'Cards', 'Party & Wordplay', 'Trivia & Charades'], customPlaceholder: 'Custom game genre...' })}
+                <button type="submit" class="btn btn-green">Add Game to Shelf</button>
+              </form>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${state.games.map(g => `<span class="sub-box" style="padding:4px 10px; font-size:12px; display:inline-flex; align-items:center; gap:6px;">${esc(g.name)} <button type="button" data-del-game="${g.id}" class="btn-del" style="min-height:24px;min-width:24px;padding:0 6px;">✕</button></span>`).join('')}
+              </div>
+            </section>
+
+            <!-- Holiday Cup & Naughty-ish Ledger -->
+            <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+              <div class="jewel-head jh-1"><span>🏆 The Holiday Cup & Naughty-ish Ledger</span></div>
+              <div class="grid-2" style="gap:8px;">
+                <button type="button" id="oxford-bonus-btn" class="btn btn-green btn-sm">+2 pts • Oxford Comma / Elite Pun</button>
+                <button type="button" id="oxford-penalty-btn" class="btn btn-red btn-sm">-1 pt • Missing Serial Comma</button>
+              </div>
+
+              <form id="ledger-form" class="sub-box" style="display:flex; flex-direction:column; gap:8px;">
+                ${renderWittyDropdown({ id: 'ledger-elf-select', label: 'Recipient Elf', prompt: 'Who earned (or owes) points?', options: ALL_ELVES, customPlaceholder: 'Custom Elf or team...' })}
+                ${renderWittyDropdown({ id: 'ledger-reason-select', label: 'Ledger Ruling', prompt: 'Choose wisely, Judge Claus...', options: LEDGER_PRESETS.map(p => p.label), customPlaceholder: 'Custom point reason...' })}
+                <button type="submit" class="btn btn-gold">Record Ledger Entry</button>
+              </form>
+
+              <div class="grid-3x3" style="gap:6px;">
+                ${sortedCup.map((p, idx) => `
+                  <div class="sub-box" style="padding:6px 8px; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+                    <span style="font-weight:700;">${idx === 0 && p.points > 0 ? '👑 ' : ''}${esc(p.name)}</span>
+                    <strong>${p.points}</strong>
+                  </div>
+                `).join('')}
+              </div>
+
+              ${state.ledger.length ? `
+                <div style="display:flex; flex-direction:column; gap:6px; max-height:160px; overflow-y:auto;">
+                  ${state.ledger.map(l => `
+                    <div class="sub-box" style="padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
+                      <span><strong>${esc(l.target)}</strong>: ${esc(l.reason)} (${l.pts >= 0 ? '+' : ''}${l.pts})</span>
+                      <button type="button" data-del-ledger="${l.id}" class="btn-del" title="Delete & reverse score">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </section>
+
+            <!-- Movie Face-Off -->
+            <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:10px;">
+              <div class="jewel-head jh-2"><span>🎬 Movie Face-Off</span></div>
+              <form id="add-movie-form" style="display:flex; gap:8px;">
+                <input type="text" id="movie-name-input" class="hq-input" placeholder="Nominate a holiday movie..." required />
+                <button type="submit" class="btn btn-green">Add</button>
+              </form>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${[...state.movies].sort((a, b) => b.votes - a.votes).map(m => `
+                  <div class="sub-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px;">
+                    <strong>${esc(m.name)}</strong>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <button type="button" data-vote-movie="${m.id}" class="btn btn-gold btn-sm">🍿 ${m.votes}</button>
+                      <button type="button" data-del-movie="${m.id}" class="btn-del" title="Delete movie">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- Living Room Jukebox -->
+            <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:10px;">
+              <div class="jewel-head jh-3"><span>🎶 Living Room Jukebox</span></div>
+              ${nowTrack ? `<div class="sub-box" style="font-size:13px;"><strong>💿 Now Spinning:</strong> ${esc(nowTrack.title)}</div>` : ''}
+              <form id="add-track-form" style="display:flex; gap:8px;">
+                <input type="text" id="track-name-input" class="hq-input" placeholder="Song title and artist..." required />
+                <button type="submit" class="btn btn-red">Queue</button>
+              </form>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${state.jukebox.map(t => `
+                  <div class="sub-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
+                    <span style="font-weight:600;">${esc(t.title)}</span>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <button type="button" data-play-track="${t.id}" class="btn btn-ghost btn-sm">▶</button>
+                      <button type="button" data-vote-track="${t.id}" class="btn btn-gold btn-sm">🔥 ${t.votes}</button>
+                      <button type="button" data-del-track="${t.id}" class="btn-del" title="Delete track">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+
+        drawGamesWheel(wheelAngle);
+        document.getElementById('spin-wheel-btn').onclick = spinGamesWheel;
+        document.getElementById('add-game-form').onsubmit = (e) => {
+          e.preventDefault();
+          const name = document.getElementById('new-game-name').value.trim();
+          const category = readWittyDropdown('new-game-cat') || 'Party Game';
+          if (!name) return;
+          state.games.push({ id: `game-${Date.now()}`, name, category });
+          saveState(); renderActiveTab();
+        };
+        document.querySelectorAll('[data-del-game]').forEach(b => {
+          b.onclick = () => {
+            const idx = state.games.findIndex(g => g.id === b.getAttribute('data-del-game'));
+            if (idx === -1) return;
+            const removed = state.games.splice(idx, 1)[0];
+            saveState(); renderActiveTab();
+            showToast('Game removed.', '🗑️', () => { state.games.splice(idx, 0, removed); saveState(); renderActiveTab(); });
+          };
+        });
+
+        document.getElementById('oxford-bonus-btn').onclick = () => applyLedgerPoints(state.activeElf || 'Brooke', 2, 'Heroic Use of the Oxford Comma / Elite Pun Craft');
+        document.getElementById('oxford-penalty-btn').onclick = () => applyLedgerPoints(state.activeElf || 'Brooke', -1, 'Semicolon Misuse or Missing Serial Comma');
+
+        document.getElementById('ledger-form').onsubmit = (e) => {
+          e.preventDefault();
+          const target = readWittyDropdown('ledger-elf-select');
+          const reasonRaw = readWittyDropdown('ledger-reason-select');
+          if (!target || !reasonRaw) { showToast('Pick an Elf and a ruling.', '🏆'); return; }
+          const preset = LEDGER_PRESETS.find(p => p.label === reasonRaw);
+          applyLedgerPoints(target, preset ? preset.pts : 1, preset ? preset.reason : reasonRaw);
+        };
+
+        document.querySelectorAll('[data-del-ledger]').forEach(b => {
+          b.onclick = () => {
+            const idx = state.ledger.findIndex(l => l.id === b.getAttribute('data-del-ledger'));
+            if (idx === -1) return;
+            const removed = state.ledger.splice(idx, 1)[0];
+            if (state.profiles[removed.target]) state.profiles[removed.target].points -= removed.pts;
+            saveState(); renderActiveTab();
+            showToast(`Reversed ${removed.pts} pts for ${removed.target}.`, '⚖️', () => {
+              state.ledger.splice(idx, 0, removed);
+              if (state.profiles[removed.target]) state.profiles[removed.target].points += removed.pts;
+              saveState(); renderActiveTab();
+            });
+          };
+        });
+
+        document.getElementById('add-movie-form').onsubmit = (e) => {
+          e.preventDefault();
+          const name = document.getElementById('movie-name-input').value.trim();
+          if (!name) return;
+          state.movies.push({ id: `mov-${Date.now()}`, name, votes: 1, author: getActorName() });
+          saveState(); renderActiveTab();
+        };
+        document.querySelectorAll('[data-vote-movie]').forEach(b => {
+          b.onclick = () => { const m = state.movies.find(x => x.id === b.getAttribute('data-vote-movie')); if (m) { m.votes += 1; saveState(); renderActiveTab(); } };
+        });
+        document.querySelectorAll('[data-del-movie]').forEach(b => {
+          b.onclick = () => {
+            const idx = state.movies.findIndex(m => m.id === b.getAttribute('data-del-movie'));
+            if (idx === -1) return;
+            const removed = state.movies.splice(idx, 1)[0];
+            saveState(); renderActiveTab();
+            showToast('Movie removed.', '🗑️', () => { state.movies.splice(idx, 0, removed); saveState(); renderActiveTab(); });
+          };
+        });
+
+        document.getElementById('add-track-form').onsubmit = (e) => {
+          e.preventDefault();
+          const title = document.getElementById('track-name-input').value.trim();
+          if (!title) return;
+          state.jukebox.push({ id: `trk-${Date.now()}`, title, votes: 1, author: getActorName() });
+          saveState(); renderActiveTab();
+        };
+        document.querySelectorAll('[data-play-track]').forEach(b => {
+          b.onclick = () => { state.nowPlayingId = b.getAttribute('data-play-track'); saveState(); renderActiveTab(); playChime(); };
+        });
+        document.querySelectorAll('[data-vote-track]').forEach(b => {
+          b.onclick = () => { const t = state.jukebox.find(x => x.id === b.getAttribute('data-vote-track')); if (t) { t.votes += 1; saveState(); renderActiveTab(); } };
+        });
+        document.querySelectorAll('[data-del-track]').forEach(b => {
+          b.onclick = () => {
+            const idx = state.jukebox.findIndex(t => t.id === b.getAttribute('data-del-track'));
+            if (idx === -1) return;
+            const removed = state.jukebox.splice(idx, 1)[0];
+            saveState(); renderActiveTab();
+            showToast('Track removed.', '🗑️', () => { state.jukebox.splice(idx, 0, removed); saveState(); renderActiveTab(); });
+          };
+        });
+      }
+
+      function drawGamesWheel(angle) {
+        const canvas = document.getElementById('games-wheel-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const items = state.games.length ? state.games : [{ name: 'Add a Game!' }];
+        const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 4;
+        const slice = (Math.PI * 2) / items.length;
+        const palette = ['#b91c1c', '#047857', '#d97706', '#1d4ed8', '#7e22ce', '#be185d'];
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        items.forEach((item, i) => {
+          const start = angle + i * slice, end = start + slice;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, end); ctx.closePath();
+          ctx.fillStyle = palette[i % palette.length]; ctx.fill();
+          ctx.strokeStyle = '#fffbeb'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + slice / 2);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
+          ctx.fillText(item.name.length > 14 ? item.name.slice(0, 13) + '…' : item.name, r - 10, 4);
+          ctx.restore();
+        });
+      }
+
+      function spinGamesWheel() {
+        if (wheelSpinning || !state.games.length) return;
+        wheelSpinning = true;
+        const startA = wheelAngle, targetA = startA + Math.PI * 6 + Math.random() * Math.PI * 4;
+        const startT = performance.now();
+        function frame(now) {
+          const t = Math.min(1, (now - startT) / 2000);
+          wheelAngle = startA + (targetA - startA) * (1 - Math.pow(1 - t, 3));
+          drawGamesWheel(wheelAngle);
+          if (t < 1) requestAnimationFrame(frame);
+          else {
+            wheelSpinning = false;
+            const slice = (Math.PI * 2) / state.games.length;
+            const norm = ((-wheelAngle - Math.PI / 2) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            const winner = state.games[Math.floor(norm / slice) % state.games.length];
+            const b = document.getElementById('wheel-winner-banner');
+            if (b) b.textContent = `🎉 Tonight’s Pick: ${winner.name}!`;
+            playChime();
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function applyLedgerPoints(target, pts, reason) {
+        if (state.profiles[target]) state.profiles[target].points += pts;
+        state.ledger.unshift({ id: `led-${Date.now()}`, target, pts, reason, by: getActorName() });
+        saveState(); renderActiveTab(); playChime();
+        showToast(`${target}: ${pts >= 0 ? '+' : ''}${pts} pts (${reason})`, pts >= 0 ? '🏆' : '⚖️');
+      }
+
+      /* ============ HUB 5: NICE LIST ============ */
+      function renderNiceListHub(container) {
+        const active = getActiveProfile();
+        const myMissions = active ? state.missions.filter(m => m.target === active.name) : [];
+
+        container.innerHTML = `
+          <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+            <div class="jewel-head jh-0">
+              <span>🕵️ Clandestine Elf Missions & Vault</span>
+              <span style="font-size:11px;">${active ? `${active.name}'s Vault: ${myMissions.length}` : 'Log in to open vault'}</span>
+            </div>
+
+            ${active && myMissions.length ? `<div class="grid-2">${myMissions.map(m => `
+              <div class="sub-box" style="background:rgba(254,243,199,0.88); color:#0f172a;">
+                ${!m.opened ? `
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <div><strong>Sealed Envelope</strong><div style="font-size:11px;">From ${esc(m.from)}</div></div>
+                    <div style="display:flex; gap:6px;">
+                      <button type="button" data-crack-seal="${m.id}" class="btn btn-red btn-sm">🔴 Crack Seal</button>
+                      <button type="button" data-del-mission="${m.id}" class="btn-del">✕</button>
+                    </div>
+                  </div>
+                ` : `
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <strong style="color:#047857;font-size:12px;">Mission Revealed!</strong>
+                      <button type="button" data-del-mission="${m.id}" class="btn-del">✕</button>
+                    </div>
+                    <div style="font-weight:700; margin:4px 0;">${esc(m.mission)}</div>
+                    ${m.completed ? '<div style="font-size:12px;font-weight:700;color:#047857;">✅ Mission Accomplished (+2 pts)</div>' : `<button type="button" data-complete-mission="${m.id}" class="btn btn-green btn-sm">+2 Holiday Cup Points: Mission Accomplished</button>`}
+                  </div>
+                `}
+              </div>
+            `).join('')}</div>` : ''}
+
+            <form id="assign-mission-form" class="sub-box grid-3" style="gap:10px; align-items:end;">
+              ${renderWittyDropdown({ id: 'mission-target-select', label: 'Target Elf', prompt: 'Who gets this secret mission?', options: ALL_ELVES, customPlaceholder: 'Custom Elf...' })}
+              ${renderWittyDropdown({ id: 'mission-type-select', label: 'Clandestine Mission', prompt: 'Pick a festive caper...', options: MISSION_TEMPLATES, customPlaceholder: 'Write a custom secret mission...' })}
+              <button type="submit" class="btn btn-red">Seal & Send Envelope</button>
+            </form>
+          </section>
+
+          <div class="grid-2">
+            <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:10px;">
+              <div class="jewel-head jh-1"><span>🫙 12 Days of Warm Fuzzies Jar</span><span>${state.warmFuzzies.length}</span></div>
+              <form id="warm-fuzzy-form" style="display:flex; flex-direction:column; gap:8px;">
+                ${renderWittyDropdown({ id: 'fuzzy-to-select', label: 'To Elf', prompt: 'Who deserves a Warm Fuzzy?', options: ALL_ELVES, customPlaceholder: 'Custom recipient...' })}
+                <input type="text" id="fuzzy-note-input" class="hq-input" placeholder="Drop an appreciation note into the jar..." required />
+                <div class="grid-2" style="gap:8px;">
+                  <button type="submit" class="btn btn-green">Drop in Jar</button>
+                  <button type="button" id="shake-jar-btn" class="btn btn-gold">🫙 Shake the Jar</button>
+                </div>
+              </form>
+              <div id="jar-pulled-note" class="sub-box" style="text-align:center; font-style:italic; font-size:13px;">Tap "Shake the Jar" to pull a random Warm Fuzzy!</div>
+            </section>
+
+            <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:10px;">
+              <div class="jewel-head jh-2">
+                <span>💬 Un-Claus-ified Quotes</span>
+                <button type="button" id="toggle-quiz-btn" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;">${state.quizMode ? '🎭 Quiz: ON' : '🎭 Who Said It?'}</button>
+              </div>
+              <form id="quote-form" style="display:flex; flex-direction:column; gap:8px;">
+                ${renderWittyDropdown({ id: 'quote-speaker-select', label: 'Speaker', prompt: 'Who dropped this gem?', options: ALL_ELVES, customPlaceholder: 'Custom speaker...' })}
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="quote-text-input" class="hq-input" placeholder="Type the exact quote..." required />
+                  <button type="submit" class="btn btn-red">Log</button>
+                </div>
+              </form>
+              <div style="display:flex; flex-direction:column; gap:8px; max-height:200px; overflow-y:auto;">
+                ${state.quotes.length ? state.quotes.map(q => `
+                  <div class="sub-box" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; font-size:13px;">
+                    <div>
+                      <div>“${esc(q.text)}”</div>
+                      <div class="muted" style="font-size:11px;">— ${state.quizMode && !q.revealed ? `<button type="button" data-reveal-quote="${q.id}" style="background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font-weight:700;">Tap to reveal</button>` : esc(q.speaker)}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <button type="button" data-pun-quote="${q.id}" class="btn btn-gold btn-sm">🏆 ${q.punVotes}</button>
+                      <button type="button" data-del-quote="${q.id}" class="btn-del">✕</button>
+                    </div>
+                  </div>
+                `).join('') : '<p class="muted" style="font-size:12px;font-style:italic;">No quotes logged yet.</p>'}
+              </div>
+            </section>
+          </div>
+
+          <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <h2 class="font-display" style="margin:0; font-size:20px;">📜 The Official Nice List Directory</h2>
+              <p class="muted" style="margin:4px 0 0; font-size:12px;">Every personal card starts completely blank — tap Edit Card to fill in your details.</p>
+            </div>
+            <div class="grid-3">
+              ${ALL_ELVES.map(name => {
+                const p = state.profiles[name];
+                const isWordSnob = WORD_SNOBS.includes(name);
+                return `
+                  <article class="sub-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                    <div>
+                      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:6px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                          <span style="font-size:22px;">${ELF_EMOJIS[name]}</span>
+                          <div>
+                            <div class="font-display" style="font-weight:800; font-size:16px;">${esc(p.name)}</div>
+                            <div class="muted" style="font-size:11px;">${esc(p.role)}</div>
+                          </div>
+                        </div>
+                        ${isWordSnob ? `<button type="button" data-word-nerd="${esc(p.name)}" class="btn btn-gold btn-sm" style="min-height:26px;padding:2px 8px;font-size:10px;" title="Open Word Nerd Corner">Oxford Comma Purist</button>` : ''}
+                      </div>
+                      <div style="font-size:12px; display:flex; flex-direction:column; gap:4px;">
+                        <div><strong>Dates in WNY:</strong> ${p.dates ? esc(p.dates) : '<span class="muted" style="font-style:italic;">Unfilled</span>'}</div>
+                        <div><strong>Elf Title / Motto:</strong> ${p.title ? esc(p.title) : '<span class="muted" style="font-style:italic;">Unfilled</span>'}</div>
+                        <div><strong>Favorite Drink:</strong> ${p.drink ? esc(p.drink) : '<span class="muted" style="font-style:italic;">Unfilled</span>'}</div>
+                        <div><strong>Dietary Notes & Treats:</strong> ${p.dietary ? esc(p.dietary) : '<span class="muted" style="font-style:italic;">Unfilled</span>'}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                      <button type="button" data-edit-profile="${esc(p.name)}" class="btn btn-green btn-sm" style="flex:1;">Edit Card</button>
+                      <button type="button" data-reset-profile="${esc(p.name)}" class="btn btn-ghost btn-sm">Reset Card</button>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+
+        document.querySelectorAll('[data-crack-seal]').forEach(b => {
+          b.onclick = () => {
+            const id = b.getAttribute('data-crack-seal');
+            b.classList.add('wax-cracking');
+            playTone(240, 0.14, 'sawtooth', 0.05);
+            setTimeout(() => {
+              const m = state.missions.find(x => x.id === id);
+              if (m) { m.opened = true; saveState(); renderActiveTab(); playChime(); }
+            }, 460);
+          };
+        });
+        document.querySelectorAll('[data-complete-mission]').forEach(b => {
+          b.onclick = () => {
+            const m = state.missions.find(x => x.id === b.getAttribute('data-complete-mission'));
+            if (m && !m.completed) { m.completed = true; applyLedgerPoints(m.target, 2, `Mission Accomplished: ${m.mission}`); }
+          };
+        });
+        document.querySelectorAll('[data-del-mission]').forEach(b => {
+          b.onclick = () => {
+            const idx = state.missions.findIndex(x => x.id === b.getAttribute('data-del-mission'));
+            if (idx === -1) return;
+            const removed = state.missions.splice(idx, 1)[0];
+            saveState(); renderActiveTab();
+            showToast('Mission removed.', '🗑️', () => { state.missions.splice(idx, 0, removed); saveState(); renderActiveTab(); });
+          };
+        });
+
+        document.getElementById('assign-mission-form').onsubmit = (e) => {
+          e.preventDefault();
+          const target = readWittyDropdown('mission-target-select');
+          const mission = readWittyDropdown('mission-type-select');
+          if (!target || !mission) { showToast('Pick a target Elf and a mission!', '🕵️'); return; }
+          state.missions.unshift({ id: `mis-${Date.now()}`, target, mission, from: getActorName(), opened: false, completed: false });
+          saveState(); renderActiveTab(); showToast(`Sealed mission sent to ${target}!`, '🔴');
+        };
+
+        document.getElementById('warm-fuzzy-form').onsubmit = (e) => {
+          e.preventDefault();
+          const to = readWittyDropdown('fuzzy-to-select');
+          const note = document.getElementById('fuzzy-note-input').value.trim();
+          if (!to || !note) { showToast('Choose a recipient and write a note!', '🫙'); return; }
+          state.warmFuzzies.unshift({ id: `wf-${Date.now()}`, to, note, from: getActorName() });
+          saveState(); renderActiveTab(); showToast('Warm Fuzzy dropped into the jar!', '💛');
+        };
+        document.getElementById('shake-jar-btn').onclick = () => {
+          const box = document.getElementById('jar-pulled-note');
+          if (!state.warmFuzzies.length) { box.textContent = 'The jar is empty — drop the first Warm Fuzzy above!'; return; }
+          const pick = state.warmFuzzies[Math.floor(Math.random() * state.warmFuzzies.length)];
+          box.innerHTML = `<span>💛 For <strong>${esc(pick.to)}</strong>: “${esc(pick.note)}” — <em>${esc(pick.from)}</em></span>`;
+          playChime();
+        };
+
+        document.getElementById('toggle-quiz-btn').onclick = () => { state.quizMode = !state.quizMode; saveState(); renderActiveTab(); };
+        document.getElementById('quote-form').onsubmit = (e) => {
+          e.preventDefault();
+          const speaker = readWittyDropdown('quote-speaker-select');
+          const text = document.getElementById('quote-text-input').value.trim();
+          if (!speaker || !text) { showToast('Pick a speaker and enter the quote!', '💬'); return; }
+          state.quotes.unshift({ id: `q-${Date.now()}`, speaker, text, punVotes: 0, revealed: false, by: getActorName() });
+          saveState(); renderActiveTab(); showToast('Quote logged!', '💬');
+        };
+        document.querySelectorAll('[data-reveal-quote]').forEach(b => {
+          b.onclick = () => { const q = state.quotes.find(x => x.id === b.getAttribute('data-reveal-quote')); if (q) { q.revealed = true; saveState(); renderActiveTab(); } };
+        });
+        document.querySelectorAll('[data-pun-quote]').forEach(b => {
+          b.onclick = () => { const q = state.quotes.find(x => x.id === b.getAttribute('data-pun-quote')); if (q) { q.punVotes += 1; saveState(); renderActiveTab(); playChime(); } };
+        });
+        document.querySelectorAll('[data-del-quote]').forEach(b => {
+          b.onclick = () => {
+            const idx = state.quotes.findIndex(x => x.id === b.getAttribute('data-del-quote'));
+            if (idx === -1) return;
+            const removed = state.quotes.splice(idx, 1)[0];
+            saveState(); renderActiveTab();
+            showToast('Quote deleted.', '🗑️', () => { state.quotes.splice(idx, 0, removed); saveState(); renderActiveTab(); });
+          };
+        });
+
+        document.querySelectorAll('[data-edit-profile]').forEach(b => { b.onclick = () => openEditProfileModal(b.getAttribute('data-edit-profile')); });
+        document.querySelectorAll('[data-reset-profile]').forEach(b => { b.onclick = () => openResetConfirmModal(b.getAttribute('data-reset-profile')); });
+        document.querySelectorAll('[data-word-nerd]').forEach(b => { b.onclick = () => openWordNerdCorner(b.getAttribute('data-word-nerd')); });
+      }
+
+      function openEditProfileModal(name) {
+        const p = state.profiles[name];
+        if (!p) return;
+        openModal(`
+          <form id="edit-profile-form" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h2 class="font-display" style="margin:0;">${ELF_EMOJIS[name]} Edit ${esc(name)}'s Card</h2>
+              <button type="button" id="close-edit-x" class="btn btn-ghost btn-sm">✕</button>
+            </div>
+            <div>
+              <label for="prof-dates-input" class="field-label">Dates in WNY</label>
+              <input type="text" id="prof-dates-input" class="hq-input" value="${esc(p.dates)}" placeholder="e.g., Dec 19 – Jan 4" />
+            </div>
+            ${renderWittyDropdown({ id: 'prof-title-select', label: 'Elf Title / Holiday Motto', prompt: 'Choose your festive alter ego...', options: ELF_TITLE_OPTIONS, value: p.title, customPlaceholder: 'Write your own Elf Title / Motto...' })}
+            ${renderWittyDropdown({ id: 'prof-drink-select', label: 'Favorite Drink / Coffee Order', prompt: 'Pick your holiday fuel...', options: DRINK_OPTIONS, value: p.drink, customPlaceholder: 'Enter your exact coffee or drink order...' })}
+            <div>
+              <label for="prof-diet-input" class="field-label">Dietary Notes & Treats</label>
+              <input type="text" id="prof-diet-input" class="hq-input" value="${esc(p.dietary)}" placeholder="Allergies, preferences, and favorite treats..." />
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+              <button type="button" id="cancel-edit-btn" class="btn btn-ghost">Cancel</button>
+              <button type="submit" class="btn btn-green">Save Card</button>
+            </div>
+          </form>
+        `);
+        document.getElementById('close-edit-x').onclick = closeModal;
+        document.getElementById('cancel-edit-btn').onclick = closeModal;
+        document.getElementById('edit-profile-form').onsubmit = (e) => {
+          e.preventDefault();
+          p.dates = document.getElementById('prof-dates-input').value.trim();
+          p.title = readWittyDropdown('prof-title-select');
+          p.drink = readWittyDropdown('prof-drink-select');
+          p.dietary = document.getElementById('prof-diet-input').value.trim();
+          saveState(); closeModal(); renderActiveTab(); showToast(`${name}'s card updated!`, '📜');
+        };
+      }
+
+      function openResetConfirmModal(name) {
+        openModal(`
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <h2 class="font-display" style="margin:0;">Reset ${esc(name)}'s Card?</h2>
+            <p style="margin:0; font-size:14px;">This clears Dates in WNY, Elf Title / Holiday Motto, Favorite Drink / Coffee Order, and Dietary Notes & Treats back to blank.</p>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+              <button type="button" id="reset-cancel-btn" class="btn btn-ghost">Keep Card</button>
+              <button type="button" id="reset-confirm-btn" class="btn btn-red">Reset Card</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('reset-cancel-btn').onclick = closeModal;
+        document.getElementById('reset-confirm-btn').onclick = () => {
+          const p = state.profiles[name];
+          if (!p) return;
+          const prev = { dates: p.dates, title: p.title, drink: p.drink, dietary: p.dietary };
+          p.dates = ''; p.title = ''; p.drink = ''; p.dietary = '';
+          saveState(); closeModal(); renderActiveTab();
+          showToast(`${name}'s card reset to blank.`, '🧹', () => { Object.assign(p, prev); saveState(); renderActiveTab(); });
+        };
+      }
+
+      /* ============ EASTER EGGS ============ */
+      function trigger23rdFlavorEgg() {
+        playChime();
+        if (!state.drPepperTapped) {
+          state.drPepperTapped = true;
+          const target = state.activeElf || 'Meghan';
+          if (state.profiles[target]) state.profiles[target].points += 1;
+          saveState(); renderActiveTab();
+          showToast(`23 Flavors of Holiday Cheer Unlocked! +1 pt to ${target}!`, '🥤');
+        } else {
+          showToast('23 Flavors of Holiday Cheer Unlocked!', '🥤');
+        }
+      }
+
+      function openWordNerdCorner(who = 'Billie and Brooke') {
+        playChime();
+        const word = WORDS_OF_THE_SLEIGH[state.wordIndex % WORDS_OF_THE_SLEIGH.length];
+        openModal(`
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h2 class="font-display" style="margin:0;">✒️ Word Nerd Corner (${esc(who)})</h2>
+              <button type="button" id="close-word-x" class="btn btn-ghost btn-sm">✕</button>
+            </div>
+            <div style="text-align:center; font-size:24px; letter-spacing:14px; color:#d97706;">— ; , ‽</div>
+            <p style="margin:0; font-size:14px;">In strict defense of the Oxford comma for Billie and Brooke: <em>we invited the reindeer, Santa, and Mrs. Claus</em>.</p>
+            <div class="sub-box">
+              <div class="field-label">Daily Etymology Spotlight</div>
+              <div class="font-display" style="font-size:18px; font-weight:800;">${esc(word.word)} <span style="font-size:12px; font-weight:400; font-style:italic;">(${esc(word.pron)})</span></div>
+              <div style="font-size:13px; margin-top:4px;">${esc(word.def)}</div>
+              <div class="muted" style="font-size:12px; margin-top:4px;">${esc(word.etym)}</div>
+            </div>
+          </div>
+        `);
+        document.getElementById('close-word-x').onclick = closeModal;
+      }
+
+      const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+      let konamiPos = 0, oxfordBuf = '', sleigherRaf = null;
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        if (key === KONAMI[konamiPos].toLowerCase()) {
+          konamiPos++;
+          if (konamiPos === KONAMI.length) { konamiPos = 0; toggleSleigherMode(); }
+        } else konamiPos = 0;
+
+        if (e.key.length === 1) {
+          oxfordBuf = (oxfordBuf + e.key.toUpperCase()).slice(-6);
+          if (oxfordBuf === 'OXFORD') { oxfordBuf = ''; openWordNerdCorner('Billie & Brooke'); }
+        }
+      });
+
+      function toggleSleigherMode() {
+        state.sleigherActive = !state.sleigherActive;
+        if (state.sleigherActive && !state.konamiUnlocked) {
+          state.konamiUnlocked = true;
+          const target = state.activeElf || 'Austin';
+          if (state.profiles[target] && !state.profiles[target].badges.includes('1337 Elf')) state.profiles[target].badges.push('1337 Elf');
+        }
+        saveState();
+        document.body.classList.toggle('sleigher-active', state.sleigherActive);
+        if (state.sleigherActive) {
+          startSleigherRain();
+          showToast('Sleigh-er Mode Activated! 1337 Elf Badge Unlocked!', '👾');
+          playChime();
+        } else {
+          if (sleigherRaf) cancelAnimationFrame(sleigherRaf);
+          showToast('Sleigh-er Mode paused.', '❄️');
+        }
+      }
+
+      function startSleigherRain() {
+        const canvas = document.getElementById('sleigher-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const drops = Array.from({ length: 24 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, s: 1.5 + Math.random() * 2.5, can: Math.random() > 0.65 }));
+        function tick() {
+          if (!state.sleigherActive) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.font = 'bold 16px monospace';
+          drops.forEach(d => {
+            d.y += d.s;
+            if (d.y > canvas.height + 20) { d.y = -20; d.x = Math.random() * canvas.width; }
+            ctx.fillStyle = d.can ? '#991b1b' : '#e0f2fe';
+            ctx.fillText(d.can ? '🥤23' : '❄️', d.x, d.y);
+          });
+          sleigherRaf = requestAnimationFrame(tick);
+        }
+        if (sleigherRaf) cancelAnimationFrame(sleigherRaf);
+        tick();
+      }
+
+      /* ============ TOP BAR & NAV WIRING ============ */
+      document.querySelectorAll('#candy-nav .candy-pill').forEach(btn => {
+        btn.onclick = () => {
+          state.activeTab = btn.getAttribute('data-tab');
+          saveState(); renderActiveTab(); playTone(587.33, 0.06, 'sine', 0.04);
+        };
+      });
+      document.getElementById('quick-theme-btn').onclick = openThemeSwitcherModal;
+      document.getElementById('active-elf-pill').onclick = openElfPassModal;
+      document.getElementById('footer-switch-elf-btn').onclick = openElfPassModal;
+      document.getElementById('reading-nook-btn').onclick = () => {
+        if (!state.activeElf) { showToast('Select your Elf Pass first!', '📖'); openElfPassModal(); return; }
+        state.profiles[state.activeElf].readingNook = !state.profiles[state.activeElf].readingNook;
+        saveState(); applyThemeAndNook();
+      };
+      document.getElementById('sound-toggle-btn').onclick = () => {
+        state.soundEnabled = !state.soundEnabled; saveState();
+        document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+        showToast(state.soundEnabled ? 'Festive sounds on!' : 'Sounds muted.', state.soundEnabled ? '🔊' : '🔇');
+      };
+      document.getElementById('dr-pepper-badge').onclick = (e) => { e.stopPropagation(); trigger23rdFlavorEgg(); };
+
+      let tapCount = 0, tapTimer = null;
+      document.getElementById('header-title-btn').onclick = () => {
+        tapCount++; clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => { tapCount = 0; }, 700);
+        if (tapCount >= 3) { tapCount = 0; trigger23rdFlavorEgg(); }
+      };
+      document.getElementById('konami-clue-btn').onclick = toggleSleigherMode;
+
+      window.addEventListener('resize', () => {
+        if (state.activeTab === 'lounge') drawGamesWheel(wheelAngle);
+        if (state.sleigherActive) {
+          const c = document.getElementById('sleigher-canvas');
+          if (c) { c.width = window.innerWidth; c.height = window.innerHeight; }
+        }
+      });
+
+      /* ============ INIT WITH RECOVERY BOUNDARY ============ */
+      try {
+        applyThemeAndNook();
+        renderActiveTab();
+        if (state.sleigherActive) { document.body.classList.add('sleigher-active'); startSleigherRain(); }
+        if (!state.activeElf) setTimeout(openElfPassModal, 200);
+        pullCloudState(true);
+        setInterval(() => {
+          if (document.visibilityState === 'visible') pullCloudState(false);
+        }, 15000);
+      } catch (err) {
+        document.getElementById('main-content').innerHTML = `
+          <div class="glass-card" style="padding:20px;">
+            <h2 class="font-display">Holiday HQ Recovery</h2>
+            <p>Something got tangled in the tinsel. Reset local cache to restore cleanly.</p>
+            <button type="button" onclick="try{localStorage.removeItem('${STORAGE_KEY}');}catch(e){}location.reload();" class="btn btn-red">Reset & Reload</button>
+          </div>
+        `;
+      }
+    })();
+  </script>
+</body>
+</html>
