@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Noel-it-All: Holiday HQ • Prism and Pixel</title>
+  <title>Noel-it-All: Holiday HQ</title>
   <style>
     :root {
       --font-display: Georgia, 'Times New Roman', serif;
@@ -384,7 +384,6 @@
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="font-size: 26px;" aria-hidden="true">🎄</span>
             <span class="font-display" style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em;">Noel-it-All</span>
-            <span id="dr-pepper-badge" style="background: #881337; color: #fef3c7; border: 1px solid rgba(251,191,36,0.75); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 800; cursor: pointer;" title="23 Flavors of Holiday Cheer">23</span>
           </div>
           <div class="muted" style="font-size: 12px; font-weight: 600; margin-top: 2px;">Holiday HQ • Dec 19 – Jan 4 • WNY</div>
         </button>
@@ -425,7 +424,7 @@
     <footer class="container" style="padding-top: 10px; padding-bottom: 22px;">
       <div class="glass-card" style="padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; text-align: center;">
         <div style="font-size: 12px; font-weight: 600;">
-          Prism and Pixel • Inaugural Project • Made with 23 Flavors of Holiday Cheer • Dec 19 – Jan 4 • WNY
+          Prism and Pixel • Inaugural Project • Made with <button id="dr-pepper-badge" type="button" style="background:none;border:none;color:inherit;font:inherit;font-weight:800;padding:0 2px;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;" title="23 Flavors of Holiday Cheer">23</button> Flavors of Holiday Cheer • Dec 19 – Jan 4 • WNY
         </div>
         <div style="display: flex; align-items: center; gap: 10px; margin: 0 auto;">
           <button id="konami-clue-btn" type="button" class="btn btn-ghost btn-sm" style="font-family: monospace; font-size: 11px;">↑↑↓↓←→←→BA</button>
@@ -449,17 +448,17 @@
 
       try {
         console.log(
-          "%c   *\n  /.\\\n /o..\\\n /..o\\\n/.o..o\\\n  |_|\n\nWelcome to Noel-it-All — Built with zero bloat and 23 flavors of Dr Pepper.\nPrism and Pixel • Inaugural Project • Dec 19 – Jan 4 • WNY",
+          "%c   *\n  /.\\\n /o..\\\n /..o\\\n/.o..o\\\n  |_|\n\nWelcome to Noel-it-All — Built with zero bloat and 23 flavors of Dr Pepper.\nDec 19 – Jan 4 • WNY",
           "color: #fbbf24; background: #091538; font-family: monospace; font-size: 12px; padding: 10px 14px; border-radius: 8px;"
         );
       } catch (e) {}
 
-      const STORAGE_KEY = 'noel_it_all_hq_v2';
+      const STORAGE_KEY = 'noel_it_all_hq_v3';
       const DEVICE_KEY = 'noel_it_all_device_v1';
       const FIREBASE_DB_URL = 'https://noel-it-all-holiday-hq-default-rtdb.firebaseio.com';
       const SHARED_KEYS = [
         'profiles', 'days', 'memories', 'ideas', 'groceries', 'games',
-        'movies', 'jukebox', 'nowPlayingId', 'ledger', 'missions',
+        'ledger', 'missions',
         'warmFuzzies', 'quotes', 'quizMode', 'wordIndex', 'drPepperTapped', 'konamiUnlocked'
       ];
 
@@ -693,28 +692,8 @@
             { id: 'idea-1', title: 'Tues. 12/29 Twang Gang 6pm $10 SPORTSMENS', tag: 'Out & About', details: 'Live music at Sportsmens Tavern on Tuesday, Dec 29 at 6:00 PM ($10 cover).', votes: 0, author: 'Holiday HQ' },
             { id: 'idea-2', title: 'Trivia Night in East Aurora', tag: 'Dining / Drinks', details: 'Mister’s Bar & Lanes — Tuesdays at 7:00 PM; 42 North Brewing Company — Wednesdays at 7:00 PM.', votes: 0, author: 'Holiday HQ' }
           ],
-          groceries: [
-            { id: 'groc-1', name: 'Cases of Dr Pepper', category: 'Beverages & Cheer', status: 'Needed', author: 'Holiday HQ' },
-            { id: 'groc-2', name: 'Chilled Prosecco', category: 'Beverages & Cheer', status: 'Needed', author: 'Holiday HQ' },
-            { id: 'groc-3', name: 'Crisp Sauvignon Blanc', category: 'Beverages & Cheer', status: 'Needed', author: 'Holiday HQ' }
-          ],
-          games: [
-            { id: 'game-1', name: 'Codenames', category: 'Party & Wordplay' },
-            { id: 'game-2', name: 'Euchre Tournament', category: 'Cards' },
-            { id: 'game-3', name: 'Ticket to Ride', category: 'Board Game' },
-            { id: 'game-4', name: 'Telestrations', category: 'Party & Sketch' }
-          ],
-          movies: [
-            { id: 'mov-1', name: 'Elf', votes: 0, author: 'Holiday HQ' },
-            { id: 'mov-2', name: 'National Lampoon’s Christmas Vacation', votes: 0, author: 'Holiday HQ' },
-            { id: 'mov-3', name: 'The Holiday', votes: 0, author: 'Holiday HQ' }
-          ],
-          jukebox: [
-            { id: 'trk-1', title: 'All I Want for Christmas Is You — Mariah Carey', votes: 0, author: 'Holiday HQ' },
-            { id: 'trk-2', title: 'Fairytale of New York — The Pogues', votes: 0, author: 'Holiday HQ' },
-            { id: 'trk-3', title: 'Feliz Navidad — José Feliciano', votes: 0, author: 'Holiday HQ' }
-          ],
-          nowPlayingId: 'trk-1',
+          groceries: [],
+          games: [],
           ledger: [],
           missions: [],
           warmFuzzies: [],
@@ -784,7 +763,7 @@
       async function pushCloudState() {
         setSyncBadge('☁️ Syncing...');
         try {
-          const res = await fetch(`${FIREBASE_DB_URL}/hq_state.json`, {
+          const res = await fetch(`${FIREBASE_DB_URL}/hq_state_v3.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(extractSharedState())
@@ -798,7 +777,7 @@
 
       async function pullCloudState(isInitial = false) {
         try {
-          const res = await fetch(`${FIREBASE_DB_URL}/hq_state.json`);
+          const res = await fetch(`${FIREBASE_DB_URL}/hq_state_v3.json`);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           if (data === null) {
@@ -1683,7 +1662,7 @@
             </form>
 
             <div style="display:flex; flex-direction:column; gap:8px;">
-              ${filtered.map(item => {
+              ${filtered.length ? filtered.map(item => {
                 const cls = item.status === 'Stocked' ? 'btn-green' : item.status === 'In Cart' ? 'btn-gold' : 'btn-red';
                 return `
                   <div class="sub-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
@@ -1697,7 +1676,7 @@
                     </div>
                   </div>
                 `;
-              }).join('')}
+              }).join('') : '<p class="muted" style="font-size:13px;font-style:italic;text-align:center;margin:8px 0;">Santa’s Grocery Sack is empty — add your first item above!</p>'}
             </div>
           </section>
         `;
@@ -1737,7 +1716,6 @@
 
       function renderLoungeHub(container) {
         const sortedCup = Object.values(state.profiles).sort((a, b) => b.points - a.points);
-        const nowTrack = state.jukebox.find(t => t.id === state.nowPlayingId) || state.jukebox[0];
 
         container.innerHTML = `
           <div class="grid-2">
@@ -1795,47 +1773,6 @@
               ` : ''}
             </section>
 
-            <!-- Movie Face-Off -->
-            <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:10px;">
-              <div class="jewel-head jh-2"><span>🎬 Movie Face-Off</span></div>
-              <form id="add-movie-form" style="display:flex; gap:8px;">
-                <input type="text" id="movie-name-input" class="hq-input" placeholder="Nominate a holiday movie..." required />
-                <button type="submit" class="btn btn-green">Add</button>
-              </form>
-              <div style="display:flex; flex-direction:column; gap:8px;">
-                ${[...state.movies].sort((a, b) => b.votes - a.votes).map(m => `
-                  <div class="sub-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px;">
-                    <strong>${esc(m.name)}</strong>
-                    <div style="display:flex; align-items:center; gap:6px;">
-                      <button type="button" data-vote-movie="${m.id}" class="btn btn-gold btn-sm">🍿 ${m.votes}</button>
-                      <button type="button" data-del-movie="${m.id}" class="btn-del" title="Delete movie">✕</button>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </section>
-
-            <!-- Living Room Jukebox -->
-            <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:10px;">
-              <div class="jewel-head jh-3"><span>🎶 Living Room Jukebox</span></div>
-              ${nowTrack ? `<div class="sub-box" style="font-size:13px;"><strong>💿 Now Spinning:</strong> ${esc(nowTrack.title)}</div>` : ''}
-              <form id="add-track-form" style="display:flex; gap:8px;">
-                <input type="text" id="track-name-input" class="hq-input" placeholder="Song title and artist..." required />
-                <button type="submit" class="btn btn-red">Queue</button>
-              </form>
-              <div style="display:flex; flex-direction:column; gap:8px;">
-                ${state.jukebox.map(t => `
-                  <div class="sub-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
-                    <span style="font-weight:600;">${esc(t.title)}</span>
-                    <div style="display:flex; align-items:center; gap:6px;">
-                      <button type="button" data-play-track="${t.id}" class="btn btn-ghost btn-sm">▶</button>
-                      <button type="button" data-vote-track="${t.id}" class="btn btn-gold btn-sm">🔥 ${t.votes}</button>
-                      <button type="button" data-del-track="${t.id}" class="btn-del" title="Delete track">✕</button>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </section>
           </div>
         `;
 
@@ -1886,48 +1823,6 @@
           };
         });
 
-        document.getElementById('add-movie-form').onsubmit = (e) => {
-          e.preventDefault();
-          const name = document.getElementById('movie-name-input').value.trim();
-          if (!name) return;
-          state.movies.push({ id: `mov-${Date.now()}`, name, votes: 1, author: getActorName() });
-          saveState(); renderActiveTab();
-        };
-        document.querySelectorAll('[data-vote-movie]').forEach(b => {
-          b.onclick = () => { const m = state.movies.find(x => x.id === b.getAttribute('data-vote-movie')); if (m) { m.votes += 1; saveState(); renderActiveTab(); } };
-        });
-        document.querySelectorAll('[data-del-movie]').forEach(b => {
-          b.onclick = () => {
-            const idx = state.movies.findIndex(m => m.id === b.getAttribute('data-del-movie'));
-            if (idx === -1) return;
-            const removed = state.movies.splice(idx, 1)[0];
-            saveState(); renderActiveTab();
-            showToast('Movie removed.', '🗑️', () => { state.movies.splice(idx, 0, removed); saveState(); renderActiveTab(); });
-          };
-        });
-
-        document.getElementById('add-track-form').onsubmit = (e) => {
-          e.preventDefault();
-          const title = document.getElementById('track-name-input').value.trim();
-          if (!title) return;
-          state.jukebox.push({ id: `trk-${Date.now()}`, title, votes: 1, author: getActorName() });
-          saveState(); renderActiveTab();
-        };
-        document.querySelectorAll('[data-play-track]').forEach(b => {
-          b.onclick = () => { state.nowPlayingId = b.getAttribute('data-play-track'); saveState(); renderActiveTab(); playChime(); };
-        });
-        document.querySelectorAll('[data-vote-track]').forEach(b => {
-          b.onclick = () => { const t = state.jukebox.find(x => x.id === b.getAttribute('data-vote-track')); if (t) { t.votes += 1; saveState(); renderActiveTab(); } };
-        });
-        document.querySelectorAll('[data-del-track]').forEach(b => {
-          b.onclick = () => {
-            const idx = state.jukebox.findIndex(t => t.id === b.getAttribute('data-del-track'));
-            if (idx === -1) return;
-            const removed = state.jukebox.splice(idx, 1)[0];
-            saveState(); renderActiveTab();
-            showToast('Track removed.', '🗑️', () => { state.jukebox.splice(idx, 0, removed); saveState(); renderActiveTab(); });
-          };
-        });
       }
 
       function drawGamesWheel(angle) {
