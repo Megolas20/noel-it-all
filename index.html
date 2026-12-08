@@ -459,7 +459,7 @@
       const SHARED_KEYS = [
         'profiles', 'days', 'memories', 'ideas', 'groceries', 'games',
         'ledger', 'missions',
-        'warmFuzzies', 'quotes', 'quizMode', 'wordIndex', 'drPepperTapped', 'konamiUnlocked'
+        'quotes', 'quizMode', 'wordIndex', 'drPepperTapped', 'konamiUnlocked'
       ];
 
       const ADULT_ELVES = ['Billie', 'Fred', 'Daniel', 'Brooke', 'Drew', 'Austin', 'Kevin', 'Mar', 'Meghan'];
@@ -543,8 +543,8 @@
       ];
 
       const LEDGER_PRESETS = [
-        { label: 'Heroic Use of the Oxford Comma / Elite Pun Craft (+2 pts)', pts: 2, reason: 'Heroic Use of the Oxford Comma / Elite Pun Craft' },
-        { label: 'Semicolon Misuse or Missing Serial Comma (-1 pt)', pts: -1, reason: 'Semicolon Misuse or Missing Serial Comma' },
+        { label: 'Elite Pun Craft (+2 pts)', pts: 2, reason: 'Elite Pun Craft' },
+        { label: 'Pun-ishment (Failed Pun) (-1 pt)', pts: -1, reason: 'Pun-ishment (Failed Pun)' },
         { label: 'Unprompted Kitchen Cleanup Heroics (+2 pts)', pts: 2, reason: 'Unprompted Kitchen Cleanup Heroics' },
         { label: 'Dr Pepper Stock Restock Run (+1 pt)', pts: 1, reason: 'Dr Pepper Stock Restock Run' },
         { label: 'Spoiled the Holiday Movie Ending (-2 pts)', pts: -2, reason: 'Spoiled the Holiday Movie Ending' },
@@ -696,7 +696,6 @@
           games: [],
           ledger: [],
           missions: [],
-          warmFuzzies: [],
           quotes: [],
           quizMode: false
         };
@@ -1539,10 +1538,6 @@
               <div class="field-label">Top Un-Claus-ified Quotes</div>
               ${topQuotes.length ? topQuotes.map(q => `<div style="font-size:13px;margin-bottom:4px;">“${esc(q.text)}” — <strong>${esc(q.speaker)}</strong> (🏆 ${q.punVotes})</div>`).join('') : '<p class="muted" style="font-size:12px;">No quotes logged yet.</p>'}
             </div>
-            <div>
-              <div class="field-label">Warm Fuzzies (${state.warmFuzzies.length})</div>
-              ${state.warmFuzzies.length ? state.warmFuzzies.slice(0, 6).map(w => `<div style="font-size:13px;margin-bottom:4px;">💛 For <strong>${esc(w.to)}</strong>: “${esc(w.note)}” <em>(— ${esc(w.from)})</em></div>`).join('') : '<p class="muted" style="font-size:12px;">The Warm Fuzzies jar is waiting for its first note.</p>'}
-            </div>
             <div style="display:flex; justify-content:flex-end;" class="no-print">
               <button type="button" id="print-story-btn" class="btn btn-green">Print / Save Keepsake</button>
             </div>
@@ -1742,8 +1737,8 @@
             <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
               <div class="jewel-head jh-1"><span>🏆 The Holiday Cup & Naughty-ish Ledger</span></div>
               <div class="grid-2" style="gap:8px;">
-                <button type="button" id="oxford-bonus-btn" class="btn btn-green btn-sm">+2 pts • Oxford Comma / Elite Pun</button>
-                <button type="button" id="oxford-penalty-btn" class="btn btn-red btn-sm">-1 pt • Missing Serial Comma</button>
+                <button type="button" id="oxford-bonus-btn" class="btn btn-green btn-sm">+2 pts • Elite Pun</button>
+                <button type="button" id="oxford-penalty-btn" class="btn btn-red btn-sm">-1 pt • Pun-ishment (Failed Pun)</button>
               </div>
 
               <form id="ledger-form" class="sub-box" style="display:flex; flex-direction:column; gap:8px;">
@@ -1796,8 +1791,8 @@
           };
         });
 
-        document.getElementById('oxford-bonus-btn').onclick = () => applyLedgerPoints(state.activeElf || 'Brooke', 2, 'Heroic Use of the Oxford Comma / Elite Pun Craft');
-        document.getElementById('oxford-penalty-btn').onclick = () => applyLedgerPoints(state.activeElf || 'Brooke', -1, 'Semicolon Misuse or Missing Serial Comma');
+        document.getElementById('oxford-bonus-btn').onclick = () => applyLedgerPoints(state.activeElf || 'Brooke', 2, 'Elite Pun Craft');
+        document.getElementById('oxford-penalty-btn').onclick = () => applyLedgerPoints(state.activeElf || 'Brooke', -1, 'Pun-ishment (Failed Pun)');
 
         document.getElementById('ledger-form').onsubmit = (e) => {
           e.preventDefault();
@@ -1918,21 +1913,7 @@
             </form>
           </section>
 
-          <div class="grid-2">
-            <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:10px;">
-              <div class="jewel-head jh-1"><span>🫙 12 Days of Warm Fuzzies Jar</span><span>${state.warmFuzzies.length}</span></div>
-              <form id="warm-fuzzy-form" style="display:flex; flex-direction:column; gap:8px;">
-                ${renderWittyDropdown({ id: 'fuzzy-to-select', label: 'To Elf', prompt: 'Who deserves a Warm Fuzzy?', options: ALL_ELVES, customPlaceholder: 'Custom recipient...' })}
-                <input type="text" id="fuzzy-note-input" class="hq-input" placeholder="Drop an appreciation note into the jar..." required />
-                <div class="grid-2" style="gap:8px;">
-                  <button type="submit" class="btn btn-green">Drop in Jar</button>
-                  <button type="button" id="shake-jar-btn" class="btn btn-gold">🫙 Shake the Jar</button>
-                </div>
-              </form>
-              <div id="jar-pulled-note" class="sub-box" style="text-align:center; font-style:italic; font-size:13px;">Tap "Shake the Jar" to pull a random Warm Fuzzy!</div>
-            </section>
-
-            <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:10px;">
+          <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:10px;">
               <div class="jewel-head jh-2">
                 <span>💬 Un-Claus-ified Quotes</span>
                 <button type="button" id="toggle-quiz-btn" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;">${state.quizMode ? '🎭 Quiz: ON' : '🎭 Who Said It?'}</button>
@@ -1958,8 +1939,7 @@
                   </div>
                 `).join('') : '<p class="muted" style="font-size:12px;font-style:italic;">No quotes logged yet.</p>'}
               </div>
-            </section>
-          </div>
+          </section>
 
           <section class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
             <div>
@@ -1969,7 +1949,6 @@
             <div class="grid-3">
               ${ALL_ELVES.map(name => {
                 const p = state.profiles[name];
-                const isWordSnob = WORD_SNOBS.includes(name);
                 return `
                   <article class="sub-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
                     <div>
@@ -1981,7 +1960,7 @@
                             <div class="muted" style="font-size:11px;">${esc(p.role)}</div>
                           </div>
                         </div>
-                        ${isWordSnob ? `<button type="button" data-word-nerd="${esc(p.name)}" class="btn btn-gold btn-sm" style="min-height:26px;padding:2px 8px;font-size:10px;" title="Open Word Nerd Corner">Oxford Comma Purist</button>` : ''}
+
                       </div>
                       <div style="font-size:12px; display:flex; flex-direction:column; gap:4px;">
                         <div><strong>Dates in WNY:</strong> ${p.dates ? esc(p.dates) : '<span class="muted" style="font-style:italic;">Unfilled</span>'}</div>
@@ -2035,22 +2014,6 @@
           if (!target || !mission) { showToast('Pick a target Elf and a mission!', '🕵️'); return; }
           state.missions.unshift({ id: `mis-${Date.now()}`, target, mission, from: getActorName(), opened: false, completed: false });
           saveState(); renderActiveTab(); showToast(`Sealed mission sent to ${target}!`, '🔴');
-        };
-
-        document.getElementById('warm-fuzzy-form').onsubmit = (e) => {
-          e.preventDefault();
-          const to = readWittyDropdown('fuzzy-to-select');
-          const note = document.getElementById('fuzzy-note-input').value.trim();
-          if (!to || !note) { showToast('Choose a recipient and write a note!', '🫙'); return; }
-          state.warmFuzzies.unshift({ id: `wf-${Date.now()}`, to, note, from: getActorName() });
-          saveState(); renderActiveTab(); showToast('Warm Fuzzy dropped into the jar!', '💛');
-        };
-        document.getElementById('shake-jar-btn').onclick = () => {
-          const box = document.getElementById('jar-pulled-note');
-          if (!state.warmFuzzies.length) { box.textContent = 'The jar is empty — drop the first Warm Fuzzy above!'; return; }
-          const pick = state.warmFuzzies[Math.floor(Math.random() * state.warmFuzzies.length)];
-          box.innerHTML = `<span>💛 For <strong>${esc(pick.to)}</strong>: “${esc(pick.note)}” — <em>${esc(pick.from)}</em></span>`;
-          playChime();
         };
 
         document.getElementById('toggle-quiz-btn').onclick = () => { state.quizMode = !state.quizMode; saveState(); renderActiveTab(); };
