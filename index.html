@@ -299,11 +299,58 @@
       .grid-days { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     }
 
+    button { color: inherit; font-family: inherit; }
+    .btn-edit { min-height: 36px; min-width: 36px; padding: 4px 10px; border-radius: 999px; background: rgba(245, 158, 11, 0.16); color: var(--text-main); border: 1px solid rgba(245, 158, 11, 0.45); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (max-width: 639px) {
+      .candy-scroll {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 6px !important;
+        padding-bottom: 2px;
+      }
+      .candy-pill {
+        white-space: nowrap;
+        padding: 7px 11px !important;
+        min-height: 38px !important;
+        font-size: 12px !important;
+        flex-shrink: 0;
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+      }
+      .header-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .header-controls-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+      }
+      .countdown-boxes {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
     .sub-box {
       padding: 12px;
       border-radius: 14px;
       border: 1.5px solid var(--card-border);
       background: rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
     }
 
     /* Ambient Backdrop & Animations */
@@ -377,27 +424,29 @@
   <div class="shell">
     <!-- HEADER WITH DESIGNER-GRADE THEME WHIMSY -->
     <header class="container" style="padding-top: 16px; padding-bottom: 8px;">
-      <div class="glass-card header-card" style="padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+      <div class="glass-card header-card header-inner" style="padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
         <div id="header-whimsy" class="header-whimsy-overlay" aria-hidden="true"></div>
 
-        <button id="header-title-btn" type="button" style="background: none; border: none; color: inherit; text-align: left; cursor: pointer; padding: 0; position: relative; z-index: 3;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="font-size: 26px;" aria-hidden="true">🎄</span>
-            <span class="font-display" style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em;">Noel-it-All</span>
-          </div>
-          <div class="muted" style="font-size: 12px; font-weight: 600; margin-top: 2px;">Holiday HQ • Dec 19 – Jan 4 • WNY</div>
-        </button>
-
-        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; position: relative; z-index: 3;">
-          <button id="quick-theme-btn" type="button" class="btn btn-ghost btn-sm" title="Switch visual theme">🎨 Theme</button>
-          <span id="sync-status-pill" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--card-border);opacity:0.9;">☁️ Connecting...</span>
-          <button id="reading-nook-btn" type="button" class="btn btn-ghost btn-sm" aria-pressed="false">📖 Reading Nook</button>
-          <button id="sound-toggle-btn" type="button" class="btn btn-ghost btn-sm" title="Toggle festive sound effects">🔊</button>
+        <div class="header-top-row" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 3;">
+          <button id="header-title-btn" type="button" style="background: none; border: none; color: inherit; text-align: left; cursor: pointer; padding: 0;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 24px;" aria-hidden="true">🎄</span>
+              <span class="font-display" style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em;">Noel-it-All</span>
+            </div>
+            <div class="muted" style="font-size: 11px; font-weight: 600; margin-top: 1px;">Holiday HQ • Dec 19 – Jan 4 • WNY</div>
+          </button>
           <button id="active-elf-pill" type="button" class="btn btn-gold btn-sm">
             <span id="active-elf-avatar">🧝</span>
             <span id="active-elf-label">Who's Sleighing?</span>
             <span>▾</span>
           </button>
+        </div>
+
+        <div class="header-controls-row" style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; position: relative; z-index: 3;">
+          <button id="quick-theme-btn" type="button" class="btn btn-ghost btn-sm" title="Switch visual theme">🎨 Theme</button>
+          <span id="sync-status-pill" style="font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--card-border);opacity:0.9;">☁️ Connecting...</span>
+          <button id="reading-nook-btn" type="button" class="btn btn-ghost btn-sm" aria-pressed="false">📖 Nook</button>
+          <button id="sound-toggle-btn" type="button" class="btn btn-ghost btn-sm" title="Toggle festive sound effects">🔊</button>
         </div>
       </div>
     </header>
@@ -405,7 +454,7 @@
     <!-- STICKY TOP CANDY PILL BAR -->
     <nav class="candy-bar" aria-label="Main holiday hubs">
       <div class="container">
-        <div class="candy-scroll" id="candy-nav">
+        <div class="candy-scroll no-scrollbar" id="candy-nav">
           <button type="button" data-tab="days" class="candy-pill active">📅 17 Days</button>
           <button type="button" data-tab="ideas" class="candy-pill">📍 Ideas</button>
           <button type="button" data-tab="groceries" class="candy-pill">🛒 Groceries</button>
@@ -602,7 +651,7 @@
                 ${next ? `<div class="muted" style="font-size:11px;margin-top:2px;">Up next: ${next.icon} ${esc(next.label)}</div>` : ''}
               </div>
             </div>
-            <div style="display:flex;gap:8px;align-items:center;">
+            <div class="countdown-boxes" style="display:flex;gap:8px;align-items:center;">
               <div class="sub-box" style="padding:6px 10px;text-align:center;min-width:52px;"><div style="font-size:17px;font-weight:800;">${d}</div><div class="muted" style="font-size:10px;font-weight:700;">DAYS</div></div>
               <div class="sub-box" style="padding:6px 10px;text-align:center;min-width:52px;"><div style="font-size:17px;font-weight:800;">${String(h).padStart(2,'0')}</div><div class="muted" style="font-size:10px;font-weight:700;">HRS</div></div>
               <div class="sub-box" style="padding:6px 10px;text-align:center;min-width:52px;"><div style="font-size:17px;font-weight:800;">${String(m).padStart(2,'0')}</div><div class="muted" style="font-size:10px;font-weight:700;">MIN</div></div>
@@ -1360,7 +1409,7 @@
                 ${selectedDay.events.length ? `<div style="display:flex; flex-direction:column; gap:8px;">${selectedDay.events.map((ev, i) => `
                   <div class="sub-box" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; font-size:13px;">
                     <span>${esc(ev)}</span>
-                    <button type="button" data-del-event="${i}" class="btn-del" title="Delete event">✕</button>
+                    <div style="display:flex;gap:4px;flex-shrink:0;"><button type="button" data-edit-event="${i}" class="btn-edit" title="Edit event">✏️</button><button type="button" data-del-event="${i}" class="btn-del" title="Delete event">✕</button></div>
                   </div>
                 `).join('')}</div>` : '<p class="muted" style="font-size:12px;font-style:italic;">Open day — add an outing, meal, or celebration below.</p>'}
                 <form id="add-day-event-form" style="display:flex; gap:8px; margin-top:10px;">
@@ -1401,7 +1450,7 @@
                       <strong>${esc(m.sticker)}</strong>
                       <div style="display:flex; align-items:center; gap:6px;">
                         <span class="muted" style="font-size:11px;">by ${esc(m.author)}</span>
-                        <button type="button" data-del-mem="${m.id}" class="btn-del" title="Delete memory">✕</button>
+                        <button type="button" data-edit-mem="${m.id}" class="btn-edit" title="Edit memory">✏️</button><button type="button" data-del-mem="${m.id}" class="btn-del" title="Delete memory">✕</button>
                       </div>
                     </div>
                     <div style="margin-top:4px;">${esc(m.text)}</div>
@@ -1473,6 +1522,57 @@
           state.memories.unshift({ id: `mem-${Date.now()}`, date: selectedDay.date, label: selectedDay.label, sticker, text, author: getActorName() });
           saveState(); renderActiveTab(); playChime(); showToast('Memory stamped!', '📸');
         };
+
+
+        // Wire Edit handlers for Day Events & Memories
+        document.querySelectorAll('[data-edit-event]').forEach(b => {
+          b.onclick = () => {
+            const idx = Number(b.getAttribute('data-edit-event'));
+            const current = selectedDay.events[idx];
+            if (current === undefined) return;
+            openModal(`
+              <form id="edit-item-form" style="display:flex;flex-direction:column;gap:12px;">
+                <h2 class="font-display" style="margin:0;">✏️ Edit Plan</h2>
+                <input type="text" id="edit-item-val" class="hq-input" value="${esc(current)}" required />
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" id="edit-cancel" class="btn btn-ghost">Cancel</button>
+                  <button type="submit" class="btn btn-green">Save</button>
+                </div>
+              </form>
+            `);
+            document.getElementById('edit-cancel').onclick = closeModal;
+            document.getElementById('edit-item-form').onsubmit = (e) => {
+              e.preventDefault();
+              selectedDay.events[idx] = document.getElementById('edit-item-val').value.trim();
+              saveState(); closeModal(); renderActiveTab(); showToast('Plan updated!', '✏️');
+            };
+          };
+        });
+
+        document.querySelectorAll('[data-edit-mem]').forEach(b => {
+          b.onclick = () => {
+            const m = state.memories.find(x => x.id === b.getAttribute('data-edit-mem'));
+            if (!m) return;
+            openModal(`
+              <form id="edit-item-form" style="display:flex;flex-direction:column;gap:12px;">
+                <h2 class="font-display" style="margin:0;">✏️ Edit Memory</h2>
+                ${renderWittyDropdown({ id: 'edit-mem-sticker', label: 'Sticker', prompt: 'Pick a sticker...', options: ['🎄 Tree Magic', '🍪 Cookie Triumph', '❄️ Snow Globe Moment', '☕ Cozy Mug', '🥂 Toast & Cheer', '🎭 Pure Comedy'], value: m.sticker, customPlaceholder: 'Custom sticker...' })}
+                <input type="text" id="edit-mem-text" class="hq-input" value="${esc(m.text)}" required />
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" id="edit-cancel" class="btn btn-ghost">Cancel</button>
+                  <button type="submit" class="btn btn-green">Save</button>
+                </div>
+              </form>
+            `);
+            document.getElementById('edit-cancel').onclick = closeModal;
+            document.getElementById('edit-item-form').onsubmit = (e) => {
+              e.preventDefault();
+              m.sticker = readWittyDropdown('edit-mem-sticker') || m.sticker;
+              m.text = document.getElementById('edit-mem-text').value.trim();
+              saveState(); closeModal(); renderActiveTab(); showToast('Memory updated!', '✏️');
+            };
+          };
+        });
 
         document.querySelectorAll('[data-del-mem]').forEach(b => {
           b.onclick = () => {
@@ -1583,7 +1683,7 @@
                       <span style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(251,191,36,0.25);">${esc(idea.tag)}</span>
                       <div style="display:flex; align-items:center; gap:6px;">
                         <span class="muted" style="font-size:11px;">by ${esc(idea.author)}</span>
-                        <button type="button" data-del-idea="${idea.id}" class="btn-del" title="Delete idea">✕</button>
+                        <button type="button" data-edit-idea="${idea.id}" class="btn-edit" title="Edit idea">✏️</button><button type="button" data-del-idea="${idea.id}" class="btn-del" title="Delete idea">✕</button>
                       </div>
                     </div>
                     <div class="font-display" style="font-size:16px; font-weight:800;">${esc(idea.title)}</div>
@@ -1619,6 +1719,33 @@
             if (it && day) { day.events.push(`${it.title} (scheduled by ${getActorName()})`); saveState(); showToast(`Added to ${day.label}!`, '📅'); }
           };
         });
+        document.querySelectorAll('[data-edit-idea]').forEach(b => {
+          b.onclick = () => {
+            const it = state.ideas.find(i => i.id === b.getAttribute('data-edit-idea'));
+            if (!it) return;
+            openModal(`
+              <form id="edit-item-form" style="display:flex;flex-direction:column;gap:12px;">
+                <h2 class="font-display" style="margin:0;">✏️ Edit Idea</h2>
+                <input type="text" id="edit-idea-title" class="hq-input" value="${esc(it.title)}" required />
+                ${renderWittyDropdown({ id: 'edit-idea-tag', label: 'Category', prompt: 'Pick a pinboard tag...', options: IDEA_TAGS, value: it.tag, customPlaceholder: 'Custom category...' })}
+                <input type="text" id="edit-idea-details" class="hq-input" value="${esc(it.details || '')}" placeholder="Details..." />
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" id="edit-cancel" class="btn btn-ghost">Cancel</button>
+                  <button type="submit" class="btn btn-green">Save</button>
+                </div>
+              </form>
+            `);
+            document.getElementById('edit-cancel').onclick = closeModal;
+            document.getElementById('edit-item-form').onsubmit = (e) => {
+              e.preventDefault();
+              it.title = document.getElementById('edit-idea-title').value.trim();
+              it.tag = readWittyDropdown('edit-idea-tag') || it.tag;
+              it.details = document.getElementById('edit-idea-details').value.trim();
+              saveState(); closeModal(); renderActiveTab(); showToast('Idea updated!', '✏️');
+            };
+          };
+        });
+
         document.querySelectorAll('[data-del-idea]').forEach(b => {
           b.onclick = () => {
             const idx = state.ideas.findIndex(i => i.id === b.getAttribute('data-del-idea'));
@@ -1667,7 +1794,7 @@
                     </div>
                     <div style="display:flex; align-items:center; gap:8px;">
                       <button type="button" data-cycle-groc="${item.id}" class="btn btn-sm ${cls}">${esc(item.status)}</button>
-                      <button type="button" data-del-groc="${item.id}" class="btn-del" title="Delete grocery item">✕</button>
+                      <button type="button" data-edit-groc="${item.id}" class="btn-edit" title="Edit grocery item">✏️</button><button type="button" data-del-groc="${item.id}" class="btn-del" title="Delete grocery item">✕</button>
                     </div>
                   </div>
                 `;
@@ -1694,6 +1821,31 @@
             saveState(); renderActiveTab();
           };
         });
+        document.querySelectorAll('[data-edit-groc]').forEach(b => {
+          b.onclick = () => {
+            const it = state.groceries.find(g => g.id === b.getAttribute('data-edit-groc'));
+            if (!it) return;
+            openModal(`
+              <form id="edit-item-form" style="display:flex;flex-direction:column;gap:12px;">
+                <h2 class="font-display" style="margin:0;">✏️ Edit Grocery Item</h2>
+                <input type="text" id="edit-groc-name" class="hq-input" value="${esc(it.name)}" required />
+                ${renderWittyDropdown({ id: 'edit-groc-cat', label: 'Aisle / Category', prompt: 'Sort it wisely...', options: GROCERY_CATEGORIES, value: it.category, customPlaceholder: 'Custom aisle...' })}
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" id="edit-cancel" class="btn btn-ghost">Cancel</button>
+                  <button type="submit" class="btn btn-green">Save</button>
+                </div>
+              </form>
+            `);
+            document.getElementById('edit-cancel').onclick = closeModal;
+            document.getElementById('edit-item-form').onsubmit = (e) => {
+              e.preventDefault();
+              it.name = document.getElementById('edit-groc-name').value.trim();
+              it.category = readWittyDropdown('edit-groc-cat') || it.category;
+              saveState(); closeModal(); renderActiveTab(); showToast('Grocery item updated!', '✏️');
+            };
+          };
+        });
+
         document.querySelectorAll('[data-del-groc]').forEach(b => {
           b.onclick = () => {
             const idx = state.groceries.findIndex(g => g.id === b.getAttribute('data-del-groc'));
@@ -1729,7 +1881,7 @@
                 <button type="submit" class="btn btn-green">Add Game to Shelf</button>
               </form>
               <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                ${state.games.map(g => `<span class="sub-box" style="padding:4px 10px; font-size:12px; display:inline-flex; align-items:center; gap:6px;">${esc(g.name)} <button type="button" data-del-game="${g.id}" class="btn-del" style="min-height:24px;min-width:24px;padding:0 6px;">✕</button></span>`).join('')}
+                ${state.games.map(g => `<span class="sub-box" style="padding:4px 10px; font-size:12px; display:inline-flex; align-items:center; gap:6px;">${esc(g.name)} <button type="button" data-edit-game="${g.id}" class="btn-edit" style="min-height:24px;min-width:24px;padding:0 6px;" title="Edit game">✏️</button><button type="button" data-del-game="${g.id}" class="btn-del" style="min-height:24px;min-width:24px;padding:0 6px;" title="Delete game">✕</button></span>`).join('')}
               </div>
             </section>
 
@@ -1761,7 +1913,7 @@
                   ${state.ledger.map(l => `
                     <div class="sub-box" style="padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
                       <span><strong>${esc(l.target)}</strong>: ${esc(l.reason)} (${l.pts >= 0 ? '+' : ''}${l.pts})</span>
-                      <button type="button" data-del-ledger="${l.id}" class="btn-del" title="Delete & reverse score">✕</button>
+                      <div style="display:flex;gap:4px;flex-shrink:0;"><button type="button" data-edit-ledger="${l.id}" class="btn-edit" title="Edit ledger entry">✏️</button><button type="button" data-del-ledger="${l.id}" class="btn-del" title="Delete & reverse score">✕</button></div>
                     </div>
                   `).join('')}
                 </div>
@@ -1781,6 +1933,31 @@
           state.games.push({ id: `game-${Date.now()}`, name, category });
           saveState(); renderActiveTab();
         };
+        document.querySelectorAll('[data-edit-game]').forEach(b => {
+          b.onclick = () => {
+            const g = state.games.find(x => x.id === b.getAttribute('data-edit-game'));
+            if (!g) return;
+            openModal(`
+              <form id="edit-item-form" style="display:flex;flex-direction:column;gap:12px;">
+                <h2 class="font-display" style="margin:0;">✏️ Edit Game</h2>
+                <input type="text" id="edit-game-name" class="hq-input" value="${esc(g.name)}" required />
+                ${renderWittyDropdown({ id: 'edit-game-cat', label: 'Genre', prompt: 'Pick a game genre...', options: ['Board Game', 'Cards', 'Party & Wordplay', 'Trivia & Charades'], value: g.category, customPlaceholder: 'Custom genre...' })}
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" id="edit-cancel" class="btn btn-ghost">Cancel</button>
+                  <button type="submit" class="btn btn-green">Save</button>
+                </div>
+              </form>
+            `);
+            document.getElementById('edit-cancel').onclick = closeModal;
+            document.getElementById('edit-item-form').onsubmit = (e) => {
+              e.preventDefault();
+              g.name = document.getElementById('edit-game-name').value.trim();
+              g.category = readWittyDropdown('edit-game-cat') || g.category;
+              saveState(); closeModal(); renderActiveTab(); showToast('Game updated!', '✏️');
+            };
+          };
+        });
+
         document.querySelectorAll('[data-del-game]').forEach(b => {
           b.onclick = () => {
             const idx = state.games.findIndex(g => g.id === b.getAttribute('data-del-game'));
@@ -1802,6 +1979,38 @@
           const preset = LEDGER_PRESETS.find(p => p.label === reasonRaw);
           applyLedgerPoints(target, preset ? preset.pts : 1, preset ? preset.reason : reasonRaw);
         };
+
+        document.querySelectorAll('[data-edit-ledger]').forEach(b => {
+          b.onclick = () => {
+            const l = state.ledger.find(x => x.id === b.getAttribute('data-edit-ledger'));
+            if (!l) return;
+            openModal(`
+              <form id="edit-item-form" style="display:flex;flex-direction:column;gap:12px;">
+                <h2 class="font-display" style="margin:0;">✏️ Edit Ledger Entry</h2>
+                ${renderWittyDropdown({ id: 'edit-led-target', label: 'Recipient Elf', prompt: 'Pick Elf...', options: ALL_ELVES, value: l.target, customPlaceholder: 'Custom Elf...' })}
+                <input type="text" id="edit-led-reason" class="hq-input" value="${esc(l.reason)}" required />
+                <div>
+                  <label for="edit-led-pts" class="field-label">Points</label>
+                  <input type="number" id="edit-led-pts" class="hq-input" value="${l.pts}" required />
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" id="edit-cancel" class="btn btn-ghost">Cancel</button>
+                  <button type="submit" class="btn btn-green">Save</button>
+                </div>
+              </form>
+            `);
+            document.getElementById('edit-cancel').onclick = closeModal;
+            document.getElementById('edit-item-form').onsubmit = (e) => {
+              e.preventDefault();
+              if (state.profiles[l.target]) state.profiles[l.target].points -= l.pts;
+              l.target = readWittyDropdown('edit-led-target') || l.target;
+              l.reason = document.getElementById('edit-led-reason').value.trim();
+              l.pts = Number(document.getElementById('edit-led-pts').value) || 0;
+              if (state.profiles[l.target]) state.profiles[l.target].points += l.pts;
+              saveState(); closeModal(); renderActiveTab(); showToast('Ledger updated!', '✏️');
+            };
+          };
+        });
 
         document.querySelectorAll('[data-del-ledger]').forEach(b => {
           b.onclick = () => {
@@ -1890,14 +2099,14 @@
                     <div><strong>Sealed Envelope</strong><div style="font-size:11px;">From ${esc(m.from)}</div></div>
                     <div style="display:flex; gap:6px;">
                       <button type="button" data-crack-seal="${m.id}" class="btn btn-red btn-sm">🔴 Crack Seal</button>
-                      <button type="button" data-del-mission="${m.id}" class="btn-del">✕</button>
+                      <button type="button" data-edit-mission="${m.id}" class="btn-edit" title="Edit mission">✏️</button><button type="button" data-del-mission="${m.id}" class="btn-del" title="Delete mission">✕</button>
                     </div>
                   </div>
                 ` : `
                   <div>
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                       <strong style="color:#047857;font-size:12px;">Mission Revealed!</strong>
-                      <button type="button" data-del-mission="${m.id}" class="btn-del">✕</button>
+                      <button type="button" data-edit-mission="${m.id}" class="btn-edit" title="Edit mission">✏️</button><button type="button" data-del-mission="${m.id}" class="btn-del" title="Delete mission">✕</button>
                     </div>
                     <div style="font-weight:700; margin:4px 0;">${esc(m.mission)}</div>
                     ${m.completed ? '<div style="font-size:12px;font-weight:700;color:#047857;">✅ Mission Accomplished (+2 pts)</div>' : `<button type="button" data-complete-mission="${m.id}" class="btn btn-green btn-sm">+2 Holiday Cup Points: Mission Accomplished</button>`}
@@ -1934,7 +2143,7 @@
                     </div>
                     <div style="display:flex; align-items:center; gap:6px;">
                       <button type="button" data-pun-quote="${q.id}" class="btn btn-gold btn-sm">🏆 ${q.punVotes}</button>
-                      <button type="button" data-del-quote="${q.id}" class="btn-del">✕</button>
+                      <button type="button" data-edit-quote="${q.id}" class="btn-edit" title="Edit quote">✏️</button><button type="button" data-del-quote="${q.id}" class="btn-del" title="Delete quote">✕</button>
                     </div>
                   </div>
                 `).join('') : '<p class="muted" style="font-size:12px;font-style:italic;">No quotes logged yet.</p>'}
@@ -1997,6 +2206,29 @@
             if (m && !m.completed) { m.completed = true; applyLedgerPoints(m.target, 2, `Mission Accomplished: ${m.mission}`); }
           };
         });
+        document.querySelectorAll('[data-edit-mission]').forEach(b => {
+          b.onclick = () => {
+            const m = state.missions.find(x => x.id === b.getAttribute('data-edit-mission'));
+            if (!m) return;
+            openModal(`
+              <form id="edit-item-form" style="display:flex;flex-direction:column;gap:12px;">
+                <h2 class="font-display" style="margin:0;">✏️ Edit Secret Mission</h2>
+                ${renderWittyDropdown({ id: 'edit-mis-text', label: 'Mission', prompt: 'Pick a caper...', options: MISSION_TEMPLATES, value: m.mission, customPlaceholder: 'Custom secret mission...' })}
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" id="edit-cancel" class="btn btn-ghost">Cancel</button>
+                  <button type="submit" class="btn btn-green">Save</button>
+                </div>
+              </form>
+            `);
+            document.getElementById('edit-cancel').onclick = closeModal;
+            document.getElementById('edit-item-form').onsubmit = (e) => {
+              e.preventDefault();
+              m.mission = readWittyDropdown('edit-mis-text') || m.mission;
+              saveState(); closeModal(); renderActiveTab(); showToast('Mission updated!', '✏️');
+            };
+          };
+        });
+
         document.querySelectorAll('[data-del-mission]').forEach(b => {
           b.onclick = () => {
             const idx = state.missions.findIndex(x => x.id === b.getAttribute('data-del-mission'));
@@ -2031,6 +2263,31 @@
         document.querySelectorAll('[data-pun-quote]').forEach(b => {
           b.onclick = () => { const q = state.quotes.find(x => x.id === b.getAttribute('data-pun-quote')); if (q) { q.punVotes += 1; saveState(); renderActiveTab(); playChime(); } };
         });
+        document.querySelectorAll('[data-edit-quote]').forEach(b => {
+          b.onclick = () => {
+            const q = state.quotes.find(x => x.id === b.getAttribute('data-edit-quote'));
+            if (!q) return;
+            openModal(`
+              <form id="edit-item-form" style="display:flex;flex-direction:column;gap:12px;">
+                <h2 class="font-display" style="margin:0;">✏️ Edit Quote</h2>
+                ${renderWittyDropdown({ id: 'edit-q-speaker', label: 'Speaker', prompt: 'Who said it?', options: ALL_ELVES, value: q.speaker, customPlaceholder: 'Custom speaker...' })}
+                <input type="text" id="edit-q-text" class="hq-input" value="${esc(q.text)}" required />
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" id="edit-cancel" class="btn btn-ghost">Cancel</button>
+                  <button type="submit" class="btn btn-green">Save</button>
+                </div>
+              </form>
+            `);
+            document.getElementById('edit-cancel').onclick = closeModal;
+            document.getElementById('edit-item-form').onsubmit = (e) => {
+              e.preventDefault();
+              q.speaker = readWittyDropdown('edit-q-speaker') || q.speaker;
+              q.text = document.getElementById('edit-q-text').value.trim();
+              saveState(); closeModal(); renderActiveTab(); showToast('Quote updated!', '✏️');
+            };
+          };
+        });
+
         document.querySelectorAll('[data-del-quote]').forEach(b => {
           b.onclick = () => {
             const idx = state.quotes.findIndex(x => x.id === b.getAttribute('data-del-quote'));
