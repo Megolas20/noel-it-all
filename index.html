@@ -767,14 +767,60 @@
         } catch (e) {}
       }
 
+      const ARRAY_STATE_KEYS = ['memories', 'ideas', 'groceries', 'games', 'ledger', 'missions', 'quotes'];
+
+      function normalizeState(s) {
+        const def = buildInitialState();
+        if (!s || typeof s !== 'object') return def;
+        if (!Array.isArray(s.days) || !s.days.length) {
+          s.days = def.days;
+        } else {
+          s.days = s.days.map((d, idx) => {
+            const fallback = def.days[idx] || { date: '', label: '', title: 'Open Winter Day', events: [] };
+            const day = {
+              ...fallback,
+              ...(d && typeof d === 'object' ? d : {}),
+              events: Array.isArray(d && d.events) ? d.events.filter(Boolean) : [],
+              mealVibe: (d && d.mealVibe) || '',
+              mealChef: (d && d.mealChef) || '',
+              mealNote: (d && d.mealNote) || ''
+            };
+            if (day.date === '2026-12-19') {
+              if (day.title === 'Kickoff / Arrival & Tree Lighting') day.title = 'Brooke Arrives (YYZ)';
+              day.events = day.events.filter(ev => ev !== 'Tree Lighting & Welcome Cheers');
+            }
+            return day;
+          });
+        }
+        ARRAY_STATE_KEYS.forEach(k => {
+          if (!Array.isArray(s[k])) s[k] = [];
+        });
+        const mergedProfiles = {};
+        ALL_ELVES.forEach(name => {
+          const baseP = def.profiles[name];
+          const savedP = (s.profiles && s.profiles[name]) ? s.profiles[name] : {};
+          mergedProfiles[name] = {
+            ...baseP,
+            ...savedP,
+            points: Number(savedP.points) || 0,
+            badges: Array.isArray(savedP.badges) ? savedP.badges : []
+          };
+        });
+        s.profiles = mergedProfiles;
+        if (!s.days.some(d => d.date === s.selectedDayDate)) {
+          s.selectedDayDate = s.days[0].date;
+        }
+        return s;
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           const dev = loadDevicePrefs();
           const def = buildInitialState();
-          if (!raw) return { ...def, ...dev };
+          if (!raw) return normalizeState({ ...def, ...dev });
           const parsed = JSON.parse(raw);
-          return { ...def, ...parsed, ...dev, profiles: { ...def.profiles, ...(parsed.profiles || {}) } };
+          return normalizeState({ ...def, ...parsed, ...dev, profiles: { ...def.profiles, ...(parsed.profiles || {}) } });
         } catch (e) {
           return buildInitialState();
         }
@@ -783,6 +829,7 @@
       let state = loadState();
       let lastUndoAction = null;
       let syncTimer = null;
+      let lastCloudUpdatedAt = null;
 
       function setSyncBadge(text) {
         const el = document.getElementById('sync-status-pill');
@@ -793,6 +840,7 @@
         const payload = {};
         SHARED_KEYS.forEach(k => { payload[k] = state[k]; });
         payload._updatedAt = Date.now();
+        lastCloudUpdatedAt = payload._updatedAt;
         return payload;
       }
 
@@ -802,14 +850,11 @@
         SHARED_KEYS.forEach(k => {
           if (cloud[k] !== undefined) {
             state[k] = k === 'profiles' ? { ...def.profiles, ...cloud.profiles } : cloud[k];
+          } else if (cloud._updatedAt && ARRAY_STATE_KEYS.includes(k)) {
+            state[k] = [];
           }
         });
-        if (Array.isArray(state.days) && state.days[0] && state.days[0].date === '2026-12-19') {
-          if (state.days[0].title === 'Kickoff / Arrival & Tree Lighting') state.days[0].title = 'Brooke Arrives (YYZ)';
-          if (Array.isArray(state.days[0].events)) {
-            state.days[0].events = state.days[0].events.filter(ev => ev !== 'Tree Lighting & Welcome Cheers');
-          }
-        }
+        normalizeState(state);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
@@ -838,6 +883,12 @@
             else setSyncBadge('☁️ Synced');
             return;
           }
+          const changed = !lastCloudUpdatedAt || data._updatedAt !== lastCloudUpdatedAt;
+          if (!changed && !isInitial) {
+            setSyncBadge('☁️ Synced');
+            return;
+          }
+          lastCloudUpdatedAt = data._updatedAt || Date.now();
           applySharedState(data);
           applyThemeAndNook();
           const focused = document.activeElement;
@@ -1345,7 +1396,10 @@
       /* ============ HUB 1: 17 DAYS ============ */
       function render17DaysHub(container) {
         const word = WORDS_OF_THE_SLEIGH[state.wordIndex % WORDS_OF_THE_SLEIGH.length];
-        const selectedDay = state.days.find(d => d.date === state.selectedDayDate) || state.days[0];
+        const selectedIdx = Math.max(0, state.days.findIndex(d => d.date === state.selectedDayDate));
+        const selectedDay = state.days[selectedIdx] || state.days[0];
+        const prevDay = selectedIdx > 0 ? state.days[selectedIdx - 1] : null;
+        const nextDay = selectedIdx < state.days.length - 1 ? state.days[selectedIdx + 1] : null;
         const dayMemories = state.memories.filter(m => m.date === selectedDay.date);
 
         container.innerHTML = `
@@ -1406,9 +1460,18 @@
             </div>
           </section>
 
-          <section class="grid-2">
+          <section id="day-detail-panel" class="grid-2">
             <div class="glass-card" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
-              <div class="jewel-head jh-3"><span>${esc(selectedDay.label)} • ${esc(selectedDay.title)}</span></div>
+              <div class="jewel-head jh-3" style="flex-wrap:wrap; gap:6px;">
+                <span>${esc(selectedDay.label)} • ${esc(selectedDay.title)}</span>
+                <div style="display:flex; align-items:center; gap:4px; margin-left:auto;">
+                  <button type="button" id="prev-day-btn" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;" ${prevDay ? '' : 'disabled'}>◀</button>
+                  <select id="quick-day-select" class="hq-input" style="min-height:28px; padding:2px 8px; font-size:12px; font-weight:700; width:auto;" aria-label="Jump to day">
+                    ${state.days.map(d => `<option value="${d.date}" ${d.date === selectedDay.date ? 'selected' : ''}>${esc(d.label)}</option>`).join('')}
+                  </select>
+                  <button type="button" id="next-day-btn" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;" ${nextDay ? '' : 'disabled'}>▶</button>
+                </div>
+              </div>
               <div>
                 <div class="field-label">Locked-In Plans & Milestones</div>
                 ${selectedDay.events.length ? `<div style="display:flex; flex-direction:column; gap:8px;">${selectedDay.events.map((ev, i) => `
@@ -1482,7 +1545,20 @@
         };
         document.getElementById('view-flights-btn').onclick = openFlightsModal;
         document.getElementById('view-storybook-btn').onclick = openStorybookModal;
-        document.querySelectorAll('[data-select-day]').forEach(b => { b.onclick = () => { state.selectedDayDate = b.getAttribute('data-select-day'); saveState(); renderActiveTab(); }; });
+        function selectDayAndFocus(dateStr, scrollIntoView = false) {
+          state.selectedDayDate = dateStr;
+          saveDevicePrefs();
+          renderActiveTab();
+          if (scrollIntoView) {
+            document.getElementById('day-detail-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+        document.querySelectorAll('[data-select-day]').forEach(b => {
+          b.onclick = () => selectDayAndFocus(b.getAttribute('data-select-day'), true);
+        });
+        document.getElementById('prev-day-btn').onclick = () => { if (prevDay) selectDayAndFocus(prevDay.date, false); };
+        document.getElementById('next-day-btn').onclick = () => { if (nextDay) selectDayAndFocus(nextDay.date, false); };
+        document.getElementById('quick-day-select').onchange = (e) => { selectDayAndFocus(e.target.value, false); };
 
         document.querySelectorAll('[data-del-event]').forEach(b => {
           b.onclick = () => {
@@ -2512,6 +2588,7 @@
           if (document.visibilityState === 'visible') pullCloudState(false);
         }, 15000);
       } catch (err) {
+        console.error('Holiday HQ init error:', err);
         document.getElementById('main-content').innerHTML = `
           <div class="glass-card" style="padding:20px;">
             <h2 class="font-display">Holiday HQ Recovery</h2>
