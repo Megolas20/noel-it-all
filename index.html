@@ -305,18 +305,23 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @media (max-width: 639px) {
+      .container {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .candy-bar {
+        padding: 8px 0 !important;
+      }
       .candy-scroll {
-        flex-wrap: nowrap !important;
-        justify-content: flex-start !important;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        overflow-x: visible !important;
         gap: 6px !important;
-        padding-bottom: 2px;
       }
       .candy-pill {
         white-space: nowrap;
         padding: 7px 11px !important;
-        min-height: 38px !important;
+        min-height: 36px !important;
         font-size: 12px !important;
         flex-shrink: 0;
       }
@@ -331,6 +336,7 @@
         align-items: center;
         justify-content: space-between;
         width: 100%;
+        gap: 8px;
       }
       .header-controls-row {
         display: flex;
@@ -339,9 +345,28 @@
         gap: 6px;
         width: 100%;
       }
+      .header-controls-row .btn-sm {
+        padding: 5px 10px !important;
+        min-height: 34px !important;
+        font-size: 12px !important;
+      }
       .countdown-boxes {
         width: 100%;
         justify-content: center;
+      }
+      .hq-input, .hq-select, textarea {
+        font-size: 16px !important;
+      }
+      .modal-card {
+        padding: 16px !important;
+        max-height: 86vh !important;
+      }
+      footer.container {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+      }
+      footer .glass-card {
+        justify-content: center !important;
+        text-align: center !important;
       }
     }
 
@@ -351,6 +376,7 @@
       border: 1.5px solid var(--card-border);
       background: rgba(255, 255, 255, 0.16);
       color: var(--text-main);
+      overflow-wrap: anywhere;
     }
 
     /* Ambient Backdrop & Animations */
