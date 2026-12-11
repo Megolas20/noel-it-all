@@ -673,9 +673,8 @@
       function buildDefaultDays() {
         const specs = [
           {
-            date: '2026-12-19', label: 'Sat, Dec 19', title: 'Kickoff / Arrival & Tree Lighting',
+            date: '2026-12-19', label: 'Sat, Dec 19', title: 'Brooke Arrives (YYZ)',
             events: [
-              'Tree Lighting & Welcome Cheers',
               'Brooke • LH 470 • Arrives 4:15 PM • Toronto (YYZ) • Pickup: Meghan'
             ]
           },
@@ -805,6 +804,12 @@
             state[k] = k === 'profiles' ? { ...def.profiles, ...cloud.profiles } : cloud[k];
           }
         });
+        if (Array.isArray(state.days) && state.days[0] && state.days[0].date === '2026-12-19') {
+          if (state.days[0].title === 'Kickoff / Arrival & Tree Lighting') state.days[0].title = 'Brooke Arrives (YYZ)';
+          if (Array.isArray(state.days[0].events)) {
+            state.days[0].events = state.days[0].events.filter(ev => ev !== 'Tree Lighting & Welcome Cheers');
+          }
+        }
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
